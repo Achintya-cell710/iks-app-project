@@ -160,6 +160,12 @@ Keep a clear distinction between historical Indian astronomical models and moder
 6. Add API schemas/routes and integration tests.
 7. Agree and version the API contract with the frontend teammate.
 
+## Visual design reference
+
+The project lead supplied an HTML prototype named `kaladrishti.html` as the desired visual direction. The reference is mobile-first and uses a deep cosmic indigo background, saffron/gold/cyan accents, glass-like cards, Devanagari branding, and four main tabs: Today, Sky, Calendar and Learn. The detailed design handoff and prototype limitations are documented in [`design/REFERENCE_DESIGN.md`](../design/REFERENCE_DESIGN.md).
+
+Member 3 (UI/UX) is authorised to begin visual exploration and wireframes from this reference. This does not approve final screens or production content. The HTML prototype's approximate astronomical values, location chip and educational claims are not production-ready; use Member 4's reviewed research and the approved backend/API contract for final content and behaviour. Frontend implementation remains gated on approved UI/UX and API handoff.
+
 ## Cross-workstream coordination and quality gates
 
 All backend, UI/UX, frontend and integration work must follow [docs/DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md). The current branch-by-branch progress and accepted/pending checkpoints are tracked in [docs/WORKSTREAM_STATUS.md](WORKSTREAM_STATUS.md).
