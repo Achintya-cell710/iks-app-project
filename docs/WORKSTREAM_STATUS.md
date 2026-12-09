@@ -28,9 +28,9 @@
 
 ## Immediate next action
 
-1. User pulls the latest `feature/backend-setup` commits.
+1. User pulls the latest `feature/backend-setup` commit `45872d4` (the Yoga wrap-around test uses a value safely inside the target segment).
 2. User runs `python -m pytest` from the `backend/` directory.
-3. User shares the result. Only then update the Panchang calculation status to locally verified and proceed to the next calculation/ephemeris gate.
+3. User shares the result. Keep this gate pending until the corrected suite passes; only then proceed to the next calculation/ephemeris gate.
 
 ## Gate acceptance log
 
