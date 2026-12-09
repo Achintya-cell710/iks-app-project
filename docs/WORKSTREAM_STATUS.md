@@ -6,12 +6,12 @@
 
 ## Overall status
 
-**Current phase:** Backend foundation verified; foundational Panchang calculation modules in progress. UI/UX and frontend workstreams have not started.
+**Current phase:** Backend foundation and pure-function calculation test suite verified. Production Panchang conventions, ephemeris/date-location calculations, UI/UX and frontend workstreams remain pending.
 
 | Workstream | Branch | Status | Latest evidence / blocker |
 |---|---|---|---|
 | Backend foundation | `feature/backend-setup` | Locally verified | Original suite: **18 tests passed**. Swagger: `GET /` and `GET /api/v1/health` both returned HTTP 200. |
-| Panchang calculations | `feature/backend-setup` | Awaiting local verification | Tithi/Nakshatra were included in the 18 passing tests. Yoga/Karana modules and tests have since been added; user still needs to pull latest commits and run expanded suite. |
+| Panchang pure calculations | `feature/backend-setup` | Locally verified | User pulled the corrected Yoga wrap-around test and confirmed **26 tests passed**. Tithi, Nakshatra, Yoga and half-Tithi position (Karana index) have unit-tested pure functions. Astronomical positions, traditional Karana name mapping and date/location Panchang service remain unimplemented. |
 | IKS research / requirements | To be agreed | Not started as a formal gate | Calculation conventions and trusted comparison cases still need team review and approval. |
 | UI/UX | `feature/uiux-...` (create when started) | Not started | Must read project context/workflow and agree requirements before design sign-off. |
 | Frontend | `feature/frontend-...` (create when started) | Not started | Wait for approved UI/UX handoff and API contract before dependent implementation/integration. |
@@ -28,9 +28,7 @@
 
 ## Immediate next action
 
-1. User pulls the latest `feature/backend-setup` commit `45872d4` (the Yoga wrap-around test uses a value safely inside the target segment).
-2. User runs `python -m pytest` from the `backend/` directory.
-3. User shares the result. Keep this gate pending until the corrected suite passes; only then proceed to the next calculation/ephemeris gate.
+The pure calculation test gate is passed. Next, prepare and review the Panchang calculation specification with the team: ephemeris choice/licence, ayanamsha, sidereal longitude convention, location and time-zone handling, sunrise definition, regional rules and trusted reference test cases. Do not implement production date/location calculations until these choices are explicitly approved.
 
 ## Gate acceptance log
 
@@ -38,8 +36,8 @@
 |---|---|---|
 | Repository setup | Clone, feature branch checkout, virtual environment and dependencies ready | Passed |
 | Backend foundation | Original local suite: 18 passed; Swagger root and health both HTTP 200 | Passed |
-| Yoga/Karana expanded suite | Latest branch pulled and expanded Pytest output reviewed | Pending |
-| Product/IKS requirements | Written requirements and explicit user/team approval | Pending |
+| Pure Panchang calculation suite | User confirmed corrected expanded Pytest output: **26 passed** | Passed |
+| Panchang conventions and IKS requirements | Written calculation specification, trusted reference cases and explicit user/team approval | Pending |
 | UI/UX handoff | Approved flows, wireframes, visual system and responsive states | Pending |
 | Backend/API contract | Versioned schemas/examples and frontend agreement | Pending |
 | Frontend implementation | Approved design + API contract consumed, local checks passed | Pending |
