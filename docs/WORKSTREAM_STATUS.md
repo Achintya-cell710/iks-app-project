@@ -13,7 +13,7 @@
 | Backend foundation | `feature/backend-setup` | Locally verified | Original suite: **18 tests passed**. Swagger: `GET /` and `GET /api/v1/health` both returned HTTP 200. |
 | Panchang pure calculations | `feature/backend-setup` | Locally verified | User pulled the corrected Yoga wrap-around test and confirmed **26 tests passed**. Tithi, Nakshatra, Yoga and half-Tithi position (Karana index) have unit-tested pure functions. Astronomical positions, traditional Karana name mapping and date/location Panchang service remain unimplemented. |
 | IKS research / requirements (Member 4) | Research/specification workstream | **Ready to start — Gate 1** | Produce documented Panchang definitions, regional assumptions, sources, calculation convention options and trusted reference cases. Await user/team review and approval before downstream implementation. |
-| UI/UX | `feature/uiux-...` (create when started) | Not started | Must read project context/workflow and agree requirements before design sign-off. |
+| UI/UX (Member 3) | `feature/uiux-...` (create when started) | **Visual exploration authorised** | Project lead supplied `kaladrishti.html` design reference; `design/REFERENCE_DESIGN.md` records the visual language, screens and prototype limitations. Member 3 may start visual audit/wireframes now; final sign-off still depends on IKS content review, API contract alignment and explicit approval. |
 | Frontend | `feature/frontend-...` (create when started) | Not started | Wait for approved UI/UX handoff and API contract before dependent implementation/integration. |
 | Integration | `feature/integration-...` (create when needed) | Blocked | Requires an implemented frontend feature and matching backend API contract/endpoint. |
 
@@ -24,7 +24,8 @@
 - Current working branch: `feature/backend-setup`.
 - Backend: Python + FastAPI; SQLite/PostgreSQL choice and database layer to be implemented when required.
 - Frontend framework and web/mobile packaging remain to be confirmed by the team.
-- The final app name is not yet confirmed; `Kaladrishti` is only a proposal.
+- The uploaded `kaladrishti.html` is the desired visual reference direction; see `design/REFERENCE_DESIGN.md`. The visual design still requires formal UI/UX refinement and approval.
+- The product name is shown as KalaDrishti in the visual reference; confirm before treating it as a final naming decision.
 
 ## Immediate next action
 
@@ -38,7 +39,7 @@
 | Backend foundation | Original local suite: 18 passed; Swagger root and health both HTTP 200 | Passed |
 | Pure Panchang calculation suite | User confirmed corrected expanded Pytest output: **26 passed** | Passed |
 | Panchang conventions and IKS requirements | Written calculation specification, trusted reference cases and explicit user/team approval | Pending |
-| UI/UX handoff | Approved flows, wireframes, visual system and responsive states | Pending |
+| UI/UX visual exploration | Reference reviewed; design brief recorded; Member 3 starts exploration and wireframes | Ready to start / In progress |
 | Backend/API contract | Versioned schemas/examples and frontend agreement | Pending |
 | Frontend implementation | Approved design + API contract consumed, local checks passed | Pending |
 | End-to-end integration | Integrated test evidence and explicit user/team approval | Pending |
