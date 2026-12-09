@@ -6,13 +6,13 @@
 
 ## Overall status
 
-**Current phase:** Backend foundation and pure-function calculation test suite verified. Production Panchang conventions, ephemeris/date-location calculations, UI/UX and frontend workstreams remain pending.
+**Current phase:** Backend foundation and pure-function calculation test suite verified (26 tests passed). Member 4 (IKS Research / Content) is authorised to start Gate 1 research/specification. Backend implementation, UI/UX design and frontend implementation are waiting on their documented upstream gates.
 
 | Workstream | Branch | Status | Latest evidence / blocker |
 |---|---|---|---|
 | Backend foundation | `feature/backend-setup` | Locally verified | Original suite: **18 tests passed**. Swagger: `GET /` and `GET /api/v1/health` both returned HTTP 200. |
 | Panchang pure calculations | `feature/backend-setup` | Locally verified | User pulled the corrected Yoga wrap-around test and confirmed **26 tests passed**. Tithi, Nakshatra, Yoga and half-Tithi position (Karana index) have unit-tested pure functions. Astronomical positions, traditional Karana name mapping and date/location Panchang service remain unimplemented. |
-| IKS research / requirements | To be agreed | Not started as a formal gate | Calculation conventions and trusted comparison cases still need team review and approval. |
+| IKS research / requirements (Member 4) | Research/specification workstream | **Ready to start — Gate 1** | Produce documented Panchang definitions, regional assumptions, sources, calculation convention options and trusted reference cases. Await user/team review and approval before downstream implementation. |
 | UI/UX | `feature/uiux-...` (create when started) | Not started | Must read project context/workflow and agree requirements before design sign-off. |
 | Frontend | `feature/frontend-...` (create when started) | Not started | Wait for approved UI/UX handoff and API contract before dependent implementation/integration. |
 | Integration | `feature/integration-...` (create when needed) | Blocked | Requires an implemented frontend feature and matching backend API contract/endpoint. |
@@ -28,7 +28,7 @@
 
 ## Immediate next action
 
-The pure calculation test gate is passed. Next, prepare and review the Panchang calculation specification with the team: ephemeris choice/licence, ayanamsha, sidereal longitude convention, location and time-zone handling, sunrise definition, regional rules and trusted reference test cases. Do not implement production date/location calculations until these choices are explicitly approved.
+**Member 4 starts Gate 1.** Prepare the Panchang/IKS research specification: definitions and terminology, regional/tradition variations, candidate calculation conventions (ayanamsha and sidereal frame), sunrise/time-zone/location assumptions, candidate ephemerides and licence information to be checked by the backend lead, authoritative source references, and sample reference cases. Submit the written findings for user/team review. Do not start production date/location calculations, final UI designs or frontend integration until the relevant gates are approved.
 
 ## Gate acceptance log
 
