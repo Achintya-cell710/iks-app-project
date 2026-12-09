@@ -152,15 +152,13 @@ Keep a clear distinction between historical Indian astronomical models and moder
 
 ## 7. Suggested next milestones
 
-1. Pull the latest `feature/backend-setup` branch and run the expanded local tests, including the new Tithi/Nakshatra tests.
-2. Resolve or consciously accept the test-client deprecation warning after checking compatible package options.
-3. Agree on the Panchang calculation convention and trusted validation reference.
-4. Pull latest Yoga/Karana changes and run the expanded test suite; implement and review traditional Karana name mapping as a separately tested sequence.
-5. Agree on the Panchang calculation convention and trusted validation reference (including ayanamsha, coordinate frame, location/time-zone and sunrise convention).
-6. Select and review an ephemeris library and its licence; implement solar/lunar positions.
-7. Build a sunrise-aware daily Panchang service with explicit location/time-zone conventions.
-8. Add API schemas/routes and validation tests.
-9. Agree the API contract with the frontend teammate.
+1. Agree and document the Panchang calculation conventions and trusted validation reference cases with the team (including ayanamsha, sidereal coordinate frame, ephemeris, location/time-zone handling, sunrise convention and regional variation).
+2. Review and implement the traditional Karana name sequence as a separate mapping with unit tests.
+3. Select an ephemeris library, review its licence and accuracy/coverage, then implement solar/lunar positions.
+4. Validate calculated longitudes and Panchang boundaries against approved reference cases.
+5. Build a sunrise-aware daily Panchang service with explicit location/time-zone conventions.
+6. Add API schemas/routes and integration tests.
+7. Agree and version the API contract with the frontend teammate.
 
 ## Cross-workstream coordination and quality gates
 
