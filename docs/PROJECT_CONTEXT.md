@@ -70,7 +70,10 @@ The backend scaffold has been committed to `feature/backend-setup`. It contains:
 - `backend/app/core/config.py`: settings loaded from environment variables / `.env`.
 - `backend/app/api/v1/router.py`: versioned API router.
 - `backend/app/api/v1/endpoints/health.py`: health endpoint.
-- `backend/app/calculations/`: reserved for pure, independently testable calculations.
+- `backend/app/calculations/angles.py`: degree normalisation helper for circular angles.
+- `backend/app/calculations/tithi.py`: pure 1-based Tithi index from Sun/Moon longitudes.
+- `backend/app/calculations/nakshatra.py`: pure 1-based Nakshatra index from Moon sidereal longitude.
+- `backend/tests/test_panchang_calculations.py`: unit tests for angle normalisation, Tithi boundaries/wrap-around and Nakshatra segment boundaries.
 - `backend/app/services/`: reserved for application services.
 - `backend/app/schemas/`: reserved for request/response schemas.
 - `backend/tests/test_health.py`: root and health endpoint tests.
@@ -89,8 +92,12 @@ The developer successfully:
 5. Ran `python -m pytest` — **2 tests passed**.
 6. Started the app with `python -m uvicorn app.main:app --reload`.
 7. Saw `Application startup complete`.
+8. Tested `GET /api/v1/health` in Swagger — HTTP 200 with the expected healthy JSON response.
+9. Tested `GET /` in Swagger — HTTP 200 with the expected welcome JSON response.
 
 The terminal showed a non-fatal Starlette deprecation warning about using `httpx` with `starlette.testclient` and recommending `httpx2`. The tests still passed. Review dependency compatibility before changing the test stack; do not treat this warning as a failing test.
+
+The first pure Tithi and Nakshatra calculation modules and their unit tests have since been added to `feature/backend-setup`. The developer still needs to pull the latest branch changes and run the expanded local test suite; those new tests have not yet been executed on the developer's machine.
 
 ### Run locally (Windows PowerShell)
 
@@ -142,12 +149,12 @@ Keep a clear distinction between historical Indian astronomical models and moder
 
 ## 7. Suggested next milestones
 
-1. Confirm the current backend runs from a fresh clone and review the existing scaffold.
+1. Pull the latest `feature/backend-setup` branch and run the expanded local tests, including the new Tithi/Nakshatra tests.
 2. Resolve or consciously accept the test-client deprecation warning after checking compatible package options.
 3. Agree on the Panchang calculation convention and trusted validation reference.
-4. Implement and test pure angle/normalisation helpers.
-5. Implement Tithi, Nakshatra, Yoga and Karana calculations against known input longitudes.
-6. Add ephemeris-based solar/lunar positions and sunrise-aware daily Panchang service.
+4. Extend pure calculations with Yoga and Karana, with boundary-focused unit tests.
+5. Select and review an ephemeris library and its licence; implement solar/lunar positions.
+6. Build a sunrise-aware daily Panchang service with explicit location/time-zone conventions.
 7. Add API schemas/routes and validation tests.
 8. Agree the API contract with the frontend teammate.
 
