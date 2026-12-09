@@ -162,6 +162,14 @@ Keep a clear distinction between historical Indian astronomical models and moder
 8. Add API schemas/routes and validation tests.
 9. Agree the API contract with the frontend teammate.
 
+## Cross-workstream coordination and quality gates
+
+All backend, UI/UX, frontend and integration work must follow [docs/DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md). The current branch-by-branch progress and accepted/pending checkpoints are tracked in [docs/WORKSTREAM_STATUS.md](WORKSTREAM_STATUS.md).
+
+The rule is to stop at an incomplete gate. A change being committed is not the same as being locally tested, and a test passing is not the same as user/team acceptance. Do not start dependent implementation until required code, design, contract or test evidence has been supplied and the user explicitly confirms the gate is accepted.
+
+Separate ChatGPT conversations are not automatically joined. Each new workstream conversation must read the shared project context, workflow and status tracker, inspect the latest repository state, identify its workstream and branch, and hand off changes/evidence through GitHub. The repository documents and commits/PRs provide continuity between conversations.
+
 ## 8. Guidance for future conversations
 
 When starting a new ChatGPT conversation about this project:
