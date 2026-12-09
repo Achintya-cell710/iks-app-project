@@ -73,7 +73,10 @@ The backend scaffold has been committed to `feature/backend-setup`. It contains:
 - `backend/app/calculations/angles.py`: degree normalisation helper for circular angles.
 - `backend/app/calculations/tithi.py`: pure 1-based Tithi index from Sun/Moon longitudes.
 - `backend/app/calculations/nakshatra.py`: pure 1-based Nakshatra index from Moon sidereal longitude.
+- `backend/app/calculations/yoga.py`: pure 1-based Yoga index from the sum of Sun and Moon longitudes.
+- `backend/app/calculations/karana.py`: pure 1-based half-Tithi position (1–60) from Moon-Sun elongation; traditional name mapping is intentionally separate and not yet implemented.
 - `backend/tests/test_panchang_calculations.py`: unit tests for angle normalisation, Tithi boundaries/wrap-around and Nakshatra segment boundaries.
+- `backend/tests/test_yoga_karana.py`: unit tests for Yoga boundaries/wrap-around and Karana half-Tithi positions.
 - `backend/app/services/`: reserved for application services.
 - `backend/app/schemas/`: reserved for request/response schemas.
 - `backend/tests/test_health.py`: root and health endpoint tests.
@@ -97,7 +100,7 @@ The developer successfully:
 
 The terminal showed a non-fatal Starlette deprecation warning about using `httpx` with `starlette.testclient` and recommending `httpx2`. The tests still passed. Review dependency compatibility before changing the test stack; do not treat this warning as a failing test.
 
-The first pure Tithi and Nakshatra calculation modules and their unit tests have since been added to `feature/backend-setup`. The developer still needs to pull the latest branch changes and run the expanded local test suite; those new tests have not yet been executed on the developer's machine.
+The pure Tithi and Nakshatra modules were added and locally verified by the developer: **18 tests passed** (including the original API tests). Yoga and Karana index modules and their boundary tests have since been added to `feature/backend-setup`; the developer still needs to pull these latest changes and run the expanded suite. The Yoga and Karana tests have not yet been executed on the developer's machine.
 
 ### Run locally (Windows PowerShell)
 
@@ -152,11 +155,12 @@ Keep a clear distinction between historical Indian astronomical models and moder
 1. Pull the latest `feature/backend-setup` branch and run the expanded local tests, including the new Tithi/Nakshatra tests.
 2. Resolve or consciously accept the test-client deprecation warning after checking compatible package options.
 3. Agree on the Panchang calculation convention and trusted validation reference.
-4. Extend pure calculations with Yoga and Karana, with boundary-focused unit tests.
-5. Select and review an ephemeris library and its licence; implement solar/lunar positions.
-6. Build a sunrise-aware daily Panchang service with explicit location/time-zone conventions.
-7. Add API schemas/routes and validation tests.
-8. Agree the API contract with the frontend teammate.
+4. Pull latest Yoga/Karana changes and run the expanded test suite; implement and review traditional Karana name mapping as a separately tested sequence.
+5. Agree on the Panchang calculation convention and trusted validation reference (including ayanamsha, coordinate frame, location/time-zone and sunrise convention).
+6. Select and review an ephemeris library and its licence; implement solar/lunar positions.
+7. Build a sunrise-aware daily Panchang service with explicit location/time-zone conventions.
+8. Add API schemas/routes and validation tests.
+9. Agree the API contract with the frontend teammate.
 
 ## 8. Guidance for future conversations
 
