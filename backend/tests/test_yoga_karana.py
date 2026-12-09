@@ -17,7 +17,9 @@ def test_yoga_index_reaches_twenty_seventh_segment() -> None:
 
 
 def test_yoga_index_wraps_at_360_degrees() -> None:
-    assert yoga_index(350.0, 23.3333333333333) == 2
+    # 350 + 25 = 375 degrees; after wrapping this is 15 degrees,
+    # safely inside the second yoga segment (avoids a float boundary).
+    assert yoga_index(350.0, 25.0) == 2
 
 
 def test_karana_index_starts_at_one() -> None:
