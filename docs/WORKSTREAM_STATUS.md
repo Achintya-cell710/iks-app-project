@@ -44,3 +44,12 @@
 | Frontend implementation | Approved design + API contract consumed, local checks passed | Pending |
 | End-to-end integration | Integrated test evidence and explicit user/team approval | Pending |
 | Release readiness | Clean setup, reviewed changes, known limitations and approval | Pending |
+
+
+## UI/UX resubmission — 2026-12-13
+
+| Workstream | Branch | Status | Evidence / blocker |
+|---|---|---|---|
+| UI/UX (Member 3) | `feature/uiux-regional-dates-nakshatra` | Resubmission in progress | UI-only changes are isolated from Panchang/Tithi research, which is submitted separately in PR #4. Shaka formatting has a safe unavailable state; the fixed city list is documented as prototype-only. Actual phone/tablet/desktop viewport verification evidence remains required before this PR is marked ready. |
+
+**Production constraints:** the curated fixed city list is not authoritative location coverage. Use a reliable reverse-geocoding provider's administrative-state result, or require explicit user confirmation. Never substitute a Gregorian date when Shaka formatting fails. Keep PR #3 open and unmerged pending project-lead approval.

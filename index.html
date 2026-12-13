@@ -141,6 +141,40 @@ button.chip{font:inherit;font-size:12px;cursor:pointer;color:var(--cy);min-heigh
 .rs button{display:flex;justify-content:space-between;align-items:center;width:100%;font:inherit;font-size:14px;color:var(--txt);background:none;border:0;border-bottom:1px solid var(--line);padding:12px 14px;cursor:pointer;text-align:left;min-height:48px}
 .rs button:last-child{border-bottom:0}.rs small{color:var(--mut);font-size:12px}
 .rs .lbl,.rs .empty{padding:12px 14px;font-size:12.5px;color:var(--mut);line-height:1.5}
+.term-link{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0;border:0;background:none;color:var(--txt);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.term-link:after{content:"Tap to explore  ↗";display:inline-flex;align-items:center;padding:3px 8px;border:1px solid rgba(255,201,60,.42);border-radius:99px;background:rgba(255,201,60,.12);color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.01em;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s}
+.term-link:hover:after,.term-link:focus-visible:after{background:rgba(255,201,60,.23);border-color:var(--gold);transform:translateY(-1px)}
+.term-link:focus-visible{outline:2px solid var(--cy);outline-offset:5px;border-radius:5px}
+.term-link:active:after{transform:scale(.97)}
+.term-link:focus-visible,.nk-close:focus-visible{outline:2px solid var(--cy);outline-offset:4px;border-radius:5px}
+.nk-modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,2,12,.78);backdrop-filter:blur(7px)}
+.nk-modal[hidden]{display:none}
+.nk-dialog{position:relative;width:100%;max-width:390px;max-height: min(82dvh,620px);overflow:auto;padding:26px 21px 20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,#211533,#100b1d);box-shadow:0 18px 65px rgba(0,0,0,.5);animation:nk-pop .2s ease}
+@keyframes nk-pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.nk-close{position:absolute;right:12px;top:12px;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--glass);color:var(--txt);font-size:25px;line-height:1;cursor:pointer}
+.nk-kicker{font-size:10px;letter-spacing:.12em;color:var(--cy);font-weight:700;margin:2px 44px 9px 0}
+.nk-dialog h2{font-family:Unbounded,sans-serif;font-size:19px;color:var(--gold);margin:0 42px 4px 0}
+.nk-local{font-size:14px;color:var(--mut);margin-bottom:20px}
+.nk-question{font-size:13px;font-weight:700;color:var(--txt);margin:0 0 6px}
+.nk-summary{font-size:13px;line-height:1.6;color:#D8CCF0;margin:0 0 16px}
+.nk-modal-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nk-modal-facts div{padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--glass);min-width:0}
+.nk-modal-facts small{display:block;color:var(--mut);font-size:10px;margin-bottom:4px}
+.nk-modal-facts b{font-size:12px;color:var(--txt);overflow-wrap:anywhere}
+.nk-footnote{font-size:10px;line-height:1.45;color:var(--mut);margin:13px 0 0}
+@media(prefers-reduced-motion:reduce){.nk-dialog{animation:none}}
+.regional-date{margin-top:7px;color:var(--gold);font-family:Outfit,sans-serif;font-size:15px;font-weight:700;line-height:1.4;text-align:left}
+.regional-date-note{margin-top:2px;color:var(--mut);font-size:10.5px;line-height:1.35;text-align:left}
+.nk-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+.nk-facts span{padding:8px 9px;border:1px solid var(--line);border-radius:10px;background:var(--glass);font-size:11.5px;color:var(--txt)}
+.nk-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;max-height:160px;overflow-y:auto}
+.nk-list button{border:1px solid var(--line);border-radius:99px;padding:7px 10px;background:var(--glass);color:var(--mut);font:inherit;font-size:11px;cursor:pointer}
+.nk-list button[aria-pressed="true"]{background:rgba(255,201,60,.16);border-color:var(--gold);color:var(--gold)}
+#wh [data-nak]{cursor:pointer}#wh [data-nak]:focus{outline:none;filter:drop-shadow(0 0 5px var(--gold))}
+/* Keep the city picker inside the visible area when the mobile keyboard opens. */
+.sw{height:var(--vvh,100dvh);top:var(--vvtop,0px);bottom:auto;inset-inline:0}
+.sheet{max-height:calc(var(--vvh,100dvh) - 16px);overscroll-behavior:contain}
+.rs{max-height:min(250px,calc(var(--vvh,100dvh) - 320px));overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
 .spin{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--cy);animation:spin .9s linear infinite;margin-bottom:12px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:10;background:var(--gold);color:#10081c;font-size:13px;font-weight:600;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}
 #toast.on{opacity:1}
@@ -183,21 +217,21 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
 <main>
   <section class="screen on" id="s-today">
     <div class="top">
-      <div><div class="brand dv">कालदृष्टि</div><div class="sub" id="dt"></div></div>
+      <div><div class="brand dv">कालदृष्टि</div><div class="sub" id="dt"></div><div class="regional-date" id="regional-date" lang="mr" aria-live="polite"></div><div class="regional-date-note" id="regional-date-note"></div></div>
       <button class="chip" id="locb" type="button" aria-haspopup="dialog"><span id="loct">Set location</span> ▾</button>
     </div>
     <div class="hero">
       <div class="moonw"><div class="ring"></div><div class="ring ring2"></div><svg id="moon" width="176" height="176" viewBox="0 0 176 176" aria-label="Current Moon phase"></svg></div>
-      <div class="tname or" id="tn"></div>
+      <button class="tname or term-link" id="tn" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button>
       <div class="tsub" id="ts"></div>
       <div class="bar" title="Progress of the current tithi"><i id="tp"></i></div>
       <div class="tsub" id="te" style="margin-top:6px"></div>
     </div>
     <div class="grid">
-      <div class="card"><small>Nakshatra</small><b id="nk"></b></div>
-      <div class="card"><small>Yoga</small><b id="yg"></b></div>
-      <div class="card"><small>Karana</small><b id="kr"></b></div>
-      <div class="card"><small>Vara</small><b id="vr"></b></div>
+      <div class="card"><small>Nakshatra</small><button class="term-link" id="nk" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
+      <div class="card"><small>Yoga</small><button class="term-link" id="yg" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
+      <div class="card"><small>Karana</small><button class="term-link" id="kr" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
+      <div class="card"><small>Vara</small><button class="term-link" id="vr" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
       <div class="card wide"><small>Moon lit tonight</small><b id="il"></b></div>
       <div class="card"><small>Nakshatra pada</small><b id="pd"></b></div>
       <div class="card"><small>Nakshatra lord</small><b id="nl"></b></div>
@@ -214,15 +248,17 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
     <h2>Nakshatra wheel</h2>
     <svg class="wheel" id="wh" viewBox="-160 -160 320 320" aria-label="27 nakshatras with the Moon’s position"></svg>
     <div class="card" style="margin-top:12px"><small>The Moon is in</small><b id="wn"></b><div class="tsub" id="wd" style="text-align:left;margin-top:6px"></div></div>
+    <div class="card nk-explorer" style="margin-top:12px"><small>Explore Nakshatra</small><b id="nkd-name"></b><div class="nk-facts"><span id="nkd-deity"></span><span id="nkd-lord"></span><span id="nkd-symbol"></span><span id="nkd-pada"></span></div><p class="tsub" id="nkd-meaning" style="text-align:left;margin:8px 0 0"></p><div class="nk-list" id="nks" aria-label="Choose a Nakshatra"></div></div>
 <div class="card" style="margin-top:12px"><small>Saptarishi, the seven sages (the Big Dipper)</small><svg class="art" viewBox="0 0 250 120" aria-label="Saptarishi constellation"><polyline points="30,52 72,68 114,60 154,64 206,40 218,88 164,98 154,64" fill="none" style="stroke:var(--cy)" stroke-opacity=".5" stroke-dasharray="3 4"/><circle cx="30" cy="52" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="30" y="67" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Marichi</text><circle cx="72" cy="68" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="72" y="83" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Vasishtha</text><circle cx="114" cy="60" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="114" y="75" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Angirasa</text><circle cx="154" cy="64" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="154" y="79" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Atri</text><circle cx="206" cy="40" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="206" y="55" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Kratu</text><circle cx="218" cy="88" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="218" y="103" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Pulaha</text><circle cx="164" cy="98" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="164" y="113" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Pulastya</text></svg></div>
 </div>
     <div class="pane" id="p-gr">
     <h2>Seven day-lords</h2>
     <svg class="art" id="orb" viewBox="-150 -150 300 300" aria-label="Planets orbiting the Sun"></svg>
     <div class="gl" id="gl"></div>
-    <h2 style="margin-top:20px">Hora clock <span class="demo">Demo data</span></h2>
+    <h2 style="margin-top:20px">24-Hora timetable <span class="demo">Demo data</span></h2>
+    <div class="card"><small>Current Hora</small><b id="hora-current"></b><p class="note">Illustrative clock · sunrise assumed at 06:00.</p></div>
     <div class="hora" id="hora"></div>
-    <p class="note">Each day is split into 24 horas, one hour each, ruled by the grahas in a fixed order. Demo data only: times assume sunrise at 06:00. Real horas will follow local sunrise and sunset.</p>
+    <p class="note">Illustrative demo only: this preview uses 24 equal one-hour slots and assumes sunrise at 06:00. This is not a universal Hora duration. Production Hora periods will use the selected convention and the local day's sunrise and sunset, producing variable-length daytime and nighttime periods.</p>
     <p class="note">Every weekday is named after a graha. The drawing is not to scale.</p>
   </div>
   </section>
@@ -271,6 +307,8 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
   <button class="on" data-s="today"><b>◐</b>Today</button>
   <button data-s="sky"><b>✦</b>Sky</button>
   <button data-s="cal"><b>▦</b>Calendar</button>
+  <button data-s="grahas"><b>☉</b>Grahas</button>
+  <button data-s="eras"><b>◷</b>Eras</button>
   <button data-s="learn"><b>❂</b>Learn</button>
 </nav>
 </div>
@@ -284,6 +322,23 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
   <div class="v" id="v-search" hidden><h3>Choose a city</h3><input id="q" type="search" placeholder="Search city or state" autocomplete="off" aria-label="Search city or state"><div class="rs" id="rs"></div><button class="btn" type="button" data-a="gps">Use my current location</button></div>
  </div>
 </div>
+<div id="nk-modal" class="nk-modal" hidden>
+  <section class="nk-dialog" role="dialog" aria-modal="true" aria-labelledby="nk-modal-title" aria-describedby="nk-modal-summary">
+    <button class="nk-close" id="nk-close" type="button" aria-label="Close Nakshatra details">×</button>
+    <div class="nk-kicker" id="nk-modal-kicker">PANCHANG GUIDE · NAKSHATRA</div>
+    <h2 id="nk-modal-title"></h2>
+    <div class="nk-local" id="nk-modal-local"></div>
+    <p class="nk-question" id="nk-modal-question">What does this name mean?</p>
+    <p class="nk-summary" id="nk-modal-summary"></p>
+    <div class="nk-modal-facts">
+      <div><small id="nk-label-symbol">Symbol</small><b id="nk-modal-symbol"></b></div>
+      <div><small id="nk-label-deity">Presiding deity</small><b id="nk-modal-deity"></b></div>
+      <div><small id="nk-label-lord">Ruling planet</small><b id="nk-modal-lord"></b></div>
+      <div><small id="nk-label-pada">Current pada</small><b id="nk-modal-pada"></b></div>
+    </div>
+    <p class="nk-footnote">Traditional associations; interpretations may vary across Panchang traditions.</p>
+  </section>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
@@ -291,6 +346,36 @@ const YOG=['Vishkambha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Su
 const TIT=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi'];
 const KR=['Bava','Balava','Kaulava','Taitila','Gara','Vanija','Vishti'];
 const VAR=['Ravivara','Somavara','Mangalavara','Budhavara','Guruvara','Shukravara','Shanivara'];
+const NAK_DATA=[
+ ['Ashwini','Ashvins','Ketu','Horse head','Healing, swift beginnings and movement.'],
+ ['Bharani','Yama','Venus','Yoni','Bearing, restraint and transformation.'],
+ ['Krittika','Agni','Sun','Flame / blade','Purification, discernment and sharp focus.'],
+ ['Rohini','Prajapati','Moon','Ox cart / chariot','Growth, fertility and creative abundance.'],
+ ['Mrigashira','Soma','Mars','Deer head','Seeking, curiosity and exploration.'],
+ ['Ardra','Rudra','Rahu','Teardrop','Storm, change and renewal after upheaval.'],
+ ['Punarvasu','Aditi','Jupiter','Quiver','Return, restoration and renewal.'],
+ ['Pushya','Brihaspati','Saturn','Lotus / udder','Nourishment, support and learning.'],
+ ['Ashlesha','Nagas','Mercury','Coiled serpent','Interconnection, insight and hidden knowledge.'],
+ ['Magha','Pitrs','Ketu','Royal throne','Ancestry, heritage and responsibility.'],
+ ['Purva Phalguni','Bhaga','Venus','Hammock / front legs of a bed','Enjoyment, creativity and partnership.'],
+ ['Uttara Phalguni','Aryaman','Sun','Bed / back legs of a bed','Commitment, contracts and lasting support.'],
+ ['Hasta','Savitar','Moon','Hand','Skill, craft and the power to shape.'],
+ ['Chitra','Tvashtar','Mars','Bright jewel','Design, beauty and skilled creation.'],
+ ['Swati','Vayu','Rahu','Young shoot / coral','Independence, flexibility and movement.'],
+ ['Vishakha','Indra and Agni','Jupiter','Triumphal arch','Purpose, ambition and determined effort.'],
+ ['Anuradha','Mitra','Saturn','Lotus','Friendship, cooperation and devotion.'],
+ ['Jyeshtha','Indra','Mercury','Earring / umbrella','Leadership, protection and seniority.'],
+ ['Mula','Nirriti','Ketu','Roots','Going to the root, investigation and release.'],
+ ['Purva Ashadha','Apas','Venus','Fan / winnowing basket','Cleansing, resilience and confidence.'],
+ ['Uttara Ashadha','Vishvadevas','Sun','Elephant tusk','Enduring achievement and shared values.'],
+ ['Shravana','Vishnu','Moon','Ear / three footsteps','Listening, learning and transmission of knowledge.'],
+ ['Dhanishta','Eight Vasus','Mars','Drum','Rhythm, resources and collective prosperity.'],
+ ['Shatabhisha','Varuna','Rahu','Empty circle','Inquiry, healing and uncovering what is hidden.'],
+ ['Purva Bhadrapada','Aja Ekapada','Jupiter','Sword / front of a funeral cot','Intensity, resolve and inner transformation.'],
+ ['Uttara Bhadrapada','Ahirbudhnya','Saturn','Back of a funeral cot','Depth, steadiness and quiet strength.'],
+ ['Revati','Pushan','Mercury','Fish / drum','Nourishment, safe journeys and completion.']
+];
+let selectedNakshatra=0, currentPada=1, currentLocation=null;
 const R=Math.PI/180, $=s=>document.querySelector(s);
 const tName=t=>t==29?'Amavasya':t==14?'Purnima':TIT[t%15];
 const pak=t=>t<15?'Shukla':'Krishna';
@@ -314,9 +399,159 @@ function drawMoon(el){
   <path d="${moonPath(el,76,88)}" fill="url(#mg)"/>`;
 }
 const now=new Date();
+function renderRegionalDate(){
+  const state=currentLocation&&currentLocation.state;
+  const mr=state==='Maharashtra', known=!!state, locale=mr?'mr-IN':'hi-IN', el=$('#regional-date'), note=$('#regional-date-note');
+  if(!known){
+    el.textContent='Confirm your state to display the Shaka date';
+    note.textContent='GPS coordinates alone do not identify your state. Choose a city or confirm your state.';
+    el.lang='en'; return;
+  }
+  try{el.textContent=new Intl.DateTimeFormat(locale,{calendar:'indian',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}
+  catch(e){el.textContent='Shaka date unavailable';el.lang='en';note.textContent='The Shaka calendar formatter is unavailable. No Gregorian date is shown under the Shaka label.';return;}
+  el.lang=mr?'mr':'hi';
+  note.textContent=mr?'राष्ट्रीय शक दिनदर्शिका · भारतीय राष्ट्रीय दिनदर्शिका':'राष्ट्रीय शक कैलेंडर · Indian National Calendar';
+}
+let nakModalReturn=null;
+function showPanchangPopup(category,title,local,summary,facts,question,factLabels){
+  nakModalReturn=document.activeElement;
+  $('#nk-modal-kicker').textContent='PANCHANG GUIDE · '+category.toUpperCase();
+  $('#nk-modal-title').textContent=title;
+  $('#nk-modal-local').textContent=local;
+  $('#nk-modal-question').textContent=question||'What does this mean?';
+  $('#nk-modal-summary').textContent=summary;
+  const labels=factLabels||['Symbol','Presiding deity','Ruling planet','Current pada'];
+  const ids=['symbol','deity','lord','pada'];
+  facts.forEach((v,i)=>{$('#nk-label-'+ids[i]).textContent=labels[i];$('#nk-modal-'+ids[i]).textContent=v;});
+  $('#nk-modal').hidden=false;
+  $('#nk-close').focus();
+}
+function openNakshatraPopup(index,pada){
+  const d=NAK_DATA[(index+27)%27];
+  showPanchangPopup('Nakshatra',d[0]+' Nakshatra','नक्षत्र · '+(index+1)+' of 27',d[4],[d[3],d[1],d[2],pada+' of 4'],'What does this Nakshatra mean?');
+}
+const YOGA_INFO=[
+'Traditionally associated with support, stability and overcoming obstacles.',
+'Associated with affection, warmth and harmony.',
+'Associated with vitality, well-being and longevity.',
+'Associated with good fortune and auspiciousness.',
+'Associated with beauty, radiance and grace.',
+'Traditionally regarded as challenging; assess it with the full Panchang.',
+'Associated with constructive and meritorious action.',
+'Associated with steadiness, patience and resolve.',
+'Traditionally regarded as challenging; assess it with the full Panchang.',
+'Traditionally regarded as challenging; assess it with the full Panchang.',
+'Associated with growth, increase and development.',
+'Associated with firmness, constancy and stability.',
+'Traditionally regarded as challenging; assess it with the full Panchang.',
+'Associated with joy, delight and enthusiasm.',
+'Associated with strength and firmness; traditionally assessed in context.',
+'Associated with accomplishment and success.',
+'Traditionally regarded as challenging; assess it with the full Panchang.',
+'Associated with comfort, ease and honour.',
+'Traditionally regarded as challenging; assess it with the full Panchang.',
+'Associated with auspiciousness, peace and well-being.',
+'Associated with fulfilment and completion.',
+'Associated with what can be accomplished through effort.',
+'Associated with auspiciousness and well-being.',
+'Associated with clarity, brightness and purity.',
+'Associated with creation, knowledge and sacred learning.',
+'Associated with leadership, authority and power.',
+'Traditionally regarded as challenging; assess it with the full Panchang.'
+];
+const KARANA_INFO={
+'Bava':'A movable Karana traditionally associated with vitality and constructive beginnings.',
+'Balava':'A movable Karana traditionally associated with learning, growth and auspicious effort.',
+'Kaulava':'A movable Karana traditionally associated with community, cooperation and relationships.',
+'Taitila':'A movable Karana traditionally associated with practical work and purposeful action.',
+'Gara':'A movable Karana traditionally associated with building, making and productive tasks.',
+'Vanija':'A movable Karana traditionally associated with trade, exchange and commerce.',
+'Vishti':'Also called Bhadra; traditionally considered inauspicious for many activities. Check the specific Panchang guidance.',
+'Kimstughna':'The first fixed Karana of the lunar month, traditionally associated with completion and auspicious beginnings.',
+'Shakuni':'A fixed Karana traditionally associated with strategy, counsel and careful decisions.',
+'Chatushpada':'A fixed Karana traditionally associated with four-footed beings and traditional ritual classifications.',
+'Naga':'A fixed Karana traditionally associated with the serpent symbol and traditional ritual classifications.'
+};
+const VAR_INFO=[
+['Sunday · रविवार','Sun (Surya)','Traditionally associated with the Sun, vitality, authority and renewal.'],
+['Monday · सोमवार','Moon (Chandra)','Traditionally associated with the Moon, the mind, care and nourishment.'],
+['Tuesday · मंगलवार','Mars (Mangala)','Traditionally associated with Mars, courage, energy and determined action.'],
+['Wednesday · बुधवार','Mercury (Budha)','Traditionally associated with Mercury, learning, communication and trade.'],
+['Thursday · गुरुवार','Jupiter (Guru)','Traditionally associated with Jupiter, wisdom, teaching and guidance.'],
+['Friday · शुक्रवार','Venus (Shukra)','Traditionally associated with Venus, beauty, art, comfort and relationships.'],
+['Saturday · शनिवार','Saturn (Shani)','Traditionally associated with Saturn, discipline, patience and responsibility.']
+];
+const TITHI_INFO=[
+'First lunar day of Shukla Paksha; the beginning of the waxing phase.',
+'Second lunar day of Shukla Paksha.',
+'Third lunar day of Shukla Paksha.',
+'Fourth lunar day of Shukla Paksha.',
+'Fifth lunar day of Shukla Paksha.',
+'Sixth lunar day of Shukla Paksha.',
+'Seventh lunar day of Shukla Paksha.',
+'Eighth lunar day of Shukla Paksha.',
+'Ninth lunar day of Shukla Paksha.',
+'Tenth lunar day of Shukla Paksha.',
+'Eleventh lunar day; observed as an important fasting day in many Hindu traditions.',
+'Twelfth lunar day of Shukla Paksha.',
+'Thirteenth lunar day of Shukla Paksha.',
+'Fourteenth lunar day, just before Purnima.',
+'Full Moon tithi, when the Moon is opposite the Sun.',
+'First tithi after the Full Moon, beginning Krishna Paksha.',
+'Second lunar day of Krishna Paksha.',
+'Third lunar day of Krishna Paksha.',
+'Fourth lunar day of Krishna Paksha.',
+'Fifth lunar day of Krishna Paksha.',
+'Sixth lunar day of Krishna Paksha.',
+'Seventh lunar day of Krishna Paksha.',
+'Eighth lunar day of Krishna Paksha.',
+'Ninth lunar day of Krishna Paksha.',
+'Tenth lunar day of Krishna Paksha.',
+'Eleventh lunar day of Krishna Paksha; observed as an important fasting day in many traditions.',
+'Twelfth lunar day of Krishna Paksha.',
+'Thirteenth lunar day of Krishna Paksha.',
+'Fourteenth lunar day, just before Amavasya.',
+'New Moon tithi, when the Moon is near conjunction with the Sun.'
+];
+function openTithiInfo(){
+  const p=pj(now.getTime()), name=tName(p.t), phase=pak(p.t), idx=p.t===14?14:p.t===29?29:p.t;
+  showPanchangPopup('Tithi',name+' Tithi',phase+' Paksha · '+(p.t+1)+' of 30',TITHI_INFO[idx],
+    ['Lunar day','Sun–Moon angle','About 12° per Tithi',phase+' Paksha'],'What does this Tithi mean?',['Calendar unit','Based on','Typical span','Lunar fortnight']);
+}
+function openYogaInfo(){
+  const p=pj(now.getTime()),name=YOG[p.yog];
+  showPanchangPopup('Yoga',name+' Yoga','Yoga '+(p.yog+1)+' of 27',YOGA_INFO[p.yog],
+    ['One of 27 Yogas','Sun + Moon longitudes','One of five Panchang limbs','Current daily Yoga'],'What does this Yoga mean?',['Total in cycle','Calculated from','Panchang role','Today’s value']);
+}
+function openKaranaInfo(){
+  const p=pj(now.getTime()),name=p.kn;
+  showPanchangPopup('Karana',name+' Karana','Half of a Tithi',KARANA_INFO[name]||'A Karana is half of a Tithi. There are 11 named Karanas in the traditional system.',
+    ['Half of a Tithi','11 named Karanas','Movable or fixed','Panchang element'],'What does this Karana mean?',['Definition','Total names','Classification','Panchang role']);
+}
+function openVaraInfo(){
+  const d=VAR_INFO[now.getDay()];
+  showPanchangPopup('Vara',d[0]+' Vara','Weekday in the Panchang',d[2],
+    ['Planetary association',d[1],'One of five Panchang limbs','Weekday'],'What does this Vara mean?',['Graha','Associated planet','Panchang role','Calendar unit']);
+}
+function closeNakshatraPopup(){
+  $('#nk-modal').hidden=true;
+  if(nakModalReturn&&nakModalReturn.focus)nakModalReturn.focus();
+}
+function renderNakshatraDetails(index,pada){
+  selectedNakshatra=(index+27)%27;
+  const d=NAK_DATA[selectedNakshatra];
+  $('#nkd-name').textContent=(selectedNakshatra+1)+'. '+d[0];
+  $('#nkd-deity').textContent='देवता / Deity: '+d[1];
+  $('#nkd-lord').textContent='ग्रह स्वामी / Lord: '+d[2];
+  $('#nkd-symbol').textContent='चिह्न / Symbol: '+d[3];
+  $('#nkd-pada').textContent=selectedNakshatra===index?'वर्तमान पाद / Current pada: '+pada:'चार पाद / Four padas';
+  $('#nkd-meaning').textContent=d[4]+' Traditional associations can vary by text and lineage.';
+  $('#nks').innerHTML=NAK_DATA.map((x,i)=>`<button type="button" data-nak-select="${i}" aria-pressed="${i===selectedNakshatra}">${i+1}. ${x[0]}</button>`).join('');
+}
 function today(){
   const p=pj(now.getTime()), el=p.el, into=(el%12)/12, hrs=Math.round((12-el%12)/12.19*24);
   $('#dt').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  renderRegionalDate();
   drawMoon(el);
   $('#tn').textContent=pak(p.t)+' '+tName(p.t);
   $('#ts').textContent=el<180?'Waxing Moon, Sun–Moon angle '+Math.round(el)+'°':'Waning Moon, Sun–Moon angle '+Math.round(el)+'°';
@@ -329,13 +564,15 @@ function today(){
   let h='<circle r="150" fill="none" stroke="rgba(61,245,160,.3)" stroke-dasharray="2 5"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="120s" repeatCount="indefinite"/></circle>';
   for(let i=0;i<27;i++){
     const a0=i*u+.6,a1=(i+1)*u-.6,[x0,y0]=P(a0,128),[x1,y1]=P(a1,128),[x2,y2]=P(a1,86),[x3,y3]=P(a0,86),[tx,ty]=P(i*u+u/2,107);
-    h+=`<path class="seg${i==p.nak?' cur':''}" d="M${x0} ${y0}A128 128 0 0 1 ${x1} ${y1}L${x2} ${y2}A86 86 0 0 0 ${x3} ${y3}Z"/><text x="${tx}" y="${(+ty+3).toFixed(1)}">${i+1}</text>`;
+    h+=`<path class="seg${i==p.nak?' cur':''}" data-nak="${i}" role="button" tabindex="0" aria-label="${NAK[i]} Nakshatra" d="M${x0} ${y0}A128 128 0 0 1 ${x1} ${y1}L${x2} ${y2}A86 86 0 0 0 ${x3} ${y3}Z"/><text x="${tx}" y="${(+ty+3).toFixed(1)}" pointer-events="none">${i+1}</text>`;
   }
   const [mx,my]=P(p.sm,137);
   h+=`<circle cx="${mx}" cy="${my}" r="10" fill="#F4E3B0" style="filter:drop-shadow(0 0 10px #B388FF)"/><circle r="52" fill="rgba(20,9,31,.8)" stroke="rgba(255,201,60,.5)"/><text y="-4" style="font-size:13px;fill:#FFC93C;font-family:Unbounded">${NAK[p.nak].split(' ')[0]}</text><text y="12" style="font-size:9px">Nakshatra ${p.nak+1} of 27</text>`;
   $('#wh').innerHTML=h;
   $('#wn').textContent=NAK[p.nak];
-  $('#wd').textContent='The Moon crosses one nakshatra, a 13°20′ slice of the sky, in about a day. It visits all 27 in roughly 27 days. Each nakshatra has 4 padas and is also split into 9 unequal parts ruled by the Vimshottari grahas, which gives the sub-lord.';
+  $('#wd').textContent='The Moon crosses one nakshatra, a 13°20′ segment of the ecliptic. Each nakshatra is divided into four padas of 3°20′ each.';
+  currentPada=Math.floor((p.sm%(360/27))/((360/27)/4))+1;
+  renderNakshatraDetails(p.nak,currentPada);
 }
 // calendar
 let cur=new Date(now.getFullYear(),now.getMonth(),1), sel=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -361,9 +598,17 @@ function lab(){const a=+$('#rg').value,t=Math.floor(a/12);
   $('#lo').textContent=a+'° → '+pak(t)+' '+tName(t);}
 $('#rg').oninput=lab;
 // nav
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
+function activateScreen(id){
   document.querySelectorAll('.nav button,.screen').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on');$('#s-'+b.dataset.s).classList.add('on');$('main').scrollTop=0;});
+  const target=$('#s-'+id);if(target)target.classList.add('on');
+  const nav=document.querySelector('.nav button[data-s="'+id+'"]');if(nav)nav.classList.add('on');
+  $('main').scrollTop=0;
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.s==='grahas'){activateScreen('sky');document.querySelector('[data-p="p-gr"]').click();document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));}
+  else if(b.dataset.s==='eras'){activateScreen('learn');document.querySelector('[data-p="p-er"]').click();document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));}
+  else activateScreen(b.dataset.s);
+});
 // splash
 const sp=$('#splash'),go=()=>{sp.classList.add('off');setTimeout(()=>{if(typeof intro==='function')intro()},700)};
 sp.onclick=go;sp.onkeydown=e=>{if(e.key=='Enter'||e.key==' ')go()};setTimeout(go,2800);
@@ -399,9 +644,9 @@ const hh=n=>String(n%24).padStart(2,'0')+':00';
 function horaUI(){
   const t=new Date(),e=new Date(t.getTime()-216e5),h0=e.getHours(),b=CH.indexOf(DL[e.getDay()]);
   const q=sub(pj(t.getTime()).sm);$('#pd').textContent=q.pada+' of 4';$('#nl').textContent=q.lord;$('#sb').textContent=q.sub;
-  const nowL=CH[(b+h0)%7];$('#hr').textContent=nowL+' hora, till '+hh(h0+7);
+  const nowL=CH[(b+h0)%7];$('#hr').textContent=nowL+' hora · demo';$('#hora-current').textContent=nowL+' Hora · illustrative slot';
   let h='';for(let i=0;i<24;i++){const L=CH[(b+i)%7],c=HC[L],on=i==h0;
-    h+=`<div class="${on?'now':''}" style="${on?`background:${c};box-shadow:0 0 24px ${c}`:''}"><i style="background:${c}"></i>${hh(i+6)}<b>${L}</b></div>`}
+    h+=`<div class="${on?'now':''}" style="${on?`background:${c};box-shadow:0 0 24px ${c}`:''}"><i style="background:${c}"></i>Slot ${i+1}<b>${L}</b></div>`}
   $('#hora').innerHTML=h;
 }
 horaUI();setInterval(horaUI,60000);
@@ -411,28 +656,47 @@ document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{cons
   g.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
   g.parentElement.querySelectorAll(':scope>.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));}));
 // ---- location flow
-const CITIES=[['Pune','Maharashtra',18.52,73.86],['Mumbai','Maharashtra',19.08,72.88],['Nagpur','Maharashtra',21.15,79.09],['Nashik','Maharashtra',19.99,73.79],['Kolhapur','Maharashtra',16.70,74.24],['Delhi','Delhi',28.61,77.21],['Bengaluru','Karnataka',12.97,77.59],['Mysuru','Karnataka',12.30,76.64],['Chennai','Tamil Nadu',13.08,80.27],['Madurai','Tamil Nadu',9.93,78.12],['Coimbatore','Tamil Nadu',11.02,76.96],['Hyderabad','Telangana',17.39,78.49],['Visakhapatnam','Andhra Pradesh',17.69,83.22],['Tirupati','Andhra Pradesh',13.63,79.42],['Kolkata','West Bengal',22.57,88.36],['Ahmedabad','Gujarat',23.02,72.57],['Surat','Gujarat',21.17,72.83],['Vadodara','Gujarat',22.31,73.18],['Jaipur','Rajasthan',26.91,75.79],['Lucknow','Uttar Pradesh',26.85,80.95],['Varanasi','Uttar Pradesh',25.32,82.97],['Ayodhya','Uttar Pradesh',26.80,82.20],['Mathura','Uttar Pradesh',27.49,77.67],['Prayagraj','Uttar Pradesh',25.44,81.85],['Agra','Uttar Pradesh',27.18,78.02],['Ujjain','Madhya Pradesh',23.18,75.78],['Indore','Madhya Pradesh',22.72,75.86],['Bhopal','Madhya Pradesh',23.26,77.41],['Patna','Bihar',25.59,85.14],['Haridwar','Uttarakhand',29.95,78.16],['Dehradun','Uttarakhand',30.32,78.03],['Chandigarh','Chandigarh',30.73,76.78],['Amritsar','Punjab',31.63,74.87],['Puri','Odisha',19.81,85.83],['Bhubaneswar','Odisha',20.30,85.82],['Guwahati','Assam',26.14,91.74],['Thiruvananthapuram','Kerala',8.52,76.94],['Kochi','Kerala',9.93,76.27],['Panaji','Goa',15.49,73.83],['Raipur','Chhattisgarh',21.25,81.63]];
+// PROTOTYPE ONLY: this fixed, curated city list is for UI exploration, not authoritative location resolution or full geographic coverage. Production must resolve the administrative state through a reliable reverse-geocoding provider; if unresolved, ask the user to confirm it.\nconst CITIES=[['Pune','Maharashtra',18.52,73.86],['Mumbai','Maharashtra',19.08,72.88],['Nagpur','Maharashtra',21.15,79.09],['Nashik','Maharashtra',19.99,73.79],['Kolhapur','Maharashtra',16.70,74.24],['Delhi','Delhi',28.61,77.21],['Bengaluru','Karnataka',12.97,77.59],['Mysuru','Karnataka',12.30,76.64],['Chennai','Tamil Nadu',13.08,80.27],['Madurai','Tamil Nadu',9.93,78.12],['Coimbatore','Tamil Nadu',11.02,76.96],['Hyderabad','Telangana',17.39,78.49],['Visakhapatnam','Andhra Pradesh',17.69,83.22],['Tirupati','Andhra Pradesh',13.63,79.42],['Kolkata','West Bengal',22.57,88.36],['Ahmedabad','Gujarat',23.02,72.57],['Surat','Gujarat',21.17,72.83],['Vadodara','Gujarat',22.31,73.18],['Jaipur','Rajasthan',26.91,75.79],['Lucknow','Uttar Pradesh',26.85,80.95],['Varanasi','Uttar Pradesh',25.32,82.97],['Ayodhya','Uttar Pradesh',26.80,82.20],['Mathura','Uttar Pradesh',27.49,77.67],['Prayagraj','Uttar Pradesh',25.44,81.85],['Agra','Uttar Pradesh',27.18,78.02],['Ujjain','Madhya Pradesh',23.18,75.78],['Indore','Madhya Pradesh',22.72,75.86],['Bhopal','Madhya Pradesh',23.26,77.41],['Patna','Bihar',25.59,85.14],['Haridwar','Uttarakhand',29.95,78.16],['Dehradun','Uttarakhand',30.32,78.03],['Chandigarh','Chandigarh',30.73,76.78],['Amritsar','Punjab',31.63,74.87],['Puri','Odisha',19.81,85.83],['Bhubaneswar','Odisha',20.30,85.82],['Guwahati','Assam',26.14,91.74],['Thiruvananthapuram','Kerala',8.52,76.94],['Kochi','Kerala',9.93,76.27],['Panaji','Goa',15.49,73.83],['Raipur','Chhattisgarh',21.25,81.63]];
 const SW=$('#sw'),VW=['intro','locating','err','search'];let lastF=null,introDone=false;
 const ERR={denied:['Location permission is off','You blocked location access for this site. To turn it on, open your browser’s site settings and allow location, or pick a city instead.'],unavailable:['We couldn’t find your location','Check that GPS or your network is on and try again, or pick a city instead.'],timeout:['That took too long','We couldn’t get your location in time. Try again, or pick a city instead.'],unsupported:['Location isn’t available here','This browser or page can’t share your location. Pick a city instead.']};
+function syncSheetViewport(){
+  const vv=window.visualViewport, h=vv?vv.height:window.innerHeight, top=vv?vv.offsetTop:0;
+  document.documentElement.style.setProperty('--vvh',h+'px');
+  document.documentElement.style.setProperty('--vvtop',top+'px');
+}
+if(window.visualViewport){visualViewport.addEventListener('resize',syncSheetViewport);visualViewport.addEventListener('scroll',syncSheetViewport)}
+window.addEventListener('resize',syncSheetViewport);syncSheetViewport();
 function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}VW.forEach(v=>$('#v-'+v).hidden=v!==n);
-  if(n==='search'){rs('');}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>f&&f.focus(),60)}
-function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus()}
+  if(n==='search'){rs('');}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>{if(f){f.focus();if(n==='search')f.scrollIntoView({block:'nearest',behavior:'smooth'})}},80)}
+function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus();syncSheetViewport()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
-function setLoc(l,quiet){try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;if(!quiet)toast('Location set to '+l.name)}
-function nearest(la,lo){let b=null,bd=1e9;CITIES.forEach(c=>{const d=Math.hypot((c[3]-lo)*Math.cos(la*R),c[2]-la)*111;if(d<bd){bd=d;b=c}});return{c:b,d:bd}}
+function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();if(!quiet)toast('Location set to '+l.name)}
 function fail(k){$('#et').textContent=ERR[k][0];$('#em').textContent=ERR[k][1];$('#v-err [data-a=gps]').hidden=k==='unsupported';show('err')}
 function gps(){
   if(!navigator.geolocation||!window.isSecureContext)return fail('unsupported');
   show('locating');
-  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,n=nearest(la,lo),near=n.d<120;
-    setLoc({name:near?n.c[0]:la.toFixed(2)+'°N '+lo.toFixed(2)+'°E',lat:la,lon:lo,src:'gps'});closeS()},
+  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;
+    setLoc({name:la.toFixed(2)+'°N '+lo.toFixed(2)+'°E',state:null,lat:la,lon:lo,src:'gps',stateNeedsConfirmation:true});
+    show('search');toast('GPS saved. Choose a city to confirm your state and date language.')},
     e=>fail(e.code===1?'denied':e.code===3?'timeout':'unavailable'),{timeout:10000,maximumAge:6e5});
 }
 function rs(q){const t=q.trim().toLowerCase(),box=$('#rs');
   const L=CITIES.map((c,i)=>[c,i]).filter(x=>!t||x[0][0].toLowerCase().includes(t)||x[0][1].toLowerCase().includes(t));
-  box.innerHTML=(t?'':'<div class="lbl">Popular cities</div>')+(t?L:L.slice(0,8)).map(x=>`<button type="button" data-i="${x[1]}">${x[0][0]}<small>${x[0][1]}</small></button>`).join('')
+  box.innerHTML=(t?'':'<div class="lbl">Prototype city list · manual selection</div>')+(t?L:L.slice(0,8)).map(x=>`<button type="button" data-i="${x[1]}">${x[0][0]}<small>${x[0][1]}</small></button>`).join('')
    +(t&&!L.length?`<div class="empty">No city found for “${q.replace(/[<>&]/g,'')}”. Check the spelling or try the nearest big city.</div>`:'');}
 $('#q').addEventListener('input',e=>rs(e.target.value));
+$('#nk').addEventListener('click',()=>openNakshatraPopup(pj(Date.now()).nak,currentPada));
+$('#tn').addEventListener('click',openTithiInfo);
+$('#yg').addEventListener('click',openYogaInfo);
+$('#kr').addEventListener('click',openKaranaInfo);
+$('#vr').addEventListener('click',openVaraInfo);
+$('#nk-close').addEventListener('click',closeNakshatraPopup);
+$('#nk-modal').addEventListener('click',e=>{if(e.target===$('#nk-modal'))closeNakshatraPopup()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#nk-modal').hidden)closeNakshatraPopup()});
+function chooseNakshatra(i){renderNakshatraDetails(i,currentPada)}
+$('#nks').addEventListener('click',e=>{const b=e.target.closest('[data-nak-select]');if(b)chooseNakshatra(+b.dataset.nakSelect)});
+$('#wh').addEventListener('click',e=>{const p=e.target.closest('[data-nak]');if(p)chooseNakshatra(+p.dataset.nak)});
+$('#wh').addEventListener('keydown',e=>{const p=e.target.closest('[data-nak]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();chooseNakshatra(+p.dataset.nak)}});
 SW.addEventListener('click',e=>{
   if(e.target===SW||e.target.closest('.x'))return closeS();
   const a=e.target.closest('[data-a]');if(a){const k=a.dataset.a;return k==='gps'?gps():k==='search'?show('search'):closeS()}

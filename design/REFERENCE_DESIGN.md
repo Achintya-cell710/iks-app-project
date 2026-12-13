@@ -30,18 +30,20 @@ Use glows sparingly for focus/highlights. Maintain legible contrast and avoid tu
 
 ## 3. Main application structure in the reference
 
-The prototype has four bottom-navigation destinations:
+The revised application has six primary navigation destinations:
 
-1. **Today** — branded date/location header; central Moon-phase visual with orbital rings; current Tithi and progress; cards for Nakshatra, Yoga, Karana and Vara; Moon illumination.
+1. **Today** — branded date/location header; one Indian National (Shaka) date row (Marathi in Maharashtra, Hindi elsewhere once the state is confirmed); central Moon-phase visual with orbital rings; current Tithi and progress; cards for Nakshatra, Yoga, Karana, Vara and current Hora.
 2. **Sky** — circular 27-Nakshatra wheel with current segment highlighted and a short explanatory panel.
 3. **Calendar** — month grid, previous/next month controls, selected-date summary and markers for Ekadashi, Purnima and Amavasya.
-4. **Learn** — interactive Tithi Lab showing the Sun–Moon angular relationship, plus expandable educational sections about Indian astronomers and calendar concepts.
+4. **Grahas** — planetary associations and the current-Hora card with a detailed 24-period timetable. Production Hora uses the selected variable-duration sunrise/sunset convention; the current equal-hour preview is demo-only.
+5. **Eras** — explanatory calendar/era wheel and cards for Gregorian, Shaka and Vikram Samvat contexts.
+6. **Learn** — interactive Tithi Lab showing the Sun–Moon angular relationship, plus expandable educational sections about Indian astronomers and calendar concepts.
 
 The reference also has a brief splash/brand entrance, subtle star-field animation, glass cards, rounded calendar cells, restrained orbit/ring motion, and visible focus states.
 
 ## 4. Interaction and responsive expectations
 
-- Preserve a compact mobile navigation similar to the reference; adapt thoughtfully for wider screens rather than simply stretching the mobile layout.
+- Preserve six primary navigation destinations (Today, Sky, Calendar, Grahas, Eras and Learn) with a compact mobile treatment; adapt thoughtfully for wider screens rather than simply stretching the mobile layout.
 - Keep the Today screen's Moon visual as the primary focal point.
 - Make the Nakshatra wheel readable and usable, including an accessible text alternative.
 - Calendar selection and month navigation must be keyboard/touch accessible.
@@ -57,7 +59,7 @@ The supplied HTML is a visual/interaction prototype. Do not reuse its calculated
 Specifically:
 - Its `pj()` JavaScript function uses simplified approximate Sun/Moon position formulas and an approximate ayanamsha.
 - It does not use a selected production ephemeris, validated calculation conventions or a proper location-aware Panchang service.
-- "Set location" is currently a visual chip, not a working location-selection flow.
+- Location selection includes manual city selection and browser geolocation. GPS coordinates alone do not determine the state in this prototype; the user must choose a city/state before regional date language is selected. Production must use reliable reverse geocoding or explicit user confirmation, never nearest-city guessing.
 - Tithi end-time and calendar values are approximate prototype values, not reference-validated timings.
 - The Tithi Lab slider is an educational demonstration, not an astronomical ephemeris calculator.
 - Astronomer descriptions and historical claims in the prototype must be checked by the IKS research workstream before publication.
@@ -68,7 +70,7 @@ Use clearly labelled placeholder/mock data only in design exploration. Do not pr
 
 Member 3 should use this reference as the starting visual direction and prepare:
 
-- A screen/user-flow map for Today, Sky, Calendar and Learn.
+- A screen/user-flow map for Today, Sky, Calendar, Grahas, Eras and Learn.
 - Refined wireframes and high-fidelity designs for the MVP screens.
 - A reusable colour, typography, spacing, border, radius and elevation/glass-surface token set.
 - Reusable components for cards, navigation, calendar cells, badges/markers, the Moon visual, Nakshatra wheel, and educational accordions.
@@ -92,3 +94,20 @@ Frontend implementation remains gated on approved UI/UX handoff and an agreed ba
 ## 8. Source
 
 Source reference: project lead's uploaded `kaladrishti.html` interactive prototype, reviewed on 2026-12-09. The HTML is the visual reference; this document captures its design direction and known prototype limitations for cross-workstream handoff.
+
+
+## 9. Revised project-lead decisions (2026-12-13)
+
+The revised primary navigation has six destinations: Today, Sky, Calendar, Grahas, Eras and Learn. It requires one calendar only—the Indian National/Shaka Calendar—with Marathi presentation in Maharashtra and Hindi presentation outside Maharashtra after the state is reliably identified. Hora is in release one, with a current-Hora card and 24-period timetable using variable durations in production.
+
+The detailed revised screen, responsive, component, typography, interaction, accessibility and state handoff is maintained in [REVISED_UI_UX_HANDOFF.md](REVISED_UI_UX_HANDOFF.md). The HTML prototype branch includes six navigation destinations, a single Shaka calendar date row, a GPS flow that no longer guesses state from the nearest city, and an explicit current-Hora card beside a clearly labelled equal-slot demo timetable.
+
+**Important:** current prototype astronomy/Hora and calendar values remain illustrative. The Shaka date display still requires official-reference validation. GPS state detection requires production reverse-geocoding or explicit user confirmation. The equal-hour Hora preview is not the approved production duration model. Do not treat these values as production-ready or merge this branch without project-lead approval.
+
+
+## 9. Revised scope and data-safety notes (2026-12-13)
+
+- Navigation has six destinations: Today, Sky, Calendar, Grahas, Eras and Learn.
+- Show one calendar only: the Indian National (Shaka) Calendar. Never display a Gregorian date under a Shaka label; if the Shaka formatter fails, show an unavailable state.
+- The fixed city list in `index.html` is prototype-only and must not be used to infer nearest city or administrative state. Production requires reliable reverse geocoding or explicit user confirmation.
+- Responsive layout expectations are documented for phone, tablet and desktop in `design/REVISED_UI_UX_HANDOFF.md`. Actual viewport verification evidence must be recorded separately and only after running the page at those sizes.
