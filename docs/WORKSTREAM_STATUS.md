@@ -2,11 +2,11 @@
 
 > Shared tracker for backend, UI/UX, frontend and integration. Update this file only when repository state or verification evidence changes.
 >
-> Last updated: 2026-12-12
+> Last updated: 2026-12-13
 
 ## Overall status
 
-**Current phase:** The existing backend foundation and pure calculation suite have user-reported verification (26 tests passed). A separate location-foundation branch now contains coordinate/timezone validation and a draft API contract. The new location work has been added to GitHub but has **not yet been run locally or accepted**. Member 4's IKS research and the UI/UX handoff remain upstream review gates for production Panchang/Hora calculations and frontend integration.
+**Current phase:** The existing backend foundation and pure calculation suite have user-reported verification (26 tests passed). The location-foundation branch contains coordinate/timezone validation and a draft API contract; its local verification and acceptance are pending. The React web frontend foundation has been added on `feature/frontend-foundation`; local build verification is pending. Member 4's IKS research, the UI/UX handoff and API contract review remain upstream gates for production screens and integration.
 
 | Workstream | Branch | Status | Latest evidence / blocker |
 |---|---|---|---|
@@ -25,7 +25,7 @@
 - Existing backend baseline branch: `feature/backend-setup`.
 - Current location-foundation branch: `feature/backend-location-foundation`.
 - Backend: Python + FastAPI; SQLite/PostgreSQL choice and database layer to be implemented when required.
-- Frontend framework and web/mobile packaging remain to be confirmed by the team.
+- Frontend platform selected by the project lead on 2026-12-13: React web, using Vite.
 - The HTML prototype is a design reference, not a source of production astronomical values.
 - Location input is initially supplied by the client: latitude, longitude, IANA timezone and optional display label. The backend validates these values; it does not yet geocode, infer timezone, persist preferences, or calculate sunrise/sunset.
 - Hora is being considered as an additional feature; traditional rules and calculation conventions must be documented and approved before production implementation.
@@ -48,6 +48,7 @@
 | Panchang/Hora conventions and IKS requirements | Written research specification, trusted reference cases and explicit user/team approval | Pending |
 | UI/UX handoff | Approved flows, responsive screens, component states and explicit project lead approval | Pending |
 | Backend/API contract | Versioned schemas/examples and frontend agreement, followed by project lead approval | Draft added; review pending |
-| Frontend foundation | React web scaffold, local build result, and project lead review | Added; local verification pending |\n| Frontend implementation | Approved design + API contract consumed, local checks passed | Pending |
+| Frontend foundation | React web scaffold, local build result, and project lead review | Added; local verification pending |
+| Frontend implementation | Approved design + API contract consumed, local checks passed | Pending |
 | End-to-end integration | Integrated test evidence and explicit user/team approval | Pending |
 | Release readiness | Clean setup, reviewed pull requests, known limitations and approval | Pending |
