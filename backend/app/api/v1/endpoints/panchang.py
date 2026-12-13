@@ -31,7 +31,7 @@ def get_panchang(
 ) -> None:
     """Validate the v1 request and fail closed until an approved profile exists."""
     try:
-        requested_date = Date.strptime(date, "%Y-%m-%d").date()
+        requested_date = datetime.strptime(date, "%Y-%m-%d").date()
     except ValueError as exc:
         raise APIError(400, "INVALID_DATE", "date must use YYYY-MM-DD format.") from exc
 
