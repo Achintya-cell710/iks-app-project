@@ -54,6 +54,7 @@
 - Completed Tithi source verification with exact section/article and printed-page details, including Sewell & Dīkshit Article 29 (printed p. 13) for the Paksha-ordinal versus full-month Amavasya numbering distinction.
 - Added a dated-provenance IMD daily-entry transcription fixture for 13 December 2026. It is explicitly a manual transcription of the dynamic online entry, not an archived official PDF or screenshot.
 - Documented IMD beyond-midnight notation: `30:05` resolves to 06:05 IST on 14 December 2026 while remaining part of the 13 December sunrise-based Panchang entry.
+- Added a 13 December 2026 Current Tithi/Udaya Tithi regression case: Chaturthi ends at approximately 16:48 IST; at 17:21 IST Current Tithi is Panchami while Udaya Tithi remains Chaturthi.
 - Kept the Hora comparison separate: 12+12 independently normalized day/night intervals versus the textual 1/24 Ahoratra description. **Hora duration: Pending Project Decision**; neither model is approved.
 - Reference edition/year, baseline station/city, sunrise-versus-current display, sidereal convention/ayanamsha, regional profile and festival scope remain open project decisions.
 - PR #4 remains open and in draft. No merge, Gate 1 acceptance, or implementation approval has occurred.
