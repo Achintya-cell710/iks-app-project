@@ -755,7 +755,8 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('kd-loc')||'null')}catc
 if(saved&&saved.name)setLoc(saved,true);
 $('#locb').onclick=()=>show(saved&&saved.name||$('#loct').textContent!=='Set location'?'search':'intro');
 function intro(){if(introDone)return;introDone=true;if(!(saved&&saved.name))show('intro')}
-today();cal();lab();\nsetInterval(()=>{now=new Date();today();cal();},60000);
+today();cal();lab();
+setInterval(()=>{now=new Date();today();cal();},60000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
