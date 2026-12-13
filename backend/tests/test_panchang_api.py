@@ -26,6 +26,12 @@ def test_panchang_rejects_invalid_date_with_contract_error() -> None:
     assert response.json()["error"]["code"] == "INVALID_DATE"
 
 
+def test_panchang_rejects_non_padded_date() -> None:
+    response = client.get("/api/v1/panchang", params={**BASE, "date":"2026-1-3"})
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "INVALID_DATE"
+
+
 def test_panchang_rejects_invalid_timezone() -> None:
     response = client.get("/api/v1/panchang", params={**BASE, "timezone":"Mars/Olympus_Mons"})
     assert response.status_code == 400
