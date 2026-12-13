@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>KalaDrishti · कालदृष्टि</title>
-<meta name="claude:search" content="KalaDrishti is an interactive prototype of an Indian astronomy and calendar app. It shows a live Moon phase, tithi, nakshatra, yoga and karana, a rotating 27-nakshatra wheel, a month calendar with Ekadashi, Purnima and Amavasya markers, and an eras wheel showing Indian months, seasons and calendar year systems. Deep plum look with violet, gold and mint glow. Similar to a Panchang or Hindu calendar app.">
+<meta name="claude:search" content="KalaDrishti is an interactive prototype of an Indian astronomy and calendar app. It shows a live Moon phase, tithi, nakshatra, yoga and karana, a rotating 27-nakshatra wheel, a month calendar with Ekadashi, Purnima and Amavasya markers, an educational Tithi Lab slider for exploring the Sun–Moon angle, and an eras wheel showing Indian months, seasons and calendar year systems. Deep plum look with violet, gold and mint glow. Similar to a Panchang or Hindu calendar app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0A0612">
@@ -278,6 +278,23 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
     <div class="card"><small>One year, many new years</small><div class="tags"><span>Gudi Padwa, Maharashtra</span><span>Ugadi, Karnataka and Andhra</span><span>Vishu, Kerala</span><span>Puthandu, Tamil Nadu</span><span>Baisakhi, Punjab</span><span>Bohag Bihu, Assam</span></div></div>
     <p class="note">Year numbers are approximate and change at the Hindu new year in spring.</p>
   </section>
+
+  <section class="screen" id="s-learn">
+    <h2>Tithi Lab</h2>
+    <div class="lab">
+      <p>A tithi is the time the Moon takes to gain 12° on the Sun. Drag the Moon around the Sun and watch the tithi change.</p>
+      <svg viewBox="-70 -70 140 140" width="150" height="150" style="display:block;margin:0 auto" aria-hidden="true">
+        <circle r="50" fill="none" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 4"/>
+        <circle cy="-50" r="9" fill="#B388FF" style="filter:drop-shadow(0 0 8px #B388FF)"/>
+        <line id="ln" x1="0" y1="0" x2="0" y2="-50" stroke="rgba(61,245,160,.5)"/>
+        <circle id="mo" cy="-50" r="6" fill="#F4E3B0"/>
+        <circle r="5" fill="#3DF5A0"/>
+      </svg>
+      <input type="range" id="rg" min="0" max="359" value="60" aria-label="Angle between Moon and Sun">
+      <div class="out" id="lo"></div>
+    </div>
+    <p class="note">Explore the 30 tithis in a lunar month. This is an educational angle model, not a live Panchang calculation.</p>
+  </section>
 </main>
 <nav class="nav" aria-label="Main">
   <button class="on" data-s="today"><b>◐</b>Today</button>
@@ -285,6 +302,7 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
   <button data-s="cal"><b>▦</b>Calendar</button>
   <button data-s="grahas"><b>☉</b>Grahas</button>
   <button data-s="eras"><b>◷</b>Eras</button>
+  <button data-s="learn"><b>❂</b>Learn</button>
 </nav>
 </div>
 
@@ -567,6 +585,11 @@ function cal(){
 $('#pv').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);cal()};
 $('#nx').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);cal()};
 $('#cal').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;sel=new Date(cur.getFullYear(),cur.getMonth(),+b.dataset.d);cal()};
+// Tithi Lab angle explorer
+function lab(){const a=+$('#rg').value,t=Math.floor(a/12);
+  $('#mo').setAttribute('transform','rotate('+a+')');$('#ln').setAttribute('transform','rotate('+a+')');
+  $('#lo').textContent=a+'° → '+pak(t)+' '+tName(t);}
+$('#rg').addEventListener('input',lab);
 // nav
 function activateScreen(id){
   document.querySelectorAll('.nav button,.screen').forEach(x=>x.classList.remove('on'));
@@ -702,7 +725,7 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('kd-loc')||'null')}catc
 if(saved&&saved.name)setLoc(saved,true);
 $('#locb').onclick=()=>show(saved&&saved.name||$('#loct').textContent!=='Set location'?'search':'intro');
 function intro(){if(introDone)return;introDone=true;if(!(saved&&saved.name))show('intro')}
-today();cal();
+today();cal();lab();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
