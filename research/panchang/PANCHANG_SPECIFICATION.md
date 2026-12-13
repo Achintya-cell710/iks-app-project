@@ -3,7 +3,7 @@
 **Project:** KalaDrishti IKS App  
 **Workstream:** Member 4 — IKS Research  
 **Status:** Revised research draft for project-lead and lead-developer review; baseline conventions and product scope remain pending project decisions  
-**Branch:** `feature/backend-setup`
+**Branch:** `research/iks-gate1-revision`
 
 ## 1. Purpose and scope
 
