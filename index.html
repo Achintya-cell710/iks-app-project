@@ -400,16 +400,19 @@ function drawMoon(el){
 let now=new Date();
 function renderRegionalDate(){
   const state=currentLocation&&currentLocation.state;
-  const mr=state==='Maharashtra', known=!!state, locale=mr?'mr-IN':'hi-IN', el=$('#regional-date'), note=$('#regional-date-note');
+  const country=currentLocation&&currentLocation.country;
+  const isIndia=country==='India'||country==='IN'||(!country&&!!state);
+  const mr=isIndia&&state==='Maharashtra', known=isIndia&&!!state;
+  const locale=mr?'mr-IN':known?'hi-IN':'en-IN', el=$('#regional-date'), note=$('#regional-date-note');
   if(!known){
-    el.textContent='Confirm your state to display the Shaka date';
-    note.textContent='GPS coordinates alone do not identify your state. Choose a city or confirm your state.';
+    el.textContent='Confirm your Indian state to display the Shaka date';
+    note.textContent='Choose an Indian city to apply the regional-language rule.';
     el.lang='en'; return;
   }
   try{el.textContent=new Intl.DateTimeFormat(locale,{calendar:'indian',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)}
   catch(e){el.textContent='Shaka date unavailable';el.lang='en';note.textContent='The Shaka calendar formatter is unavailable. No Gregorian date is shown under the Shaka label.';return;}
   el.lang=mr?'mr':'hi';
-  note.textContent=mr?'राष्ट्रीय शक दिनदर्शिका · भारतीय राष्ट्रीय दिनदर्शिका':'राष्ट्रीय शक कैलेंडर · Indian National Calendar';
+  note.textContent=mr?'राष्ट्रीय शक दिनदर्शिका · भारतीय राष्ट्रीय दिनदर्शिका':'राष्ट्रीय शक कैलेंडर · भारतीय राष्ट्रीय दिनदर्शिका';
 }
 let nakModalReturn=null;
 function showPanchangPopup(category,title,local,summary,facts,question,factLabels){
@@ -706,7 +709,7 @@ async function reverseGeocode(la,lo){
   const name=a.city||a.town||a.village||a.municipality||a.suburb||a.county;
   const state=a.state||a.region;
   if(!name||!state)throw new Error('City or state not available for these coordinates');
-  const result={name,state,lat:la,lon:lo,src:'gps',geocoder:'OpenStreetMap Nominatim'};
+  const result={name,state,country:a.country_code==='in'?'India':(a.country||null),lat:la,lon:lo,src:'gps',geocoder:'OpenStreetMap Nominatim'};
   try{localStorage.setItem(key,JSON.stringify(result))}catch(e){}
   return result;
 }
@@ -747,7 +750,7 @@ $('#wh').addEventListener('keydown',e=>{const p=e.target.closest('[data-nak]');i
 SW.addEventListener('click',e=>{
   if(e.target===SW||e.target.closest('.x'))return closeS();
   const a=e.target.closest('[data-a]');if(a){const k=a.dataset.a;return k==='gps'?gps():k==='search'?show('search'):closeS()}
-  const c=e.target.closest('[data-i]');if(c){const x=CITIES[+c.dataset.i];setLoc({name:x[0],state:x[1],lat:x[2],lon:x[3],src:'city'});closeS()}});
+  const c=e.target.closest('[data-i]');if(c){const x=CITIES[+c.dataset.i];setLoc({name:x[0],state:x[1],country:'India',lat:x[2],lon:x[3],src:'city'});closeS()}});
 SW.addEventListener('keydown',e=>{if(e.key==='Escape')return closeS();
   if(e.key==='Tab'){const f=[...SW.querySelectorAll('button,input')].filter(x=>x.offsetParent);if(!f.length)return;const i=f.indexOf(document.activeElement);
    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
