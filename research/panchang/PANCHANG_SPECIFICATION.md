@@ -208,6 +208,7 @@ The repository context notes that pure index functions for Tithi, Nakshatra, Yog
 The backend lead should select actual dates and locations from the printed/digital IMD Rashtriya Panchang and record the reference edition/page or daily entry. At minimum, test:
 
 - A Tithi boundary just before and just after local sunrise.
+- **Current Tithi versus Udaya Tithi regression — 13 December 2026:** the IMD 2026–27 daily entry reports Chaturthi ending at approximately 16:48 IST. At 17:21 IST, expected Current Tithi = Panchami, while the Udaya Tithi for the 13 December sunrise-based day remains Chaturthi. The boundary is expected at approximately 16:48 IST; a current-state display still showing Chaturthi (for example, with around nine hours remaining) fails. See the dated fixture and detailed Tithi note. This case distinguishes two labels; it does not approve an ephemeris, rounding policy, or implementation algorithm.
 - A Vriddhi Tithi and a Kshaya Tithi.
 - A Nakshatra transition during the local day and a Pada boundary.
 - A Yoga transition near the 360° wrap-around.
