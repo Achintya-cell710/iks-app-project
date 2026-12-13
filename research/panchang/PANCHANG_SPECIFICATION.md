@@ -185,7 +185,7 @@ The astronomical boundaries and the daily calendar label are different concepts:
 - Month naming can differ between Amanta and Purnimanta systems.
 - Festival observance can depend on a specified ritual period, local sunrise/sunset, nighttime, and regional or sampradaya rules. It must not be inferred from a generic daily Tithi label alone.
 
-The IMD Rashtriya Panchang is a useful national reference, but its stated aim of harmonising regional calendar practices does not imply that every regional Panchang or observance tradition is identical.
+The IMD Rashtriya Panchang is a useful national reference, but its stated aim of harmonising regional calendar practices does not imply that every regional Panchang or observance tradition is identical. The Amanta and Purnimanta systems are two ways of naming/reckoning lunar months; they do not change the underlying astronomical Tithi sequence. Under Amanta, a lunar month runs from one new moon to the next. Under Purnimanta, it runs from one full moon to the next; the Purnimanta month begins about a fortnight before the Amanta month of the same name, so the Krishna Paksha month label can differ.
 
 ## 9. Research-to-development implications
 
@@ -239,8 +239,11 @@ Do not invent expected timestamps. Capture them from the selected reference edit
 5. Neeraj Dhanraj Bokde et al., “VedicDateTime: An R package to implement Vedic calendar system,” *Multimedia Tools and Applications* 83 (2024), published online 19 September 2023. DOI: 10.1007/s11042-023-16553-w. Useful modern academic overview of the five elements, sidereal Nakshatra/Yoga, and Karana as half-Tithi.  
    https://link.springer.com/article/10.1007/s11042-023-16553-w
 
-6. Robert Sewell and Śankara Bālkrishna Dīkshit, *The Indian Calendar* (1896), especially Part I, Articles 4–13, printed pages 2–4: Panchanga, sunrise-starting Vara, Nakshatra, Yoga, Karana, Paksha and Amanta/Purnimanta. Historical reference; its historical astronomical parameters should not be treated as current ephemeris standards.  
+6. Robert Sewell and Śankara Bālkrishna Dīkshit, *The Indian Calendar* (1896), Part I, Article 13, printed pp. 4–5: Amanta and Purnimanta month endings; Article 51, printed p. 31: Purnimanta naming of the waning fortnight; Table II, Part I, printed p. ciii: month/fortnight correspondence. Historical reference; its historical astronomical parameters should not be treated as current ephemeris standards.  
    https://ignca.gov.in/Asi_data/34958.pdf
+
+7. S. K. Chatterjee, “Indian Calendars,” *Indian Astronomy: A Source-Book*, printed pp. 92–95, especially pp. 93–95: Amanta month reckoning, sunrise-based Tithi day number, Maharashtra among the Amanta states, Purnimanta month reckoning, and Shalivahana Saka use in Amanta states other than Gujarat.  
+   https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0661941482297D73847158FD39140765/S0252921100105901a.pdf
 
 ## 12. Open questions for project review
 
@@ -255,3 +258,33 @@ Do not invent expected timestamps. Capture them from the selected reference edit
 This is a research draft intended for project-lead and lead-developer review. It supplies domain definitions, mathematical divisions, name lists, known calendar conventions and a checklist of unresolved calculation decisions. It does not approve a technical architecture or claim that the current backend is validated against real Panchang data.
 
 **Next gate:** project lead and lead developer review the research and agree the reference conventions and validation cases before implementation proceeds.
+
+
+## 14. Regional calendar clarification and reference-based validation examples
+
+### Amanta and Purnimanta
+
+- **Amanta (new-moon ending):** a lunar month is reckoned from one new moon to the next. Maharashtra follows the Amanta luni-solar calendar, as do Gujarat, Andhra Pradesh and Karnataka, according to S. K. Chatterjee (printed pp. 93–95).
+- **Purnimanta (full-moon ending):** a lunar month is reckoned from one full moon to the next. It begins about a fortnight earlier than the Amanta month bearing the same name; the Krishna Paksha month label is therefore commonly one month ahead of the Amanta label.
+- The bright fortnight month name generally matches between the two systems; the principal naming difference is in the waning fortnight.
+- **Marathi calendar context:** the traditional Marathi calendar in Maharashtra is Amanta and commonly uses the Shalivahana/Shaka era. Chaitra is the first lunar month; Gudi Padwa is observed on Chaitra Shukla Pratipada as Marathi New Year. The exact civil date changes each year because it follows the lunar calendar. The Government of India's Calendar Reform Committee survey also records Marathi Panchang examples using a luni-solar Amanta calendar and the Shaka era.
+- The app should expose the selected month-reckoning profile in its labels/metadata. It must not imply that Purnimanta and Amanta produce different astronomical Tithi instants.
+
+### Recognised-source validation examples
+
+The following are reference snapshots, not claims that every regional almanac must display identical labels:
+
+1. **IMD Rashtriya Panchang, daily page, 13 December 2026 (page accessed on that date):** Sunday; Tithi shown as (Margasirsa Sukla) Chaturthi ending at 16:48 IST; Nakshatra Sravana ahoratra; Yoga Dhruva ending at 12:15 IST; Karana Vishti ending at 16:48, followed by Bava ending at 30:05; sunrise 06:33 and sunset 17:16. This is a useful single-date source snapshot for comparing the five daily elements and solar times. The page uses an adopted central station; do not treat its sunrise/sunset as local Pune/Mumbai values.
+   https://packolkata.imd.gov.in/panchang/
+
+2. **IMD Rashtriya Panchang, “Details of the Panchang”:** states that the sunrise system of reckoning the day is followed; the day for the displayed Panchang entries begins at sunrise of the adopted central station. It also explains that sunrise/sunset calculations include atmospheric refraction and refer to the upper limb of the Sun. Use this to understand the reference's own time convention before comparing another city or publication.
+   https://packolkata.imd.gov.in/panchang/en/explanation
+
+3. **Marathi calendar cross-check:** Drik Panchang's 2026 Marathi calendar for Mumbai labels Gudi Padwa on 19 March 2026 as Chaitra Shukla Pratipada and identifies the year as Shaka Samvata 1947–1948. This is a regional calendar example, not a replacement for the IMD astronomical reference.
+   https://www.drikpanchang.com/marathi/calendar/marathi-calendar.html?geoname-id=1275339
+
+For final Gate 1 acceptance, the lead developer should archive the exact edition/year and selected reference location (preferably an agreed Maharashtra location for Marathi-calendar validation), then record exact values and comparison tolerances. Dynamic daily pages should be saved as dated snapshots or replaced with the printed edition/page reference so the validation remains reproducible.
+
+### Separate Hora research
+
+Hora is supplementary and is not a sixth limb of the canonical Panchang. The separate document `research/panchang/HORA_SPECIFICATION.md` records its planetary sequence, weekday starting lord, sunrise/sunset anchoring, variable-duration method, source differences and worked validation examples. The duration convention remains a project decision.
