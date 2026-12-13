@@ -222,10 +222,11 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
     </div>
     <div class="hero">
       <div class="moonw"><div class="ring"></div><div class="ring ring2"></div><svg id="moon" width="176" height="176" viewBox="0 0 176 176" aria-label="Current Moon phase"></svg></div>
-      <button class="tname or term-link" id="tn" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button>
+      <small class="tithi-label">CURRENT TITHI</small>
+      <button class="tname or term-link" id="tn" type="button" aria-label="Current Tithi" aria-haspopup="dialog" aria-controls="nk-modal"></button>
       <div class="tsub" id="ts"></div>
-      <div class="bar" title="Progress of the current tithi"><i id="tp"></i></div>
-      <div class="tsub" id="te" style="margin-top:6px"></div>
+      <div class="bar" title="Progress through the current Tithi"><i id="tp"></i></div>
+      <div class="tsub" id="te" style="margin-top:8px" aria-live="polite"></div>
     </div>
     <div class="grid">
       <div class="card"><small>Nakshatra</small><button class="term-link" id="nk" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
@@ -396,7 +397,7 @@ function drawMoon(el){
   <circle cx="88" cy="88" r="76" fill="#1d1033" stroke="rgba(255,255,255,.16)"/>
   <path d="${moonPath(el,76,88)}" fill="url(#mg)"/>`;
 }
-const now=new Date();
+let now=new Date();
 function renderRegionalDate(){
   const state=currentLocation&&currentLocation.state;
   const mr=state==='Maharashtra', known=!!state, locale=mr?'mr-IN':'hi-IN', el=$('#regional-date'), note=$('#regional-date-note');
@@ -547,33 +548,35 @@ function renderNakshatraDetails(index,pada){
   $('#nks').innerHTML=NAK_DATA.map((x,i)=>`<button type="button" data-nak-select="${i}" aria-pressed="${i===selectedNakshatra}">${i+1}. ${x[0]}</button>`).join('');
 }
 function today(){
-  // Prototype convention: use the same 06:00 local reference as the calendar grid.
-  // This keeps the Today and Calendar Panchang values consistent for a given date.
+  // UI distinction: Current Tithi is evaluated at the live instant.
+  // Udaya Tithi is evaluated at the prototype's fixed 06:00 local reference;
+  // this is NOT a computed local sunrise and must not be treated as production Panchang.
   const panchangDate=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,0,0,0);
-  const p=pj(panchangDate.getTime()), el=p.el, into=(el%12)/12, hrs=Math.round((12-el%12)/12.19*24);
+  const current=pj(now.getTime()), udaya=pj(panchangDate.getTime());
+  const el=current.el, into=(el%12)/12;
   $('#dt').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   renderRegionalDate();
   drawMoon(el);
-  $('#tn').textContent=pak(p.t)+' '+tName(p.t);
-  $('#ts').textContent=(el<180?'Waxing Moon':'Waning Moon')+' · Sun–Moon angle '+Math.round(el)+'° · 06:00 prototype reference';
+  $('#tn').textContent=pak(current.t)+' '+tName(current.t);
+  $('#ts').textContent=(el<180?'Waxing Moon':'Waning Moon')+' · Sun–Moon angle '+el.toFixed(1)+'° · live prototype estimate';
   $('#tp').style.width=(into*100).toFixed(0)+'%';
-  $('#te').textContent='This tithi ends in about '+hrs+' h';
-  $('#nk').textContent=NAK[p.nak];$('#yg').textContent=YOG[p.yog];$('#kr').textContent=p.kn;$('#vr').textContent=VAR[now.getDay()];
-  $('#il').textContent=Math.round(p.ill*100)+'% of the Moon’s face';
+  $('#te').textContent='Udaya Tithi (06:00 prototype reference): '+pak(udaya.t)+' '+tName(udaya.t);
+  $('#nk').textContent=NAK[current.nak];$('#yg').textContent=YOG[current.yog];$('#kr').textContent=current.kn;$('#vr').textContent=VAR[now.getDay()];
+  $('#il').textContent=Math.round(current.ill*100)+'% of the Moon’s face';
   // wheel
   const u=360/27, P=(a,r)=>[(r*Math.sin(a*R)).toFixed(1),(-r*Math.cos(a*R)).toFixed(1)];
   let h='<circle r="150" fill="none" stroke="rgba(61,245,160,.3)" stroke-dasharray="2 5"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="120s" repeatCount="indefinite"/></circle>';
   for(let i=0;i<27;i++){
     const a0=i*u+.6,a1=(i+1)*u-.6,[x0,y0]=P(a0,128),[x1,y1]=P(a1,128),[x2,y2]=P(a1,86),[x3,y3]=P(a0,86),[tx,ty]=P(i*u+u/2,107);
-    h+=`<path class="seg${i==p.nak?' cur':''}" data-nak="${i}" role="button" tabindex="0" aria-label="${NAK[i]} Nakshatra" d="M${x0} ${y0}A128 128 0 0 1 ${x1} ${y1}L${x2} ${y2}A86 86 0 0 0 ${x3} ${y3}Z"/><text x="${tx}" y="${(+ty+3).toFixed(1)}" pointer-events="none">${i+1}</text>`;
+    h+=`<path class="seg${i==current.nak?' cur':''}" data-nak="${i}" role="button" tabindex="0" aria-label="${NAK[i]} Nakshatra" d="M${x0} ${y0}A128 128 0 0 1 ${x1} ${y1}L${x2} ${y2}A86 86 0 0 0 ${x3} ${y3}Z"/><text x="${tx}" y="${(+ty+3).toFixed(1)}" pointer-events="none">${i+1}</text>`;
   }
-  const [mx,my]=P(p.sm,137);
-  h+=`<circle cx="${mx}" cy="${my}" r="10" fill="#F4E3B0" style="filter:drop-shadow(0 0 10px #B388FF)"/><circle r="52" fill="rgba(20,9,31,.8)" stroke="rgba(255,201,60,.5)"/><text y="-4" style="font-size:13px;fill:#FFC93C;font-family:Unbounded">${NAK[p.nak].split(' ')[0]}</text><text y="12" style="font-size:9px">Nakshatra ${p.nak+1} of 27</text>`;
+  const [mx,my]=P(current.sm,137);
+  h+=`<circle cx="${mx}" cy="${my}" r="10" fill="#F4E3B0" style="filter:drop-shadow(0 0 10px #B388FF)"/><circle r="52" fill="rgba(20,9,31,.8)" stroke="rgba(255,201,60,.5)"/><text y="-4" style="font-size:13px;fill:#FFC93C;font-family:Unbounded">${NAK[current.nak].split(' ')[0]}</text><text y="12" style="font-size:9px">Nakshatra ${current.nak+1} of 27</text>`;
   $('#wh').innerHTML=h;
-  $('#wn').textContent=NAK[p.nak];
+  $('#wn').textContent=NAK[current.nak];
   $('#wd').textContent='The Moon crosses one nakshatra, a 13°20′ segment of the ecliptic. Each nakshatra is divided into four padas of 3°20′ each.';
-  currentPada=Math.floor((p.sm%(360/27))/((360/27)/4))+1;
-  renderNakshatraDetails(p.nak,currentPada);
+  currentPada=Math.floor((current.sm%(360/27))/((360/27)/4))+1;
+  renderNakshatraDetails(current.nak,currentPada);
 }
 // calendar
 let cur=new Date(now.getFullYear(),now.getMonth(),1), sel=new Date(now.getFullYear(),now.getMonth(),now.getDate());
@@ -752,7 +755,7 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem('kd-loc')||'null')}catc
 if(saved&&saved.name)setLoc(saved,true);
 $('#locb').onclick=()=>show(saved&&saved.name||$('#loct').textContent!=='Set location'?'search':'intro');
 function intro(){if(introDone)return;introDone=true;if(!(saved&&saved.name))show('intro')}
-today();cal();lab();
+today();cal();lab();\nsetInterval(()=>{now=new Date();today();cal();},60000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
