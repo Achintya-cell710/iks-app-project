@@ -15,7 +15,7 @@
 | Panchang pure calculations | `feature/backend-setup` | Locally verified | Tithi, Nakshatra, Yoga and half-Tithi position (Karana index) have unit-tested pure functions. Astronomical positions, traditional Karana name mapping and date/location Panchang service remain unimplemented. |
 | IKS research / requirements (Member 4) | Research/specification workstream | **Research/review pending** | Need documented Panchang and Hora definitions, regional assumptions, sources, calculation convention options and trusted reference cases. Await user/team review and approval before production calculation work. |
 | UI/UX (Member 3) | `feature/uiux-...` | Prototype submitted; handoff pending | HTML prototype is present at `index.html` on `feature/backend-setup`. Hora and location UI refinements are being explored; final handoff still requires review and explicit approval. |
-| Frontend | `feature/frontend-...` | Not started | Wait for approved UI/UX handoff and API contract before dependent implementation/integration. |
+| Frontend foundation | `feature/frontend-foundation` | Added — local verification pending | React web + Vite starter scaffold added. UI/UX handoff and API contract remain pending; no production screens or API integration. |
 | Integration | `feature/integration-...` | Blocked | Requires an implemented frontend feature and approved matching backend API contract/endpoint. |
 
 ## Current confirmed decisions
@@ -33,7 +33,7 @@
 ## Immediate next actions
 
 1. Pull `feature/backend-location-foundation` and run the backend test suite locally. Record the actual output; do not mark the new code verified until then.
-2. Review `docs/API_CONTRACT_DRAFT.md` with the frontend owner and project lead. Do not integrate the frontend against it until approved.
+2. Run the React starter locally and record the build result; local verification is pending because this environment could not complete a private-repository checkout and npm is unavailable.
 3. Continue Member 4's Gate 1 research and review the resulting Panchang/Hora specification before implementing production astronomical calculations.
 4. Continue UI/UX refinement for Hora and location states; frontend integration remains gated on approved design and API contract.
 
@@ -48,6 +48,6 @@
 | Panchang/Hora conventions and IKS requirements | Written research specification, trusted reference cases and explicit user/team approval | Pending |
 | UI/UX handoff | Approved flows, responsive screens, component states and explicit project lead approval | Pending |
 | Backend/API contract | Versioned schemas/examples and frontend agreement, followed by project lead approval | Draft added; review pending |
-| Frontend implementation | Approved design + API contract consumed, local checks passed | Pending |
+| Frontend foundation | React web scaffold, local build result, and project lead review | Added; local verification pending |\n| Frontend implementation | Approved design + API contract consumed, local checks passed | Pending |
 | End-to-end integration | Integrated test evidence and explicit user/team approval | Pending |
 | Release readiness | Clean setup, reviewed pull requests, known limitations and approval | Pending |
