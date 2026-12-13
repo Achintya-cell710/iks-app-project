@@ -1,79 +1,78 @@
-# Gate 2 — Panchang API Contract Draft
+# Gate 2 — Panchang API Contract v1
 
 **Project:** KalaDrishti IKS App  
-**Status:** Draft for project-lead, backend and frontend review  
+**Status:** Project-lead approved interface contract; calculation conventions remain pending  
 **Branch:** `feature/gate2-panchang-api-contract`  
-**Contract version:** `v1` (proposed; not yet approved)  
-**Research basis:** Gate 1 handoff in `research/iks-gate1-revision`, especially `PANCHANG_SPECIFICATION.md`, `notes/TITHI.md`, and the dated IMD fixture.  
-**Scope:** Contract and sequencing only. This document does not select an ephemeris, ayanamsha, sunrise algorithm, regional calendar profile, or Hora duration model.
+**Contract version:** `v1`  
+**Scope:** Stable HTTP interface for frontend integration planning. This approval does not authorise authoritative Panchang calculations, production release, or Hora implementation.
 
-## 1. Gate 2 objective
+## 1. Purpose and terminology
 
-Define a stable boundary between the UI and backend so that the UI does not calculate Panchang values or infer calendar conventions. The backend must be able to distinguish:
+The backend owns Panchang calculations. The frontend must display returned values and must not calculate or infer Panchang limbs.
 
-- **Current**: the limb active at a requested instant.
-- **Udaya**: the limb present at the selected location's sunrise for the Panchang day.
-- **Transitions**: the astronomical event instants at which a limb changes.
+- **Current:** the limb active at the requested instant.
+- **Udaya:** the limb present at the selected location's sunrise for the requested Panchang day.
+- **Transitions:** boundary instants at which a limb changes.
 
-These are different views of the same underlying sequence. A value must never be labelled simply “Tithi” if the contract cannot say whether it is current or sunrise-assigned.
+Never label a value simply “Tithi” when its Current/Udaya meaning is not clear.
 
-## 2. Proposed endpoints
+## 2. Approved endpoint
 
-### 2.1 GET `/api/v1/panchang`
+### `GET /api/v1/panchang`
 
-Returns Panchang data for a requested local civil date, location and time zone.
+Returns Panchang data for a local civil date, WGS84 location and IANA time zone.
 
-Proposed query fields:
-
-| Field | Type | Required | Meaning |
+| Query field | Type | Required | Rule |
 |---|---|---:|---|
-| `date` | `YYYY-MM-DD` | Yes | Local civil date being viewed. |
-| `latitude` | decimal degrees | Yes | WGS84 latitude, -90 to 90. |
-| `longitude` | decimal degrees | Yes | WGS84 longitude, -180 to 180. |
-| `time_zone` | IANA name | Yes | e.g. `Asia/Kolkata`; must not be inferred from a city label. |
-| `at` | ISO-8601 timestamp | No | Instant for Current values; if omitted, server uses a documented request-time policy. |
-| `profile_id` | string | No | Explicit, versioned calendar convention profile. No implicit profile until approved. |
+| `date` | `YYYY-MM-DD` | Yes | Local civil date being requested. |
+| `latitude` | number | Yes | WGS84 decimal degrees, -90 through 90. |
+| `longitude` | number | Yes | WGS84 decimal degrees, -180 through 180. |
+| `timezone` | string | Yes | Valid IANA time-zone name, e.g. `Asia/Kolkata`. Never infer it from a city label. |
+| `at` | ISO-8601 timestamp | No | Instant for Current values. If omitted, use the server's request-received instant, represented in the requested timezone. |
+| `profile_id` | string | No | Explicit convention profile identifier. Omission must not silently select an unapproved profile. |
 
-If `at` is supplied, its offset/instant must be validated against `time_zone`. The API must not silently reinterpret a timestamp from a different zone.
+If `at` is supplied, it must identify an unambiguous instant. Validate its UTC offset against the supplied IANA timezone at that instant; reject mismatches rather than silently reinterpret them.
 
-### 2.2 GET `/api/v1/panchang/conventions`
+Use the existing backend naming `timezone` and `location_label`. Do not introduce `time_zone` or `label` aliases in v1.
 
-Returns the supported convention profiles and their status (e.g. `draft`, `approved`, `deprecated`). Until a profile is approved, the endpoint may expose draft metadata but the calculation endpoint must not claim authoritative results.
+### `GET /api/v1/panchang/conventions`
 
-### 2.3 Future endpoint — not in Gate 2 MVP
+Returns available convention-profile metadata and each profile's status: `draft`, `approved`, or `deprecated`. This endpoint does not itself authorise a profile for calculation.
 
-`GET /api/v1/hora` is deliberately excluded from implementation until the project decides the Hora duration convention. Hora is supplementary and not one of the five Panchang limbs.
+### Excluded
 
-## 3. Proposed response shape
+`GET /api/v1/hora` is not part of v1. Hora remains excluded until the project lead records a duration-model decision.
 
-The following is illustrative JSON, not a frozen schema:
+## 3. Approved success response shape
+
+The following keys and nesting are the v1 interface. Nullable values are explicitly nullable; timestamps are ISO-8601 with an offset. Example values are illustrative, not calculation defaults.
 
 ```json
 {
   "contract_version": "v1",
   "date": "2026-12-13",
-  "time_zone": "Asia/Kolkata",
+  "timezone": "Asia/Kolkata",
   "location": {
     "latitude": 18.5204,
     "longitude": 73.8567,
-    "label": "Pune, Maharashtra, IN"
+    "location_label": "Pune, Maharashtra, India"
   },
   "convention": {
-    "profile_id": "pending",
+    "profile_id": null,
     "status": "unapproved",
-    "ephemeris": "pending",
-    "ayanamsha": "pending",
-    "daily_assignment": "pending",
-    "month_system": "pending"
+    "ephemeris": null,
+    "ayanamsha": null,
+    "daily_assignment": null,
+    "month_system": null
   },
   "solar_events": {
     "sunrise": null,
     "sunset": null,
     "next_sunrise": null,
-    "source": "pending"
+    "source": null
   },
   "current": {
-    "as_of": null,
+    "as_of": "2026-12-13T17:21:00+05:30",
     "tithi": null,
     "vara": null,
     "nakshatra": null,
@@ -93,7 +92,9 @@ The following is illustrative JSON, not a frozen schema:
 }
 ```
 
-Each limb value should use a common object shape:
+### Limb object
+
+For `tithi`, `nakshatra`, `yoga`, and `karana`, use this object shape when a value is available:
 
 ```json
 {
@@ -106,105 +107,104 @@ Each limb value should use a common object shape:
 }
 ```
 
-Fields are illustrative. The exact names, nullability, timestamp precision and enum vocabulary require backend/frontend agreement before the schema is frozen. `paksha` applies to Tithi only. Karana should expose both its 1–60 position and the traditional name; the research says a half-Tithi position alone is not a complete Karana implementation.
+- `paksha` is present for Tithi and null/omitted for other limbs.
+- Karana must expose its traditional name and its 1–60 position through `index`; a half-Tithi position alone is insufficient.
+- Vara is a weekday value object: `{"index": 0, "name": "Sunday"}`, using local civil weekday semantics for v1. This does not assert a festival or Panchang convention.
+- A missing/unavailable calculation is represented by null only when the response also explains the limitation in `warnings`; do not fabricate placeholder astronomy.
 
-## 4. Semantics and invariants
+### Transition object
 
-1. **One instant, one current value:** for a given convention and instant, each current limb has one active value.
-2. **Udaya is explicit:** Udaya values are evaluated at the selected local sunrise; never substitute a fixed 06:00 proxy and call it sunrise.
-3. **Current is instant-based:** a request at 17:21 IST on 13 December 2026 must not return Chaturthi as Current when the IMD fixture says Chaturthi ended around 16:48; Panchami is Current while Chaturthi remains Udaya for that sunrise day.
-4. **Location affects solar events and Udaya assignment:** location does not shift the geocentric instant of a Tithi boundary in the selected reference model.
-5. **Timezone is explicit:** all event instants are returned as ISO-8601 timestamps with offset; retain source Panchang date separately when a source uses sunrise-day notation beyond midnight.
-6. **No false precision:** output precision must not exceed the selected calculation/reference precision.
-7. **No silent fallback:** if location, sunrise, ephemeris, profile or a boundary cannot be resolved, return a typed warning/error; do not use hard-coded demo values.
-8. **Convention provenance:** every calculated response identifies the profile/version and calculation source used.
-9. **Festival dates are out of scope:** do not infer festivals from Tithi alone.
-10. **Hora is out of scope until separately approved:** do not expose demo equal slots as real Hora calculations.
+Each item in `transitions` has: `limb` (one of `tithi`, `nakshatra`, `yoga`, `karana`), `from` (limb object or null), `to` (limb object or null), and `at` (ISO-8601 timestamp with offset). Return transitions relevant to the requested local Panchang date and its sunrise assignment; do not truncate a boundary that crosses midnight.
 
-## 5. Proposed error model
+### Convention and warning objects
 
-Use a consistent FastAPI error envelope (exact implementation to be agreed):
+- `convention.status` is one of `draft`, `approved`, `deprecated`, `unapproved`.
+- Convention provenance fields remain nullable until a project-approved profile supplies them.
+- Each warning has `code`, `message`, and optional `details` object.
+- `solar_events` timestamps are nullable if unavailable; `source` identifies the source/method when known.
+
+## 4. Error response
+
+All API errors use this envelope:
 
 ```json
 {
   "error": {
-    "code": "CONVENTION_NOT_APPROVED",
-    "message": "No approved Panchang convention profile is configured.",
+    "code": "INVALID_TIME_ZONE",
+    "message": "The supplied timezone is not a valid IANA timezone.",
     "details": {}
   }
 }
 ```
 
-Proposed codes include:
+Use these HTTP statuses consistently:
 
-- `INVALID_DATE`
-- `INVALID_COORDINATES`
-- `INVALID_TIME_ZONE`
-- `TIMESTAMP_ZONE_MISMATCH`
-- `UNKNOWN_PROFILE`
-- `CONVENTION_NOT_APPROVED`
-- `SUNRISE_UNAVAILABLE`
-- `ASTRONOMY_PROVIDER_UNAVAILABLE`
-- `CALCULATION_OUT_OF_SUPPORTED_RANGE`
+| HTTP status | Error codes |
+|---|---|
+| 400 | `INVALID_DATE`, `INVALID_COORDINATES`, `INVALID_TIME_ZONE`, `TIMESTAMP_ZONE_MISMATCH` |
+| 404 | `UNKNOWN_PROFILE` |
+| 409 | `CONVENTION_NOT_APPROVED` |
+| 422 | `CALCULATION_OUT_OF_SUPPORTED_RANGE` |
+| 503 | `SUNRISE_UNAVAILABLE`, `ASTRONOMY_PROVIDER_UNAVAILABLE` |
 
-## 6. Required domain decisions before authoritative calculation
+Do not return HTTP 200 with invented or demo values when a required calculation cannot be performed. FastAPI validation errors should be normalised into the same envelope before the endpoint is considered v1-conformant.
 
-These remain open from Gate 1 and must be decided explicitly:
+## 5. Required semantics and invariants
 
-| Decision | Research handoff says | Gate 2 requirement |
-|---|---|---|
-| IMD reference edition/year | 1948 Saka / 2026–27 is a dated example, not permanent baseline | Select baseline edition(s) and archive exact reference data. |
-| Reference station/city | IMD fixture uses adopted Central Station, not Pune/Mumbai | Choose national reference station and regional fixtures; don't mix solar data across stations. |
-| Daily display | Sunrise label and current instant are distinct | Approve UI labels and whether both are shown. |
-| Ephemeris/reference frame | Not selected | Choose provider/library, coordinate frame, apparent/geocentric convention and supported date range. |
-| Ayanamsha | Not selected | Choose sidereal zero point for Nakshatra/Yoga and related outputs. |
-| Regional profile | Maharashtra uses Amanta; app regional UX needs explicit profile | Decide MVP profile(s), month naming and language mapping. |
-| Festival scope | Festival rules require separate research | Explicitly include or exclude festivals from MVP. |
-| Hora duration | Two non-equivalent descriptions; neither approved | Keep out of calculation API until decision is recorded. |
+1. For one convention and one instant, each Current limb has exactly one active value.
+2. Udaya values are evaluated at the selected location's actual local sunrise. A fixed 06:00 proxy is never sunrise.
+3. Current and Udaya are independent response sections and must not be substituted for one another.
+4. The IMD fixture for 13 December 2026 records Chaturthi ending at approximately 16:48 IST; at 17:21 Current is Panchami while Udaya remains Chaturthi.
+5. Location affects solar events and sunrise-based assignment. Under a selected geocentric model, location does not shift the geocentric instant of a Tithi boundary.
+6. All event instants include an explicit UTC offset. Preserve the requested civil date and source Panchang date where source notation crosses midnight.
+7. Output precision must not exceed the selected calculation/reference precision.
+8. No silent fallback to hard-coded demo values. Unavailable inputs, sunrise, provider, profile, or boundary must be represented by a typed error or warning.
+9. Every calculated response identifies the convention profile/version and calculation source used.
+10. Festival dates are out of scope; do not infer festivals from Tithi alone.
+11. Hora is out of scope until separately approved.
 
-## 7. Validation contract
+## 6. Decisions deliberately not made by this contract
 
-The backend must include fixtures/tests before UI integration:
+The following remain project/domain decisions and are not approved by freezing the HTTP interface:
 
-- IMD 13 December 2026: Chaturthi ending about 16:48 IST; at 17:21 Current = Panchami, Udaya = Chaturthi.
-- Verify the fixture's 30:05 notation resolves to 06:05 IST on 14 December while retaining 13 December as the source Panchang date.
+- IMD baseline edition(s) and archived reference data.
+- Reference station/city and regional validation fixtures.
+- Ephemeris provider, reference frame, apparent/geocentric convention and supported date range.
+- Ayanamsha.
+- Regional calendar profile(s), month naming and language mapping.
+- Daily display policy beyond the explicit Current/Udaya distinction.
+- Festival scope.
+- Hora duration model.
+
+Until an approved calculation profile exists, the backend must not label calculated Panchang output authoritative. The frontend may build against the v1 response types and handle null/unavailable states, but must not replace demo values with fabricated API data.
+
+## 7. Validation fixtures required before live calculation integration
+
+- IMD 13 December 2026: Chaturthi ends about 16:48 IST; at 17:21 Current = Panchami and Udaya = Chaturthi.
+- Resolve IMD `30:05` to 06:05 IST on 14 December while retaining 13 December as the source Panchang date.
 - Tithi boundaries immediately before/after sunrise.
 - Vriddhi and Kshaya sunrise assignment.
-- Nakshatra and Pada boundary transitions.
-- Yoga wrap-around at 360°.
+- Nakshatra/Pada transitions.
+- Yoga wrap-around at 360 degrees.
 - Karana positions 1, 2, 57, 58, 59, 60 and traditional name mapping.
-- Same instant at two locations: astronomical event instant remains consistent under the selected geocentric model; sunrise/Udaya assignment may differ.
-- Amanta/Purnimanta month-label fixture for a Krishna Paksha date after regional profile approval.
+- Same instant at two locations under the selected geocentric model.
+- Amanta/Purnimanta month-label fixture after regional profile approval.
 
-Expected values must be copied from the selected, archived source edition and station. Do not invent timestamps or tolerances.
+Expected values and tolerances must come from selected, archived sources; do not invent them.
 
-## 8. Implementation sequence
+## 8. Integration and release sequence
 
-1. **Contract review:** backend + frontend agree request/response/error schemas and labels.
-2. **Decision record:** project lead/domain reviewer approve reference edition, station, display basis, ephemeris/ayanamsha and regional profile. Hora remains separate.
-3. **Astronomy adapter spike:** compare candidate providers against the approved fixtures; record precision, licensing, supported range and timezone/sunrise behavior before selection.
-4. **Pure domain layer:** implement five limbs and Karana name mapping using injected astronomical positions; no HTTP or UI concerns.
-5. **Location/day service:** resolve local solar events and assemble Current/Udaya/transition values.
-6. **API layer:** expose versioned endpoint with provenance and typed errors.
-7. **Contract tests:** test schemas, edge cases and the IMD regression fixture.
-8. **Frontend integration:** replace demo data only after the endpoint and conventions pass review.
-9. **Release gate:** compare mobile/desktop UI against backend responses; no merge until evidence and approvals are recorded.
+1. Backend implements the v1 request/response/error schema and contract tests.
+2. Frontend may implement typed API-client and UI mapping against this frozen interface, including null/error states.
+3. Live authoritative Panchang values remain blocked until the calculation profile, source fixtures, and astronomy provider pass review.
+4. UI must keep Current and Udaya distinct.
+5. Hora remains excluded until a separate decision.
+6. No release approval is implied by this contract.
 
-## 9. Out of scope for this draft
+## 9. Approval record
 
-- Selecting or installing an ephemeris library.
-- Declaring an ayanamsha or regional convention.
-- Choosing a Hora model or implementing Hora endpoints.
-- Festival determination.
-- Database persistence/caching policy.
-- Replacing prototype UI values before calculation validation.
+**Project-lead decision:** The v1 endpoint direction, query field names, response nesting, limb/transition object shapes, and error envelope/status mapping are approved as the integration contract.
 
-## 10. Approval checklist
+**Not approved:** astronomy provider, ephemeris/reference frame, ayanamsha, regional profile, authoritative calculations, festivals, Hora, production release.
 
-- [ ] Backend lead approves request/response shape.
-- [ ] Frontend lead approves field names and Current/Udaya presentation.
-- [ ] Project lead approves the domain decisions in Section 6 or records explicit deferred scope.
-- [ ] Domain reviewer confirms the reference fixtures and calculation tolerances.
-- [ ] Hora remains excluded until its duration model is separately decided.
-
-**Status:** Draft only. No authoritative calculation defaults are approved by this document.
+**Next required reviews:** backend conformance tests and frontend confirmation that the v1 fields support the screens. Record any proposed breaking change as a new contract version; do not silently alter v1.
