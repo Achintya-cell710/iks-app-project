@@ -13,7 +13,7 @@
 | Backend foundation | `feature/backend-setup` | Locally verified | Original suite: **18 tests passed**. Swagger: `GET /` and `GET /api/v1/health` both returned HTTP 200. |
 | Panchang pure calculations | `feature/backend-setup` | Locally verified | User pulled the corrected Yoga wrap-around test and confirmed **26 tests passed**. Tithi, Nakshatra, Yoga and half-Tithi position (Karana index) have unit-tested pure functions. Astronomical positions, traditional Karana name mapping and date/location Panchang service remain unimplemented. |
 | IKS research / requirements (Member 4) | `research/iks-gate1-revision` | **Revised research draft — review pending** | PR #4 (open, draft) contains the research-only specifications and notes plus a dated-provenance IMD transcription fixture; UI implementation is excluded. Branch metadata is aligned across the research docs, Tithi references now include printed page/section details and completed verification notes, and the Hora duration comparison distinguishes the two models. Hora duration and baseline product conventions remain pending project-lead decisions. No Gate 1 acceptance. |
-| UI/UX (Member 3) | `feature/uiux-...` (create when started) | **Visual exploration authorised** | Project lead supplied `kaladrishti.html` design reference; `design/REFERENCE_DESIGN.md` records the visual language, screens and prototype limitations. Member 3 may start visual audit/wireframes now; final sign-off still depends on IKS content review, API contract alignment and explicit approval. |
+| UI/UX (Member 3) | `feature/uiux-regional-dates-nakshatra` | **Prototype revised — PR review pending** | PR #3 (open, non-draft, unmerged) contains the revised single-calendar prototype and handoff. Latest UI commit separates live Current Tithi from the 06:00 Udaya Tithi proxy and removes the misleading countdown; the proxy is not location-specific sunrise and astronomy remains simplified. Phone/tablet/desktop responsive browser verification is still outstanding; no responsive pass or final UI sign-off is claimed. |
 | Frontend | `feature/frontend-...` (create when started) | Not started | Wait for approved UI/UX handoff and API contract before dependent implementation/integration. |
 | Integration | `feature/integration-...` (create when needed) | Blocked | Requires an implemented frontend feature and matching backend API contract/endpoint. |
 
@@ -23,6 +23,7 @@
 - Default branch: `main`; do not use for in-progress development.
 - Backend working branch: `feature/backend-setup`.
 - Member 4 research-only review branch: `research/iks-gate1-revision`; excludes `index.html` UI changes.
+- Member 3 UI/UX branch: `feature/uiux-regional-dates-nakshatra`; PR #3 is open and unmerged.
 - Backend: Python + FastAPI; SQLite/PostgreSQL choice and database layer to be implemented when required.
 - Frontend framework and web/mobile packaging remain to be confirmed by the team.
 - The uploaded `kaladrishti.html` is the desired visual reference direction; see `design/REFERENCE_DESIGN.md`. The visual design still requires formal UI/UX refinement and approval.
@@ -55,6 +56,7 @@
 - Added a dated-provenance IMD daily-entry transcription fixture for 13 December 2026. It is explicitly a manual transcription of the dynamic online entry, not an archived official PDF or screenshot.
 - Documented IMD beyond-midnight notation: `30:05` resolves to 06:05 IST on 14 December 2026 while remaining part of the 13 December sunrise-based Panchang entry.
 - Added a 13 December 2026 Current Tithi/Udaya Tithi regression case: Chaturthi ends at approximately 16:48 IST; at 17:21 IST Current Tithi is Panchami while Udaya Tithi remains Chaturthi.
-- Kept the Hora comparison separate: 12+12 independently normalized day/night intervals versus the textual 1/24 Ahoratra description. **Hora duration: Pending Project Decision**; neither model is approved.
+- Kept the Hora comparison separate: 12+12 independently normalized day/night intervals versus the translator's 1/24-of-a-day wording and the explicitly interpretive equal-24-part/Ahoratra model. **Hora duration: Pending Project Decision**; neither model is approved.
+- Updated the UI/UX tracker row to the actual Member 3 branch and PR #3 state; responsive browser verification remains outstanding.
 - Reference edition/year, baseline station/city, sunrise-versus-current display, sidereal convention/ayanamsha, regional profile and festival scope remain open project decisions.
 - PR #4 remains open and in draft. No merge, Gate 1 acceptance, or implementation approval has occurred.
