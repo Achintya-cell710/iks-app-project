@@ -1,0 +1,201 @@
+# Hora (होरा) — Separate Research Specification
+
+**Project:** KalaDrishti IKS App  
+**Workstream:** Member 4 — IKS Research  
+**Status:** Revised research draft for project-lead and lead-developer review  
+**Branch:** `feature/backend-setup`  
+**Relationship to Panchang:** Hora is a supplementary time-division system; it is not one of the five canonical Panchang limbs.
+
+## 1. Purpose and scope
+
+This document records the traditional planetary Hora sequence, weekday lord, sunrise/sunset anchoring, duration models and reference examples. It is a domain-research document, not a final implementation contract.
+
+A key finding is that sources do not describe the time partition in exactly the same way. The planetary order and weekday lord are well-attested, but the duration model must be explicitly selected by the project before the app presents Hora timings as authoritative.
+
+## 2. Meaning of Hora
+
+Hora (होरा) is a planetary time period, with one of the seven classical visible planets assigned as its lord (Hora-adhipati). In *Sripatipaddhati*, Hora is described as one twenty-fourth part of a day in one interpretation, and the text gives the recurring planetary lords and the relation between the first Hora and the weekday lord.
+
+Do not confuse:
+- **Kāla-Horā / planetary hour:** a time interval ruled by one of the seven planets.
+- **Rāśi-Horā:** half of a zodiac sign (15°), a distinct astrological division.
+
+The sources below discuss planetary Hora, not the 15° zodiacal Hora.
+
+## 3. Planetary sequence
+
+The recurring seven-planet sequence is:
+
+**Sun → Venus → Mercury → Moon → Saturn → Jupiter → Mars → repeat**
+
+The same cyclic order appears in *Sripatipaddhati* as Jupiter, Mars, Sun, Venus, Mercury, Moon, Saturn; rotating that cycle to begin with the Sun gives the sequence above.
+
+| Hora order from Sunday | Planet | Sanskrit name |
+|---:|---|---|
+| 1 | Sun | Surya / Ravi |
+| 2 | Venus | Shukra |
+| 3 | Mercury | Budha |
+| 4 | Moon | Chandra / Soma |
+| 5 | Saturn | Shani |
+| 6 | Jupiter | Guru / Brihaspati |
+| 7 | Mars | Mangala / Kuja |
+
+The seven-planet order repeats continuously. It does not restart at sunset.
+
+## 4. First Hora and weekday lord
+
+The first Hora beginning at the traditional day's sunrise belongs to that weekday's planetary ruler.
+
+| Weekday (Vara) | First Hora lord |
+|---|---|
+| Sunday (Ravivara) | Sun |
+| Monday (Somavara) | Moon |
+| Tuesday (Mangalavara) | Mars |
+| Wednesday (Budhavara) | Mercury |
+| Thursday (Guruvara) | Jupiter |
+| Friday (Shukravara) | Venus |
+| Saturday (Shanivara) | Saturn |
+
+This is the same relationship described in *Sripatipaddhati*: Sunday begins with Sun, followed by Venus, Mercury, Moon, Saturn, Jupiter and Mars; the 24th Hora is Mercury and the 25th, beginning the next weekday, is Moon.
+
+## 5. Sunrise and sunset rules
+
+For the commonly used sunrise-anchored daily Hora table:
+
+1. The first Hora begins at local sunrise.
+2. Its lord is the lord of the weekday (Vara) beginning at that sunrise.
+3. The sequence proceeds in the fixed seven-planet order.
+4. Sunset is a boundary between daytime and nighttime Hora blocks in the 12+12 model; it does **not** reset the planetary sequence.
+5. The sequence continues through the night.
+6. The first Hora at the next sunrise belongs to the next weekday's lord.
+
+The sunrise-to-sunrise day is a traditional calendrical day. A civil date changes at midnight, so a Hora table may extend past midnight and into the following civil date before reaching the next sunrise.
+
+Use local sunrise and sunset for the selected place and date. The next sunrise is needed to determine the full night interval. A city-independent Hora table is not appropriate when the method uses local solar day/night lengths.
+
+## 6. Variable Hora duration — important convention distinction
+
+Two time-partition descriptions are encountered and must not be silently mixed:
+
+### A. Twelve daytime + twelve nighttime Horas
+
+A widely used practical Panchang-calculator method divides:
+- Sunrise to sunset into 12 equal daytime Horas.
+- Sunset to the next sunrise into 12 equal nighttime Horas.
+
+Let:
+- (R) = local sunrise.
+- (S) = local sunset.
+- (R_1) = next local sunrise.
+
+Then:
+- Daytime Hora duration = ((S-R)/12).
+- Nighttime Hora duration = ((R_1-S)/12).
+
+These durations vary with season and latitude. Daytime Horas become longer when daylight is longer; nighttime Horas become longer when the night is longer. This is the variable-duration method illustrated by the ePanchang Hora calculator.
+
+### B. One twenty-fourth of the Ahoratra
+
+*Sripatipaddhati* describes Hora, in its planetary-hour interpretation, as one twenty-fourth part of a day/night cycle (Ahoratra). The text establishes the 24-part concept and planetary sequence, but its passage does not give the modern location-specific 12-day/12-night computational recipe.
+
+These descriptions should not be assumed identical. Before implementation, the project lead and domain reviewer must decide whether KalaDrishti follows the 12+12 variable daylight/night method, another explicitly sourced interpretation, or supports more than one named profile. This document does not make that technical/product decision.
+
+## 7. Worked validation examples
+
+### Example 1 — Published Hora table: Chennai, Tuesday 2 June 2026
+
+The ePanchang Hora calculator publishes the following example for Chennai:
+- Sunrise: 05:46 IST.
+- Sunset: 18:26 IST.
+- First Hora: Mars, 05:46–06:49:19.
+- Second Hora: Sun, 06:49:19–07:52:40.
+- First nighttime Hora: Saturn, 18:26–19:22:39.
+- The table continues through the night and into the following sunrise.
+
+This output is consistent, to displayed-second rounding, with the 12+12 method:
+- Daylight = 12 h 40 m; /12 = 1 h 03 m 20 s.
+- Night = 11 h 20 m; /12 = 56 m 40 s.
+- Tuesday begins with Mars; after 12 daytime lords, the 13th Hora at sunset is Saturn.
+- The 25th Hora at the next sunrise is Mercury, the Wednesday lord.
+
+This is an independent published calculator example, not an IMD-certified Hora reference. Use it as a reproduction test for that named method, not as proof that all traditions use the same duration model.
+
+### Example 2 — Derivation from official IMD sunrise/sunset data: Sunday 13 December 2026
+
+The IMD Rashtriya Panchang page displayed for 13 December 2026:
+- Vara: Sunday.
+- Sunrise: 06:33 IST.
+- Sunset: 17:16 IST.
+
+If (and only if) the team selects the 12+12 variable-duration model:
+- Daylight = 10 h 43 m; daytime Hora = 53 m 35 s.
+- Night = 13 h 17 m until the next sunrise; nighttime Hora = 1 h 06 m 25 s.
+- First daytime Hora is Sun: 06:33–07:26:35 IST.
+- Second daytime Hora is Venus: 07:26:35–08:20:10 IST.
+- The 13th Hora begins at sunset with Jupiter; the planetary sequence is not restarted at sunset.
+- The 25th Hora at Monday's next sunrise is Moon.
+
+The IMD source supplies the date, weekday, sunrise and sunset; it does not publish these Hora intervals. The Hora intervals above are transparent calculations from those published solar times plus the separately cited planetary sequence. They are therefore a reproducible derived example, not an IMD Hora endorsement.
+
+## 8. Research findings versus decisions still open
+
+### Source-backed findings
+
+- Hora is a planetary time division associated with one of seven classical planets.
+- The weekday lord is the lord of the first Hora at sunrise in the sunrise-anchored convention.
+- The recurring sequence can be written Sun, Venus, Mercury, Moon, Saturn, Jupiter, Mars.
+- The sequence continues across sunset; the next day's first Hora belongs to the next weekday's ruler.
+- Local sunrise/sunset matter for the commonly published variable-duration method.
+- Sources differ in how they describe the duration of a Hora; this must be documented rather than hidden.
+
+### Decisions requiring project-lead / lead-developer approval
+
+- Whether KalaDrishti uses 12 equal daytime and 12 equal nighttime Horas, or another named convention.
+- Which sunrise/sunset calculation and reference source are used.
+- Whether the display covers a sunrise-to-next-sunrise traditional day, a civil date, or both.
+- Whether the interface shows the current Hora only, all 24 intervals, or both.
+- Whether the product presents Hora as informational timing only or makes any auspicious/inauspicious recommendation. Such recommendations need separate source and tradition review.
+- How polar/high-latitude cases are handled when sunrise or sunset is absent or unusual.
+- Rounding precision and whether boundaries are displayed to the second or minute.
+
+No ephemeris, astronomy library, API, backend model, database, or code architecture is selected here.
+
+## 9. Suggested acceptance tests
+
+After the team approves a method, record expected values from the named reference and test:
+1. All seven weekday first-Hora assignments.
+2. The seven-planet sequence wraps correctly after Mars.
+3. Hora 24 and Hora 25 cross to the next weekday's lord.
+4. Sunset does not reset the planetary sequence.
+5. Daytime and nighttime durations are independently calculated under the 12+12 model.
+6. The sum of 12 daytime Horas equals sunrise-to-sunset exactly before display rounding.
+7. The sum of 12 nighttime Horas equals sunset-to-next-sunrise exactly before display rounding.
+8. The same civil date at two locations produces location-specific solar boundaries.
+9. A Hora interval spanning midnight is assigned to the correct civil date while retaining the sunrise-based sequence.
+10. Boundary instants are handled consistently (start inclusive, end exclusive is a possible software convention, but must be approved and documented).
+
+## 10. References with page / section details
+
+1. **V. Subrahmanya Sastri (trans.), *Sripatipaddhati*, revised and enlarged edition (1937), Baladhyaya, printed pp. 42–43, especially printed p. 42 (PDF page 56).** The passage defines Hora as 1/24 of a day in one interpretation, lists the seven recurring Hora lords, gives Sunday’s first-Hora sequence, and notes that the 24th Mercury Hora is followed by the 25th Moon Hora on Monday.  
+   Digital scan: https://www.ebharatisampat.in/pdfs/ebharati-pdf-1621321809Sripatipadhati.pdf#page=56
+
+2. **Deepak Joshi, *Measurement of Time*, Vijnana Bharati, first edition (September 2020), Chapter 3 “Vāra (Weekday),” printed p. 8 (PDF page 20).** Explains the 24 Horas in an Ahoratra, the Hora lord at sunrise as Dinadhipati, and the relation between Hora and Vara. Treat as an educational secondary reference.  
+   Digital copy: https://sifbahrain.com/wp-content/uploads/2022/09/SPC_2022_Measurement_of_Time.pdf#page=20
+
+3. **ePanchang, “Horai Calculator,” Chennai example dated Tuesday 2 June 2026.** Published sunrise/sunset and complete Hora table; the displayed intervals provide a reproducible example of variable day/night duration and the continuing planetary sequence. Commercial calculator, used as a secondary cross-check rather than a classical authority.  
+   https://www.epanchang.com/horai-calculator
+
+4. **India Meteorological Department, Positional Astronomy Centre, *Rashtriya Panchang*, daily Panchanga page, accessed 13 December 2026.** Official daily values used in the derived illustration: Sunday, sunrise 06:33 and sunset 17:16 (the page's adopted central station). IMD does not publish Hora intervals in this daily entry.  
+   https://packolkata.imd.gov.in/panchang/
+
+5. **S. K. Chatterjee, “Indian Calendars,” in *Indian Astronomy: A Source-Book* / conference proceedings, pp. 92–95, especially printed pp. 93–95.** Describes Amānta month reckoning, the use of sunrise for the tithi day number, Maharashtra among Amānta states, Pūrṇimānta month reckoning, and Śālivāhana Śaka use in Amānta states other than Gujarat.  
+   https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0661941482297D73847158FD39140765/S0252921100105901a.pdf
+
+6. **Robert Sewell and Śankara Bālkrishna Dīkshit, *The Indian Calendar* (1896), Part I, Article 13, printed pp. 4–5; Article 51, printed p. 31; Table II, Part I, printed p. ciii.** Explains Amānta and Pūrṇimānta month endings and their fortnight/month-name correspondence.  
+   https://ignca.gov.in/Asi_data/34958.pdf
+
+## 11. Handoff status
+
+Hora research has been added as a separate draft. The variable-duration model is documented with a published Hora-table example and a derived example using official IMD sunrise/sunset data. Source differences are disclosed.
+
+**Next gate:** project lead and lead developer review the Hora duration convention, sunrise/sunset source, and desired product scope. Do not implement or merge based solely on this research draft.
