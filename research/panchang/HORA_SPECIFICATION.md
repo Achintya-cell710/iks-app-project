@@ -121,7 +121,7 @@ These descriptions are not interchangeable and must not be presented as two word
 
 The two models may yield different Hora boundary times even when they use the same sunrise, sunset and planetary order. In model A, the daylight and nighttime durations are normalized independently. In model B, the complete Ahoratra is the single quantity divided into 24 parts. They must therefore be tested as separate named conventions, not blended into a hybrid.
 
-**Decision status: Pending Project Decision.** Before implementation, the project lead and domain reviewer must decide whether KalaDrishti follows model A, the sourced 1/24 Ahoratra interpretation, or supports more than one explicitly named profile. Neither model is an approved default. This document does not make that technical/product decision.
+**Decision status: Pending Project Decision.** Before implementation, the project lead and domain reviewer must decide whether KalaDrishti follows model A, the translator's 1/24-of-a-day wording and its equal-24-part/Ahoratra interpretation, or supports more than one explicitly named profile. Neither model is an approved default. This document does not make that technical/product decision.
 
 ## 7. Worked validation examples
 
