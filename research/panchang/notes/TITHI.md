@@ -2,7 +2,8 @@
 
 **Project:** KalaDrishti IKS App  
 **Research Area:** Panchang  
-**Status:** Revised draft for review
+**Status:** Revised draft for review  
+**Branch:** `research/iks-gate1-revision`
 
 ## 1. Meaning of Tithi
 
@@ -180,34 +181,45 @@ The following findings are important for accurate Panchang information:
 
 These findings are research guidance, not final technical implementation decisions.
 
-## 10. References
+## 10. References and source details
 
-### Primary sources
+### Primary institutional reference
 
-1. **India Meteorological Department — Rashtriya Panchang, Details of the Panchang.**  
+1. **India Meteorological Department (IMD), Positional Astronomy Centre, *Rashtriya Panchang*, “Details of the Panchang” (online explanation for Saka Era 1948 / Kali Era 5126–27, 2026–27 A.D.).** Under “Details of the Panchang,” IMD defines Tithi as the interval in which the Moon gains 12° (or an integral multiple) in longitude on the Sun; it also states that the Panchang day is reckoned sunrise-to-sunrise at the adopted Central Station and that Tithi ending moments are geocentric and given in IST. This is an online explanatory section, so no printed page number is assigned.
    https://packolkata.imd.gov.in/panchang/en/explanation
 
-2. **IMD — Rashtriya Panchang Preface.**  
-   https://packolkata.imd.gov.in/panchang/ta/preface
+2. **IMD, *Rashtriya Panchang*, “Names of Tithis, Nakshatras, Yogas, Karanas and Rasis,” Saka Era 1948 (2026–27 A.D.), printed page xiv.** Use this table to verify the official Sanskrit name spellings and ordering; it is a name-list cross-check, not the source for the astronomical definition.
+   https://packolkata.imd.gov.in/panchang/en/tithi-nakshatra
 
-3. **IMD — Rashtriya Panchang.**  
-   https://mausam.imd.gov.in/responsive/rashtriyPanchang.php
+3. **IMD, *Rashtriya Panchang* Preface, Saka Era 1948 (2026–27 A.D.).** Confirms the edition/year and the Positional Astronomy Centre, Kolkata as the preparing institution.
+   https://packolkata.imd.gov.in/panchang/en/preface
 
-### Additional academic references
+### Academic and historical references
 
-4. **Indira Gandhi National Centre for the Arts — The Indian Calendar.**  
+4. **Robert Sewell and Śankara Bālkrishna Dīkshit, *The Indian Calendar* (1896), Part I, “The Hindu Calendar,” Article 7, “The tithi, amāvasyā, pūrṇimā,” printed p. 3 (digitized PDF page 20).** Defines Tithi as the time taken for the Moon to increase its angular distance from the Sun by 12°, explains the 30-Tithi synodic cycle and notes that Tithi duration varies because the apparent motions of the Sun and Moon vary.
+   https://ignca.gov.in/Asi_data/34958.pdf#page=20
+
+5. **Sewell and Dīkshit, *The Indian Calendar* (1896), Article 31, “Correspondence of tithis and solar days,” printed p. 16; Article 32, “Adhika and kshaya tithis,” printed pp. 17–18; and Article 34, “Variation on account of longitude,” printed p. 18.** Article 31 discusses the relationship between Tithis and civil/sunrise days; Article 32 defines an expunged Tithi as one on which the Sun does not rise and a repeated Tithi as one on which the Sun rises twice; Article 34 distinguishes the location-independent astronomical ending instant from location-dependent sunrise.
    https://ignca.gov.in/Asi_data/34958.pdf
 
-5. **Cambridge University — Indian Calendars.**  
-   https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0661941482297D73847158FD39140765/S0252921100105901a.pdf/indian_calendars.pdf
+6. **S. K. Chatterjee, “Indian Calendars,” in *Indian Astronomy: A Source-Book*, printed pp. 93–94 (PDF pages 3–4 of the chapter extract).** Printed p. 93 defines Tithi as the Moon successively gaining 12° over the Sun, gives 30 Tithis per lunar month and explains that the lunar day number is based on the Tithi current at sunrise. It also discusses repeated/omitted sunrise assignments and the variable duration of Tithis.
+   https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0661941482297D73847158FD39140765/S0252921100105901a.pdf
 
-## 11. Verification Notes
+## 11. Completed verification notes
 
-- Verify the 12° definition directly against the IMD explanation.
-- Do not treat popular estimates of Tithi duration as strict universal limits.
-- Verify Vriddhi and Kshaya terminology against authoritative Panchang references.
-- Add exact printed page numbers to the IGNCA reference after checking the downloaded PDF.
-- Research regional festival-observance rules separately.
+- **12° definition and 30-part cycle — verified.** IMD’s “Details of the Panchang” section states the 12° longitude gain; Sewell and Dīkshit, Article 7, printed p. 3, independently describes the 12° increase and 30 Tithis in a 360° synodic cycle; Chatterjee, printed p. 93, gives the same definition. The implementation expression `D = (Lm − Ls) mod 360°`, followed by `floor(D / 12°) + 1`, is the mathematical form of that definition when both longitudes are expressed in the same frame.
+
+- **Sunrise assignment — verified.** Chatterjee, printed p. 93, states that the lunar month day number is based on the ordinal Tithi current at sunrise. Sewell and Dīkshit, Article 31, printed p. 16, explains the correspondence between Tithi and solar/civil days. This is a traditional day-label convention; it does not move the astronomical Tithi boundary.
+
+- **Vriddhi and Kshaya — verified.** Sewell and Dīkshit, Article 32, printed pp. 17–18, defines a Tithi on which the Sun does not rise as expunged (*kshaya*) and a Tithi on which the Sun rises twice as repeated (*vriddhi*). These terms describe sunrise/civil-day assignment, not a missing or repeated segment in the continuous angular sequence.
+
+- **Geographic distinction — verified.** IMD states that Tithi ending moments are geocentric and given in IST, while sunrise is tied to the adopted station; Sewell and Dīkshit, Article 34, printed p. 18, likewise distinguishes the common astronomical ending instant from locally varying sunrise. Thus the instant of a Tithi boundary is not shifted by changing the observer's city, although the Tithi assigned to a sunrise-based local day can differ.
+
+- **Duration — verified as variable, not as a universal fixed-hour rule.** Sewell and Dīkshit, Article 7, printed p. 3, explicitly notes varying apparent solar and lunar motion and consequent variation in Tithi length. Chatterjee, printed p. 93, gives a historical calculated range, but this draft deliberately does not turn that range into a universal limit or a product validation threshold.
+
+- **Names — cross-checked.** The 15-name sequence is checked against the IMD 2026–27 name table (printed p. xiv) and the historical list in Sewell and Dīkshit, Article 29, printed p. 13. Regional transliterations may vary; the app's chosen display language and spelling profile remain a product decision.
+
+- **Festival rules — deliberately not inferred.** The cited sources establish the astronomical Tithi and sunrise-day relationship; they do not provide a complete rule set for every regional festival. Festival observance remains a separate research task.
 
 ## 12. Submission Status
 
