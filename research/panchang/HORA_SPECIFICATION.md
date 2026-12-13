@@ -94,20 +94,30 @@ Then:
 
 These durations vary with season and latitude. Daytime Horas become longer when daylight is longer; nighttime Horas become longer when the night is longer. This is the variable-duration method illustrated by the ePanchang Hora calculator.
 
-### B. One twenty-fourth of the Ahoratra
+### B. The “one twenty-fourth part of a day” statement in *Sripatipaddhati*
 
-*Sripatipaddhati* describes Hora, in its planetary-hour interpretation, as one twenty-fourth part of a day/night cycle (Ahoratra). The text establishes the 24-part concept and planetary sequence, but its passage does not give the modern location-specific 12-day/12-night computational recipe.
+**Exact source location:** V. Subrahmanya Sastri (trans.), *Sripatipaddhati*, revised and enlarged edition (1937), Chapter III, **Balādhyāya** (बलाध्यायः), printed p. 42 (PDF p. 56), in the translator's explanatory prose following the discussion of Varapa/Masapa and immediately before the material marked Sloka 16 on the next page.
+
+**Exact English wording in the cited edition:**
+
+> “The word Hora means an hour, i.e., 24th part of a day as well as half of a Rasi.”
+
+This is the translator's English explanatory statement. In this passage the edition does **not** print a corresponding Sanskrit quotation or assign this statement its own śloka number. Therefore, there is no defensible “Sripatipaddhati verse X” or original Sanskrit wording to quote for this particular 1/24 statement from the cited passage. The earlier draft's shorthand description of it as a direct Sanskrit/textual definition of “1/24 of an Ahoratra” was too strong and is corrected here. The source's English wording says “a day”; it does not explicitly use the term *ahorātra* in this sentence.
+
+**What the same passage does support:** it distinguishes two meanings of *Hora*—a time-related meaning described as one twenty-fourth part of a day, and the zodiacal meaning of half a Rāśi. It then gives the seven planetary lords in recurring order and explains the weekday-first-Hora relationship, including the 24th-Hora/25th-Hora succession. These statements are reported in the translator's prose on printed p. 42; they should not be recast as a verbatim Sanskrit verse.
+
+**What remains interpretation:** reading “24th part of a day” as exactly 24 equal-duration intervals of one complete sunrise-to-next-sunrise *ahorātra* is a plausible literal mathematical operationalisation, but it adds assumptions not stated in that sentence. In particular, the passage does not explicitly define “day” as sunrise-to-next-sunrise, state that all 24 intervals must be equal in elapsed clock duration, specify sunrise/sunset as computational inputs, or provide a location-aware algorithm. Those are interpretive choices, not directly quoted source instructions.
 
 These descriptions are not interchangeable and must not be presented as two wordings for the same calculation.
 
 | Question | A. 12 daytime + 12 nighttime Horas | B. 1/24 of an Ahoratra |
 |---|---|---|
-| What is divided? | The daylight interval and the nighttime interval are divided separately. | The complete Ahoratra (the full day-and-night cycle) is described as the reference whole. |
-| Operational expression | Day Hora = (sunset − sunrise) / 12; night Hora = (next sunrise − sunset) / 12. | Hora = complete Ahoratra / 24, **if** the textual 1/24 description is interpreted as 24 equal parts of the full cycle. |
-| Duration pattern | Day and night Hora lengths can differ from each other and change with season and latitude. | Under the equal-24-part reading, all 24 Horas within that Ahoratra have the same duration; the source passage does not spell out a modern city-specific algorithm or its sunrise/sunset inputs. |
-| What the cited example demonstrates | ePanchang publishes a table that can be reproduced by independently dividing daylight and night into 12 parts. | *Sripatipaddhati* supplies a textual 1/24 Ahoratra description and planetary sequence, but not the same explicit 12+12 calculation recipe. |
+| What is divided? | The daylight interval and the nighttime interval are divided separately. | The translator's wording says “a day”; equating that with the complete sunrise-to-next-sunrise Ahoratra is an interpretation. |
+| Operational expression | Day Hora = (sunset − sunrise) / 12; night Hora = (next sunrise − sunset) / 12. | Ahoratra / 24 is a possible operationalisation only if “day” is taken to mean the complete day-night cycle and “24th part” is taken to imply equal elapsed intervals; neither assumption is fully specified in the passage. |
+| Duration pattern | Day and night Hora lengths can differ from each other and change with season and latitude. | Equal elapsed duration for all 24 Horas follows only under the equal-24-part interpretation; the cited sentence itself does not explicitly state that rule. |
+| What the cited example demonstrates | ePanchang publishes a table that can be reproduced by independently dividing daylight and night into 12 parts. | *Sripatipaddhati*'s translator states “24th part of a day” and gives the planetary sequence; the Ahoratra equivalence and equal-duration software model remain interpretations. |
 
-**Important interpretation limit:** the *Sripatipaddhati* passage supports the 1/24 wording, but it does not itself fully specify all computational details needed to turn that phrase into a location-aware software algorithm. The “24 equal parts” explanation above is the literal operational reading of one-twenty-fourth; it must be confirmed by the domain reviewer rather than silently assumed.
+**Important interpretation limit:** the edition directly supports the translator's English phrase “24th part of a day.” It does not provide a Sanskrit śloka for that sentence, explicitly identify the “day” as a sunrise-to-next-sunrise Ahoratra, or spell out equal elapsed durations and location-aware calculation steps. The equal-24-part/Ahoratra model is therefore an interpretation to be confirmed by the domain reviewer, not an established implementation rule.
 
 The two models may yield different Hora boundary times even when they use the same sunrise, sunset and planetary order. In model A, the daylight and nighttime durations are normalized independently. In model B, the complete Ahoratra is the single quantity divided into 24 parts. They must therefore be tested as separate named conventions, not blended into a hybrid.
 
@@ -192,7 +202,7 @@ After the team approves a method, record expected values from the named referenc
 
 ## 11. References with page / section details
 
-1. **V. Subrahmanya Sastri (trans.), *Sripatipaddhati*, revised and enlarged edition (1937), Baladhyaya, printed pp. 42–43, especially printed p. 42 (PDF page 56).** The passage defines Hora as 1/24 of a day in one interpretation, lists the seven recurring Hora lords, gives Sunday’s first-Hora sequence, and notes that the 24th Mercury Hora is followed by the 25th Moon Hora on Monday.  
+1. **V. Subrahmanya Sastri (trans.), *Sripatipaddhati*, revised and enlarged edition (1937), Chapter III, Balādhyāya (बलाध्यायः), printed p. 42 (PDF p. 56), translator's explanatory prose.** The English prose states: “The word Hora means an hour, i.e., 24th part of a day as well as half of a Rasi.” This is not presented there as a numbered Sanskrit śloka; no corresponding Sanskrit quotation or verse number is supplied for this sentence in the cited passage. The same prose gives the seven planetary lords and the 24th-/25th-Hora succession.  
    Digital scan: https://www.ebharatisampat.in/pdfs/ebharati-pdf-1621321809Sripatipadhati.pdf#page=56
 
 2. **Deepak Joshi, *Measurement of Time*, Vijnana Bharati, first edition (September 2020), Chapter 3 “Vāra (Weekday),” printed p. 8 (PDF page 20).** Explains the 24 Horas in an Ahoratra, the Hora lord at sunrise as Dinadhipati, and the relation between Hora and Vara. Treat as an educational secondary reference.  
@@ -214,6 +224,6 @@ After the team approves a method, record expected values from the named referenc
 
 ## 12. Handoff status
 
-Hora research has been added as a separate draft. Two duration descriptions remain documented without selecting one. The ePanchang example is a secondary calculator reproduction; the IMD example is a conditional derivation from the 2026–27 edition's adopted Central Station solar times. IMD does not publish Hora intervals. The project has not selected a KalaDrishti Hora duration convention. **Status: Pending Project Decision.** Neither the 12+12 variable day/night method nor the one-twenty-fourth Ahoratra interpretation is approved as the implementation default.
+Hora research has been added as a separate draft. Two duration descriptions remain documented without selecting one. The *Sripatipaddhati* 1/24 wording is correctly attributed to the translator's explanatory prose in Chapter III, Balādhyāya, printed p. 42; the cited passage does not supply a Sanskrit verse number or Sanskrit quotation for that statement. The equal-24-part Ahoratra model is explicitly marked as an interpretation, not a directly specified algorithm. The ePanchang example is a secondary calculator reproduction; the IMD example is a conditional derivation from the 2026–27 edition's adopted Central Station solar times. IMD does not publish Hora intervals. The project has not selected a KalaDrishti Hora duration convention. **Status: Pending Project Decision.** Neither the 12+12 variable day/night method nor the equal-24-part Ahoratra interpretation is approved as the implementation default.
 
 **Next gate:** project lead and lead developer review the Hora duration convention, sunrise/sunset source, and desired product scope. Do not implement or merge based solely on this research draft.
