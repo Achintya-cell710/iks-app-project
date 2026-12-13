@@ -39,13 +39,15 @@ A lunar month lasts approximately 29.5 solar days.
 | 12 | Dwadashi |
 | 13 | Trayodashi |
 | 14 | Chaturdashi |
-| 15 | Purnima / Amavasya |
+| 15 | Purnima (Shukla Paksha) / Amavasya (Krishna Paksha) |
 
 The first 14 Tithis occur in both Pakshas.
 
-The fifteenth is:
-- Purnima at the end of Shukla Paksha.
-- Amavasya at the end of Krishna Paksha.
+The fifteenth ordinal Tithi within each Paksha is:
+- Purnima at the end of Shukla Paksha (Paksha ordinal 15; full-month sequence position 15).
+- Amavasya at the end of Krishna Paksha (Paksha ordinal 15; commonly numbered 30 in the full 30-Tithi lunar-month sequence).
+
+**Numbering convention:** the table above lists the 15 ordinal names within a Paksha; it does not imply that Purnima and Amavasya share full-month index 15. IMD's 2026–27 name table lists Purnima as 15 and Amavasya as 30. Sewell and Dīkshit, Article 29, printed p. 13, explain the historical numbering distinction, including the Purnimanta context. Keep Paksha-relative ordinal and full-month sequence index as separate concepts in any data model or display.
 
 ## 3. Shukla Paksha and Krishna Paksha
 
@@ -199,11 +201,14 @@ These findings are research guidance, not final technical implementation decisio
 4. **Robert Sewell and Śankara Bālkrishna Dīkshit, *The Indian Calendar* (1896), Part I, “The Hindu Calendar,” Article 7, “The tithi, amāvasyā, pūrṇimā,” printed p. 3 (digitized PDF page 20).** Defines Tithi as the time taken for the Moon to increase its angular distance from the Sun by 12°, explains the 30-Tithi synodic cycle and notes that Tithi duration varies because the apparent motions of the Sun and Moon vary.
    https://ignca.gov.in/Asi_data/34958.pdf#page=20
 
-5. **Sewell and Dīkshit, *The Indian Calendar* (1896), Article 31, “Correspondence of tithis and solar days,” printed p. 16; Article 32, “Adhika and kshaya tithis,” printed pp. 17–18; and Article 34, “Variation on account of longitude,” printed p. 18.** Article 31 discusses the relationship between Tithis and civil/sunrise days; Article 32 defines an expunged Tithi as one on which the Sun does not rise and a repeated Tithi as one on which the Sun rises twice; Article 34 distinguishes the location-independent astronomical ending instant from location-dependent sunrise.
+5. **Sewell and Dīkshit, *The Indian Calendar* (1896), Article 29, “Pañchāṅgs, tithis,” printed p. 13.** Discusses Tithi naming/numbering and notes that Amāvasyā is generally numbered 30 in the full lunar-month sequence, although it is the fifteenth Tithi of Krishna Paksha (and is treated as the 15th in the Purnimanta fortnight-relative context). This supports distinguishing Paksha ordinal from full-month index.
    https://ignca.gov.in/Asi_data/34958.pdf
 
-6. **S. K. Chatterjee, “Indian Calendars,” in *Indian Astronomy: A Source-Book*, printed pp. 93–94 (PDF pages 3–4 of the chapter extract).** Printed p. 93 defines Tithi as the Moon successively gaining 12° over the Sun, gives 30 Tithis per lunar month and explains that the lunar day number is based on the Tithi current at sunrise. It also discusses repeated/omitted sunrise assignments and the variable duration of Tithis.
-   https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0661941482297D73847158FD39140765/S0252921100105901a.pdf
+6. **Sewell and Dīkshit, *The Indian Calendar* (1896), Article 31, “Correspondence of tithis and solar days,” printed p. 16; Article 32, “Adhika and kshaya tithis,” printed pp. 17–18; and Article 34, “Variation on account of longitude,” printed p. 18.** Article 31 discusses the relationship between Tithis and civil/sunrise days; Article 32 defines an expunged Tithi as one on which the Sun does not rise and a repeated Tithi as one on which the Sun rises twice; Article 34 distinguishes the location-independent astronomical ending instant from location-dependent sunrise.
+   https://ignca.gov.in/Asi_data/34958.pdf
+
+7. **S. K. Chatterjee, “Indian Calendars,” in *Indian Astronomy: A Source-Book*, printed pp. 93–94 (PDF pages 3–4 of the chapter extract).** Printed p. 93 defines Tithi as the Moon successively gaining 12° over the Sun, gives 30 Tithis per lunar month and explains that the lunar day number is based on the Tithi current at sunrise. It also discusses repeated/omitted sunrise assignments and the variable duration of Tithis.
+   https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0661941482297D73847158FD39140765/S0252921100105901a.pdf/indian_calendars.pdf#page=3
 
 ## 11. Completed verification notes
 
