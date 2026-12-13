@@ -1,23 +1,20 @@
-"""FastAPI application factory and root endpoint."""
-
-from fastapi import FastAPI
+"""FastAPI application factory and API error handling."""
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
+from app.core.errors import APIError, error_body
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
-    """Create and configure the FastAPI application."""
     app_settings = settings or get_settings()
-
     application = FastAPI(
         title=app_settings.app_name,
         version=app_settings.app_version,
-        description=(
-            "Backend API for exploring Indian astronomy, Panchang, "
-            "calendrical systems, and related IKS knowledge."
-        ),
+        description="Backend API for Indian astronomy, Panchang, calendrical systems, and IKS knowledge.",
     )
 
     if app_settings.cors_origins:
@@ -29,15 +26,30 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             allow_headers=["*"],
         )
 
+    @application.exception_handler(APIError)
+    async def handle_api_error(request: Request, exc: APIError) -> JSONResponse:
+        return JSONResponse(status_code=exc.status_code, content=error_body(exc.code, exc.message, exc.details))
+
+    @application.exception_handler(RequestValidationError)
+    async def handle_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+        if request.url.path.startswith(f"{app_settings.api_v1_prefix}/panchang"):
+            fields = [str(item.get("loc", [""])[-1]) for item in exc.errors()]
+            if "date" in fields:
+                code, message = "INVALID_DATE", "date must use YYYY-MM-DD format."
+            elif "timezone" in fields:
+                code, message = "INVALID_TIME_ZONE", "The supplied timezone is not a valid IANA timezone."
+            elif "latitude" in fields or "longitude" in fields:
+                code, message = "INVALID_COORDINATES", "Latitude or longitude is invalid or outside the valid range."
+            else:
+                code, message = "INVALID_REQUEST", "One or more Panchang request parameters are invalid."
+            return JSONResponse(status_code=400, content=error_body(code, message, {"fields": fields}))
+        return JSONResponse(status_code=422, content={"detail": exc.errors()})
+
     application.include_router(api_router, prefix=app_settings.api_v1_prefix)
 
     @application.get("/", tags=["root"], summary="API welcome")
     def root() -> dict[str, str]:
-        return {
-            "message": "Welcome to the IKS App API",
-            "status": "running",
-            "docs": "/docs",
-        }
+        return {"message": "Welcome to the IKS App API", "status": "running", "docs": "/docs"}
 
     return application
 
