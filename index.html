@@ -316,7 +316,7 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
 <div class="sw" id="sw" hidden>
  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st1">
   <button class="x" type="button" aria-label="Close">×</button>
-  <div class="v" id="v-intro"><div class="ico">◎</div><h3 id="st1">Where are you?</h3><p>KalaDrishti uses your location for local sunrise, sunset and hora timings. Your choice is saved only on this device.</p><button class="btn p" type="button" data-a="gps">Use my current location</button><button class="btn" type="button" data-a="search">Choose a city instead</button><button class="btn t" type="button" data-a="skip">Not now</button></div>
+  <div class="v" id="v-intro"><div class="ico">◎</div><h3 id="st1">Where are you?</h3><p>KalaDrishti uses your location for local sunrise, sunset and hora timings. Your choice is saved only on this device. GPS lookup uses OpenStreetMap Nominatim.</p><button class="btn p" type="button" data-a="gps">Use my current location</button><button class="btn" type="button" data-a="search">Choose a city instead</button><button class="btn t" type="button" data-a="skip">Not now</button></div>
   <div class="v" id="v-locating" hidden><div class="spin"></div><h3>Finding your location…</h3><p>Your browser may ask for permission. Choose Allow to continue.</p><button class="btn" type="button" data-a="search">Choose a city instead</button></div>
   <div class="v" id="v-err" hidden><div class="ico">!</div><h3 id="et"></h3><p id="em"></p><button class="btn p" type="button" data-a="gps">Try again</button><button class="btn" type="button" data-a="search">Choose a city</button></div>
   <div class="v" id="v-search" hidden><h3>Choose a city</h3><input id="q" type="search" placeholder="Search city or state" autocomplete="off" aria-label="Search city or state"><div class="rs" id="rs"></div><button class="btn" type="button" data-a="gps">Use my current location</button></div>
@@ -656,7 +656,7 @@ document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{cons
   g.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
   g.parentElement.querySelectorAll(':scope>.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));}));
 // ---- location flow
-// PROTOTYPE ONLY: this fixed, curated city list is for UI exploration, not authoritative location resolution or full geographic coverage. Production must resolve the administrative state through a reliable reverse-geocoding provider; if unresolved, ask the user to confirm it.
+// PROTOTYPE ONLY: this fixed, curated city list is for UI exploration, not authoritative location resolution or full geographic coverage. The prototype attempts one GPS reverse-geocoding lookup with OpenStreetMap Nominatim; production must use an approved, reliable provider with documented usage limits and fallback confirmation.
 const CITIES=[['Pune','Maharashtra',18.52,73.86],['Mumbai','Maharashtra',19.08,72.88],['Nagpur','Maharashtra',21.15,79.09],['Nashik','Maharashtra',19.99,73.79],['Kolhapur','Maharashtra',16.70,74.24],['Delhi','Delhi',28.61,77.21],['Bengaluru','Karnataka',12.97,77.59],['Mysuru','Karnataka',12.30,76.64],['Chennai','Tamil Nadu',13.08,80.27],['Madurai','Tamil Nadu',9.93,78.12],['Coimbatore','Tamil Nadu',11.02,76.96],['Hyderabad','Telangana',17.39,78.49],['Visakhapatnam','Andhra Pradesh',17.69,83.22],['Tirupati','Andhra Pradesh',13.63,79.42],['Kolkata','West Bengal',22.57,88.36],['Ahmedabad','Gujarat',23.02,72.57],['Surat','Gujarat',21.17,72.83],['Vadodara','Gujarat',22.31,73.18],['Jaipur','Rajasthan',26.91,75.79],['Lucknow','Uttar Pradesh',26.85,80.95],['Varanasi','Uttar Pradesh',25.32,82.97],['Ayodhya','Uttar Pradesh',26.80,82.20],['Mathura','Uttar Pradesh',27.49,77.67],['Prayagraj','Uttar Pradesh',25.44,81.85],['Agra','Uttar Pradesh',27.18,78.02],['Ujjain','Madhya Pradesh',23.18,75.78],['Indore','Madhya Pradesh',22.72,75.86],['Bhopal','Madhya Pradesh',23.26,77.41],['Patna','Bihar',25.59,85.14],['Haridwar','Uttarakhand',29.95,78.16],['Dehradun','Uttarakhand',30.32,78.03],['Chandigarh','Chandigarh',30.73,76.78],['Amritsar','Punjab',31.63,74.87],['Puri','Odisha',19.81,85.83],['Bhubaneswar','Odisha',20.30,85.82],['Guwahati','Assam',26.14,91.74],['Thiruvananthapuram','Kerala',8.52,76.94],['Kochi','Kerala',9.93,76.27],['Panaji','Goa',15.49,73.83],['Raipur','Chhattisgarh',21.25,81.63]];
 const SW=$('#sw'),VW=['intro','locating','err','search'];let lastF=null,introDone=false;
 const ERR={denied:['Location permission is off','You blocked location access for this site. To turn it on, open your browser’s site settings and allow location, or pick a city instead.'],unavailable:['We couldn’t find your location','Check that GPS or your network is on and try again, or pick a city instead.'],timeout:['That took too long','We couldn’t get your location in time. Try again, or pick a city instead.'],unsupported:['Location isn’t available here','This browser or page can’t share your location. Pick a city instead.']};
@@ -673,13 +673,36 @@ function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus();syncSheetVi
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
 function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();if(!quiet)toast('Location set to '+l.name)}
 function fail(k){$('#et').textContent=ERR[k][0];$('#em').textContent=ERR[k][1];$('#v-err [data-a=gps]').hidden=k==='unsupported';show('err')}
-function gps(){
+async function reverseGeocode(la,lo){
+  const key='kd-reverse-'+la.toFixed(3)+'-'+lo.toFixed(3);
+  try{const cached=JSON.parse(localStorage.getItem(key)||'null');if(cached&&cached.name&&cached.state)return cached}catch(e){}
+  const url='https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat='+encodeURIComponent(la)+'&lon='+encodeURIComponent(lo)+'&zoom=10&addressdetails=1';
+  const response=await fetch(url,{headers:{'Accept':'application/json'}});
+  if(!response.ok)throw new Error('Reverse geocoding request failed');
+  const data=await response.json(),a=data.address||{};
+  const name=a.city||a.town||a.village||a.municipality||a.suburb||a.county;
+  const state=a.state||a.region;
+  if(!name||!state)throw new Error('City or state not available for these coordinates');
+  const result={name,state,lat:la,lon:lo,src:'gps',geocoder:'OpenStreetMap Nominatim'};
+  try{localStorage.setItem(key,JSON.stringify(result))}catch(e){}
+  return result;
+}
+async function gps(){
   if(!navigator.geolocation||!window.isSecureContext)return fail('unsupported');
   show('locating');
-  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude;
-    setLoc({name:la.toFixed(2)+'°N '+lo.toFixed(2)+'°E',state:null,lat:la,lon:lo,src:'gps',stateNeedsConfirmation:true});
-    show('search');toast('GPS saved. Choose a city to confirm your state and date language.')},
-    e=>fail(e.code===1?'denied':e.code===3?'timeout':'unavailable'),{timeout:10000,maximumAge:6e5});
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const la=p.coords.latitude,lo=p.coords.longitude;
+    try{
+      const location=await reverseGeocode(la,lo);
+      setLoc(location,true);closeS();
+      toast('Location detected: '+location.name+', '+location.state);
+    }catch(error){
+      setLoc({name:'GPS location found',state:null,lat:la,lon:lo,src:'gps',stateNeedsConfirmation:true},true);
+      $('#et').textContent='GPS found, city not identified';
+      $('#em').textContent='Your coordinates were received, but we could not confirm your city and state. Please choose your city manually.';
+      show('err');
+    }
+  },e=>fail(e.code===1?'denied':e.code===3?'timeout':'unavailable'),{timeout:15000,maximumAge:6e5});
 }
 function rs(q){const t=q.trim().toLowerCase(),box=$('#rs');
   const L=CITIES.map((c,i)=>[c,i]).filter(x=>!t||x[0][0].toLowerCase().includes(t)||x[0][1].toLowerCase().includes(t));
