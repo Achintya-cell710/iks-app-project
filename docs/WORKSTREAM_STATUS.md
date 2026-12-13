@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Backend foundation | `feature/backend-setup` | Locally verified | Original suite: **18 tests passed**. Swagger: `GET /` and `GET /api/v1/health` both returned HTTP 200. |
 | Panchang pure calculations | `feature/backend-setup` | Locally verified | User pulled the corrected Yoga wrap-around test and confirmed **26 tests passed**. Tithi, Nakshatra, Yoga and half-Tithi position (Karana index) have unit-tested pure functions. Astronomical positions, traditional Karana name mapping and date/location Panchang service remain unimplemented. |
-| IKS research / requirements (Member 4) | `research/iks-gate1-revision` | **Revised research draft — review pending** | PR #4 (open, draft) contains the four research-only files; UI implementation is excluded. Branch metadata is aligned across the research docs, Tithi references now include printed page/section details and completed verification notes, and the Hora duration comparison distinguishes the two models. Hora duration and baseline product conventions remain pending project-lead decisions. No Gate 1 acceptance. |
+| IKS research / requirements (Member 4) | `research/iks-gate1-revision` | **Revised research draft — review pending** | PR #4 (open, draft) contains the research-only specifications and notes plus a dated-provenance IMD transcription fixture; UI implementation is excluded. Branch metadata is aligned across the research docs, Tithi references now include printed page/section details and completed verification notes, and the Hora duration comparison distinguishes the two models. Hora duration and baseline product conventions remain pending project-lead decisions. No Gate 1 acceptance. |
 | UI/UX (Member 3) | `feature/uiux-...` (create when started) | **Visual exploration authorised** | Project lead supplied `kaladrishti.html` design reference; `design/REFERENCE_DESIGN.md` records the visual language, screens and prototype limitations. Member 3 may start visual audit/wireframes now; final sign-off still depends on IKS content review, API contract alignment and explicit approval. |
 | Frontend | `feature/frontend-...` (create when started) | Not started | Wait for approved UI/UX handoff and API contract before dependent implementation/integration. |
 | Integration | `feature/integration-...` (create when needed) | Blocked | Requires an implemented frontend feature and matching backend API contract/endpoint. |
@@ -49,13 +49,11 @@
 
 ## Member 4 research revision — 2026-12-13 (PR #4 reviewer follow-up)
 
-- Created a research-only branch `research/iks-gate1-revision` from `main`; this submission excludes `index.html` and other UI implementation changes.
-- Kept Hora duration explicitly undecided. Neither the 12+12 model nor the one-twenty-fourth Ahoratra description is an approved KalaDrishti convention.
-- Tightened the IMD validation citation to the *Rashtriya Panchang* 1948 Saka Era (2026–27 A.D.) daily entry for 13 December 2026, identifying the adopted Central Station (82°30′ E, 23°11′ N) and IST time basis.
-- Documented IMD's beyond-midnight notation: 30:05 means 06:05 IST on the following Gregorian civil date, while remaining within the preceding sunrise-based Panchang entry.
-- Reference edition/year, baseline station/city, sunrise-versus-current display, sidereal convention/ayanamsha, regional profile and festival scope remain open project decisions. No Gate 1 acceptance or implementation approval is implied.
-
-- Follow-up to PR #4 review: corrected the branch metadata in the Panchang and Hora specifications and added the research branch to the Tithi notes.
-- Completed Tithi source verification notes with exact section/article and printed-page details: IMD “Details of the Panchang”; Sewell & Dīkshit Articles 7, 29, 31, 32 and 34; and Chatterjee printed pp. 93–94.
-- Rewrote the Hora duration comparison to distinguish separately normalized 12+12 day/night intervals from the textual 1/24 Ahoratra description. **Hora duration: Pending Project Decision**; no default selected.
-- PR #4 remains open and in draft for review. No merge, Gate 1 acceptance, or implementation approval has occurred.
+- Maintained the research-only branch `research/iks-gate1-revision`, based on `main`; UI implementation remains excluded.
+- Corrected branch metadata across the Panchang/Hora specifications and Tithi notes.
+- Completed Tithi source verification with exact section/article and printed-page details, including Sewell & Dīkshit Article 29 (printed p. 13) for the Paksha-ordinal versus full-month Amavasya numbering distinction.
+- Added a dated-provenance IMD daily-entry transcription fixture for 13 December 2026. It is explicitly a manual transcription of the dynamic online entry, not an archived official PDF or screenshot.
+- Documented IMD beyond-midnight notation: `30:05` resolves to 06:05 IST on 14 December 2026 while remaining part of the 13 December sunrise-based Panchang entry.
+- Kept the Hora comparison separate: 12+12 independently normalized day/night intervals versus the textual 1/24 Ahoratra description. **Hora duration: Pending Project Decision**; neither model is approved.
+- Reference edition/year, baseline station/city, sunrise-versus-current display, sidereal convention/ayanamsha, regional profile and festival scope remain open project decisions.
+- PR #4 remains open and in draft. No merge, Gate 1 acceptance, or implementation approval has occurred.
