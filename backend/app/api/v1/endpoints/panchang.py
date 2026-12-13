@@ -1,5 +1,5 @@
 """Panchang v1 endpoints. Calculation remains blocked until a profile is approved."""
-from datetime import date as Date, datetime
+from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Query
