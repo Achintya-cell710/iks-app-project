@@ -1,0 +1,186 @@
+# IKS App Project — Shared Context and Handoff
+
+> **Purpose:** This file is the durable project handoff for contributors and future AI-assisted work. Read it before proposing changes so new conversations do not restart from assumptions or contradict earlier decisions.
+>
+> **Last updated:** 2026-12-09
+
+## 1. Project overview
+
+- **Repository:** [Achintya-cell710/iks-app-project](https://github.com/Achintya-cell710/iks-app-project)
+- **Current working branch:** `feature/backend-setup`
+- **Default branch:** `main`
+- **Visibility:** Private
+- **Project name:** The repository is currently named `iks-app-project`. `Kaladrishti` was discussed as a possible app name, but it has not been confirmed as final.
+- **Project type:** First-year college Indian Knowledge System (IKS) team project.
+- **Team size:** Four people.
+
+The app's central idea is to explore Indian astronomy and the Indian calendrical/Panchang system through educational content and useful calendar/astronomy features.
+
+### Proposed team responsibilities
+
+These are working role suggestions, not immutable assignments:
+
+1. **Backend / technical lead:** Python API, data model, calculation engine, integration and architecture.
+2. **Frontend developer:** React or React Native application.
+3. **UI/UX and visualisation:** Figma, interface design, charts/visualisations, frontend support.
+4. **IKS research and documentation:** Panchang concepts, nakshatras, historical astronomers, references and project report.
+
+## 2. Product scope
+
+### Suggested MVP features
+
+- Daily Panchang: Tithi, Vara, Nakshatra, Yoga and Karana.
+- Monthly Indian calendar view.
+- Nakshatra explorer.
+- Sunrise and sunset for a selected location.
+- Educational profiles of Indian astronomers.
+- Moon phases.
+
+Potential later additions include Sun/Moon position information, eclipses, regional calendar settings, astronomy visualisations, Sanskrit source material and quizzes. Do not treat later additions as MVP commitments without a team decision.
+
+## 3. Technology direction
+
+### Backend — selected for the initial implementation
+
+- Python
+- FastAPI
+- Pydantic / pydantic-settings
+- Uvicorn
+- Pytest
+- HTTPX for API tests
+
+### Planned, not yet implemented
+
+- SQLite for early local prototyping, then PostgreSQL when the data model is ready.
+- SQLAlchemy and Alembic for database access and migrations.
+- Docker for reproducible deployment.
+- An astronomy/ephemeris library only after reviewing its licensing and validating its output.
+
+### Frontend — not finalised
+
+React or React Native with Expo were discussed. The team should confirm web versus mobile before locking the integration contract.
+
+## 4. Backend status
+
+### Current implementation
+
+The backend scaffold has been committed to `feature/backend-setup`. It contains:
+
+- `backend/app/main.py`: FastAPI application factory, root endpoint and optional CORS configuration.
+- `backend/app/core/config.py`: settings loaded from environment variables / `.env`.
+- `backend/app/api/v1/router.py`: versioned API router.
+- `backend/app/api/v1/endpoints/health.py`: health endpoint.
+- `backend/app/calculations/angles.py`: degree normalisation helper for circular angles.
+- `backend/app/calculations/tithi.py`: pure 1-based Tithi index from Sun/Moon longitudes.
+- `backend/app/calculations/nakshatra.py`: pure 1-based Nakshatra index from Moon sidereal longitude.
+- `backend/app/calculations/yoga.py`: pure 1-based Yoga index from the sum of Sun and Moon longitudes.
+- `backend/app/calculations/karana.py`: pure 1-based half-Tithi position (1–60) from Moon-Sun elongation; traditional name mapping is intentionally separate and not yet implemented.
+- `backend/tests/test_panchang_calculations.py`: unit tests for angle normalisation, Tithi boundaries/wrap-around and Nakshatra segment boundaries.
+- `backend/tests/test_yoga_karana.py`: unit tests for Yoga boundaries/wrap-around and Karana half-Tithi positions.
+- `backend/app/services/`: reserved for application services.
+- `backend/app/schemas/`: reserved for request/response schemas.
+- `backend/tests/test_health.py`: root and health endpoint tests.
+- `backend/requirements.txt`: backend dependencies.
+- `backend/.env.example`: example local configuration.
+- `backend/README.md`: local setup instructions.
+
+### Verified local status (Windows PowerShell)
+
+The developer successfully:
+
+1. Cloned the private repository.
+2. Checked out `feature/backend-setup`.
+3. Created and activated `backend/.venv`.
+4. Installed requirements using the official PyPI index.
+5. Ran `python -m pytest` — **2 tests passed**.
+6. Started the app with `python -m uvicorn app.main:app --reload`.
+7. Saw `Application startup complete`.
+8. Tested `GET /api/v1/health` in Swagger — HTTP 200 with the expected healthy JSON response.
+9. Tested `GET /` in Swagger — HTTP 200 with the expected welcome JSON response.
+
+The terminal showed a non-fatal Starlette deprecation warning about using `httpx` with `starlette.testclient` and recommending `httpx2`. The tests still passed. Review dependency compatibility before changing the test stack; do not treat this warning as a failing test.
+
+The pure Tithi and Nakshatra modules were added and locally verified by the developer: **18 tests passed** (including the original API tests). Yoga and Karana index modules and their boundary tests have since been added to `feature/backend-setup`; the developer still needs to pull these latest changes and run the expanded suite. The Yoga and Karana tests have not yet been executed on the developer's machine.
+
+### Run locally (Windows PowerShell)
+
+From the repository root:
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --index-url https://pypi.org/simple -r requirements.txt
+python -m pytest
+python -m uvicorn app.main:app --reload
+```
+
+Open:
+- API root: http://127.0.0.1:8000/
+- Health: http://127.0.0.1:8000/api/v1/health
+- Swagger docs: http://127.0.0.1:8000/docs
+
+Stop the server with `Ctrl+C`.
+
+The developer's current local interpreter is Python 3.14.7, 64-bit AMD64. Pydantic 2.14.4 and pydantic-core 2.50.5 installed successfully from PyPI; no Python downgrade was needed.
+
+## 5. Panchang and astronomy design notes
+
+Keep astronomical calculations separate from HTTP route handlers. Calculation functions should be deterministic, independently testable and explicit about their assumptions.
+
+Conceptual relationships previously discussed (where `S` and `M` are the selected solar and lunar ecliptic longitudes):
+
+- Tithi number: `floor(((M - S) mod 360) / 12) + 1`
+- Nakshatra number: `floor(M / (360 / 27)) + 1`
+- Yoga number: `floor(((M + S) mod 360) / (360 / 27)) + 1`
+- Karana: each half-tithi interval.
+- Vara: local weekday.
+
+These are starting mathematical definitions, **not yet a production Panchang specification**. Before implementing user-facing results, the team must decide and document the coordinate/calculation conventions, including ayanamsha, ephemeris, location handling, time zone, sunrise convention and regional calendar rules. Start/end times require finding when the relevant angular boundary is crossed, not just evaluating the index once.
+
+Keep a clear distinction between historical Indian astronomical models and modern astronomical calculations. Traditional Panchang conventions can vary by region and tradition. Validate calculation output against a recognised reference such as the IMD Rashtriya Panchang, documenting the comparison method and any differences. Review the licence of any ephemeris library before distributing it.
+
+## 6. Repository and collaboration conventions
+
+- Keep `main` stable; do development on feature branches.
+- Current backend branch: `feature/backend-setup`.
+- Use small, descriptive commits.
+- Do not commit `.env`, credentials, API keys, local databases containing real user data, or virtual-environment folders.
+- Keep `.env.example` updated when configuration variables change.
+- Add tests for calculation functions and API behaviour.
+- Do not merge into `main` until the team has reviewed and tested the branch.
+
+## 7. Suggested next milestones
+
+1. Agree and document the Panchang calculation conventions and trusted validation reference cases with the team (including ayanamsha, sidereal coordinate frame, ephemeris, location/time-zone handling, sunrise convention and regional variation).
+2. Review and implement the traditional Karana name sequence as a separate mapping with unit tests.
+3. Select an ephemeris library, review its licence and accuracy/coverage, then implement solar/lunar positions.
+4. Validate calculated longitudes and Panchang boundaries against approved reference cases.
+5. Build a sunrise-aware daily Panchang service with explicit location/time-zone conventions.
+6. Add API schemas/routes and integration tests.
+7. Agree and version the API contract with the frontend teammate.
+
+## Visual design reference
+
+The project lead supplied an HTML prototype named `kaladrishti.html` as the desired visual direction. The reference is mobile-first and uses a deep cosmic indigo background, saffron/gold/cyan accents, glass-like cards, Devanagari branding, and four main tabs: Today, Sky, Calendar and Learn. The detailed design handoff and prototype limitations are documented in [`design/REFERENCE_DESIGN.md`](../design/REFERENCE_DESIGN.md).
+
+Member 3 (UI/UX) is authorised to begin visual exploration and wireframes from this reference. This does not approve final screens or production content. The HTML prototype's approximate astronomical values, location chip and educational claims are not production-ready; use Member 4's reviewed research and the approved backend/API contract for final content and behaviour. Frontend implementation remains gated on approved UI/UX and API handoff.
+
+## Cross-workstream coordination and quality gates
+
+All backend, UI/UX, frontend and integration work must follow [docs/DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md). The current branch-by-branch progress and accepted/pending checkpoints are tracked in [docs/WORKSTREAM_STATUS.md](WORKSTREAM_STATUS.md).
+
+The rule is to stop at an incomplete gate. A change being committed is not the same as being locally tested, and a test passing is not the same as user/team acceptance. Do not start dependent implementation until required code, design, contract or test evidence has been supplied and the user explicitly confirms the gate is accepted.
+
+Separate ChatGPT conversations are not automatically joined. Each new workstream conversation must read the shared project context, workflow and status tracker, inspect the latest repository state, identify its workstream and branch, and hand off changes/evidence through GitHub. The repository documents and commits/PRs provide continuity between conversations.
+
+## 8. Guidance for future conversations
+
+When starting a new ChatGPT conversation about this project:
+
+1. Link this file: [docs/PROJECT_CONTEXT.md](https://github.com/Achintya-cell710/iks-app-project/blob/feature/backend-setup/docs/PROJECT_CONTEXT.md).
+2. Ask the assistant to read it first and continue from the current repository state.
+3. State the specific task and the branch being used if it has changed.
+4. Ask the assistant to inspect the current repository before proposing edits.
+
+This file is the shared project handoff. Update it when a team decision, architecture choice, branch, milestone or implementation status changes. It does not automatically link ChatGPT conversation threads together, but it provides a single source of truth to prevent ambiguity.
