@@ -547,12 +547,15 @@ function renderNakshatraDetails(index,pada){
   $('#nks').innerHTML=NAK_DATA.map((x,i)=>`<button type="button" data-nak-select="${i}" aria-pressed="${i===selectedNakshatra}">${i+1}. ${x[0]}</button>`).join('');
 }
 function today(){
-  const p=pj(now.getTime()), el=p.el, into=(el%12)/12, hrs=Math.round((12-el%12)/12.19*24);
+  // Prototype convention: use the same 06:00 local reference as the calendar grid.
+  // This keeps the Today and Calendar Panchang values consistent for a given date.
+  const panchangDate=new Date(now.getFullYear(),now.getMonth(),now.getDate(),6,0,0,0);
+  const p=pj(panchangDate.getTime()), el=p.el, into=(el%12)/12, hrs=Math.round((12-el%12)/12.19*24);
   $('#dt').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   renderRegionalDate();
   drawMoon(el);
   $('#tn').textContent=pak(p.t)+' '+tName(p.t);
-  $('#ts').textContent=el<180?'Waxing Moon, Sun–Moon angle '+Math.round(el)+'°':'Waning Moon, Sun–Moon angle '+Math.round(el)+'°';
+  $('#ts').textContent=(el<180?'Waxing Moon':'Waning Moon')+' · Sun–Moon angle '+Math.round(el)+'° · 06:00 prototype reference';
   $('#tp').style.width=(into*100).toFixed(0)+'%';
   $('#te').textContent='This tithi ends in about '+hrs+' h';
   $('#nk').textContent=NAK[p.nak];$('#yg').textContent=YOG[p.yog];$('#kr').textContent=p.kn;$('#vr').textContent=VAR[now.getDay()];
@@ -596,16 +599,28 @@ function lab(){const a=+$('#rg').value,t=Math.floor(a/12);
   $('#lo').textContent=a+'° → '+pak(t)+' '+tName(t);}
 $('#rg').addEventListener('input',lab);
 // nav
+function setActiveNav(id){
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===id));
+}
+function selectSkyPane(paneId){
+  const button=document.querySelector('[data-p="'+paneId+'"]');
+  if(button)button.click();
+  setActiveNav(paneId==='p-gr'?'grahas':'sky');
+}
 function activateScreen(id){
   document.querySelectorAll('.nav button,.screen').forEach(x=>x.classList.remove('on'));
   const target=$('#s-'+id);if(target)target.classList.add('on');
-  const nav=document.querySelector('.nav button[data-s="'+id+'"]');if(nav)nav.classList.add('on');
+  setActiveNav(id);
   $('main').scrollTop=0;
 }
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
-  if(b.dataset.s==='grahas'){activateScreen('sky');document.querySelector('[data-p="p-gr"]').click();document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));}
-  else if(b.dataset.s==='eras'){activateScreen('eras');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));}
-  else activateScreen(b.dataset.s);
+  if(b.dataset.s==='grahas'){
+    activateScreen('sky');
+    selectSkyPane('p-gr');
+  }else if(b.dataset.s==='sky'){
+    activateScreen('sky');
+    selectSkyPane('p-nk');
+  }else activateScreen(b.dataset.s);
 });
 // splash
 const sp=$('#splash'),go=()=>{sp.classList.add('off');setTimeout(()=>{if(typeof intro==='function')intro()},700)};
@@ -652,7 +667,9 @@ document.querySelector('[data-p=p-gr]').addEventListener('click',()=>{const n=$(
 
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   g.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
-  g.parentElement.querySelectorAll(':scope>.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));}));
+  g.parentElement.querySelectorAll(':scope>.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  if(g.closest('#s-sky')&&typeof setActiveNav==='function')setActiveNav(b.dataset.p==='p-gr'?'grahas':'sky');
+}));
 // ---- location flow
 // PROTOTYPE ONLY: this fixed, curated city list is for UI exploration, not authoritative location resolution or full geographic coverage. The prototype attempts one GPS reverse-geocoding lookup with OpenStreetMap Nominatim; production must use an approved, reliable provider with documented usage limits and fallback confirmation.
 const CITIES=[['Pune','Maharashtra',18.52,73.86],['Mumbai','Maharashtra',19.08,72.88],['Nagpur','Maharashtra',21.15,79.09],['Nashik','Maharashtra',19.99,73.79],['Kolhapur','Maharashtra',16.70,74.24],['Delhi','Delhi',28.61,77.21],['Bengaluru','Karnataka',12.97,77.59],['Mysuru','Karnataka',12.30,76.64],['Chennai','Tamil Nadu',13.08,80.27],['Madurai','Tamil Nadu',9.93,78.12],['Coimbatore','Tamil Nadu',11.02,76.96],['Hyderabad','Telangana',17.39,78.49],['Visakhapatnam','Andhra Pradesh',17.69,83.22],['Tirupati','Andhra Pradesh',13.63,79.42],['Kolkata','West Bengal',22.57,88.36],['Ahmedabad','Gujarat',23.02,72.57],['Surat','Gujarat',21.17,72.83],['Vadodara','Gujarat',22.31,73.18],['Jaipur','Rajasthan',26.91,75.79],['Lucknow','Uttar Pradesh',26.85,80.95],['Varanasi','Uttar Pradesh',25.32,82.97],['Ayodhya','Uttar Pradesh',26.80,82.20],['Mathura','Uttar Pradesh',27.49,77.67],['Prayagraj','Uttar Pradesh',25.44,81.85],['Agra','Uttar Pradesh',27.18,78.02],['Ujjain','Madhya Pradesh',23.18,75.78],['Indore','Madhya Pradesh',22.72,75.86],['Bhopal','Madhya Pradesh',23.26,77.41],['Patna','Bihar',25.59,85.14],['Haridwar','Uttarakhand',29.95,78.16],['Dehradun','Uttarakhand',30.32,78.03],['Chandigarh','Chandigarh',30.73,76.78],['Amritsar','Punjab',31.63,74.87],['Puri','Odisha',19.81,85.83],['Bhubaneswar','Odisha',20.30,85.82],['Guwahati','Assam',26.14,91.74],['Thiruvananthapuram','Kerala',8.52,76.94],['Kochi','Kerala',9.93,76.27],['Panaji','Goa',15.49,73.83],['Raipur','Chhattisgarh',21.25,81.63]];
