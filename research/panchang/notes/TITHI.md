@@ -110,6 +110,26 @@ A Tithi is not fixed at 24 hours.
 
 In traditional Panchang practice, the Tithi present at local sunrise is commonly used to identify that sunrise-based calendar day.
 
+## 5.1 Current Tithi versus Udaya Tithi
+
+### Current Tithi versus Udaya Tithi (sunrise Tithi)
+
+These labels answer different questions and must not be substituted for one another:
+
+- **Current Tithi:** the Tithi whose astronomical interval contains the queried instant. It changes at the actual Tithi boundary, which can occur at any time of day or night.
+- **Udaya Tithi (sunrise Tithi):** the Tithi present at the selected location's sunrise. It is the traditional daily Panchang assignment for that sunrise-based calendar day. It remains the day's Udaya Tithi label even if another Tithi begins later that day.
+
+A display may show both, but it must label them clearly. Showing Udaya Tithi as though it were the Tithi active “now” creates a stale current-state result after an intraday boundary. Conversely, updating the daily Udaya Tithi label at every intraday transition would conflate the sunrise assignment with the live astronomical state.
+
+**Recorded validation case — 13 December 2026:**
+- IMD Rashtriya Panchang daily entry reports Chaturthi ending at approximately **16:48 IST**.
+- At **17:21 IST**, the expected **Current Tithi is Panchami**; Chaturthi has already ended.
+- The expected **Udaya Tithi for the 13 December sunrise-based Panchang day remains Chaturthi**.
+- The transition expected by this reference is approximately **16:48 IST**. At 17:21, 33 minutes have elapsed since that published boundary.
+- A prototype that still reports Current Tithi as Chaturthi with roughly nine hours remaining fails this case. It may show Chaturthi only when explicitly identifying it as the day's Udaya Tithi, not as the current Tithi.
+
+This is a reference-based validation expectation, not approval of a particular ephemeris, calculation engine, rounding policy, location profile, or general implementation rule. The IMD entry's ending instant is geocentric and stated in IST; retain the source precision/approximation when comparing outputs.
+ 
 ## 6. Vriddhi and Kshaya Tithi
 
 ### Vriddhi Tithi (Repeated Tithi)
