@@ -603,8 +603,16 @@ function setActiveNav(id){
   document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===id));
 }
 function selectSkyPane(paneId){
-  const button=document.querySelector('[data-p="'+paneId+'"]');
-  if(button)button.click();
+  const sky=$('#s-sky');
+  if(!sky)return;
+  sky.querySelectorAll('.seg [role="tab"]').forEach(button=>{
+    const selected=button.dataset.p===paneId;
+    button.classList.toggle('on',selected);
+    button.setAttribute('aria-selected',selected?'true':'false');
+  });
+  sky.querySelectorAll(':scope > .pane').forEach(pane=>{
+    pane.classList.toggle('on',pane.id===paneId);
+  });
   setActiveNav(paneId==='p-gr'?'grahas':'sky');
 }
 function activateScreen(id){
@@ -614,12 +622,9 @@ function activateScreen(id){
   $('main').scrollTop=0;
 }
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
-  if(b.dataset.s==='grahas'){
+  if(b.dataset.s==='grahas'||b.dataset.s==='sky'){
     activateScreen('sky');
-    selectSkyPane('p-gr');
-  }else if(b.dataset.s==='sky'){
-    activateScreen('sky');
-    selectSkyPane('p-nk');
+    selectSkyPane(b.dataset.s==='grahas'?'p-gr':'p-nk');
   }else activateScreen(b.dataset.s);
 });
 // splash
@@ -666,9 +671,9 @@ horaUI();setInterval(horaUI,60000);
 document.querySelector('[data-p=p-gr]').addEventListener('click',()=>{const n=$('#hora .now');if(n)$('#hora').scrollLeft=n.offsetLeft-90});
 
 document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  g.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
+  if(g.closest('#s-sky')){selectSkyPane(b.dataset.p);return;}
+  g.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});
   g.parentElement.querySelectorAll(':scope>.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
-  if(g.closest('#s-sky')&&typeof setActiveNav==='function')setActiveNav(b.dataset.p==='p-gr'?'grahas':'sky');
 }));
 // ---- location flow
 // PROTOTYPE ONLY: this fixed, curated city list is for UI exploration, not authoritative location resolution or full geographic coverage. The prototype attempts one GPS reverse-geocoding lookup with OpenStreetMap Nominatim; production must use an approved, reliable provider with documented usage limits and fallback confirmation.
