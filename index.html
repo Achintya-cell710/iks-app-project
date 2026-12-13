@@ -244,15 +244,17 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
   </section>
 
   <section class="screen" id="s-sky">
-    <div class="seg" role="tablist" aria-label="Sky views"><button role="tab" class="on" aria-selected="true" data-p="p-nk">Nakshatra</button><button role="tab" aria-selected="false" data-p="p-gr">Grahas &amp; Hora</button></div>
-    <div class="pane on" id="p-nk">
+    <div id="p-nk">
     <h2>Nakshatra wheel</h2>
     <svg class="wheel" id="wh" viewBox="-160 -160 320 320" aria-label="27 nakshatras with the Moon’s position"></svg>
     <div class="card" style="margin-top:12px"><small>The Moon is in</small><b id="wn"></b><div class="tsub" id="wd" style="text-align:left;margin-top:6px"></div></div>
     <div class="card nk-explorer" style="margin-top:12px"><small>Explore Nakshatra</small><b id="nkd-name"></b><div class="nk-facts"><span id="nkd-deity"></span><span id="nkd-lord"></span><span id="nkd-symbol"></span><span id="nkd-pada"></span></div><p class="tsub" id="nkd-meaning" style="text-align:left;margin:8px 0 0"></p><div class="nk-list" id="nks" aria-label="Choose a Nakshatra"></div></div>
 <div class="card" style="margin-top:12px"><small>Saptarishi, the seven sages (the Big Dipper)</small><svg class="art" viewBox="0 0 250 120" aria-label="Saptarishi constellation"><polyline points="30,52 72,68 114,60 154,64 206,40 218,88 164,98 154,64" fill="none" style="stroke:var(--cy)" stroke-opacity=".5" stroke-dasharray="3 4"/><circle cx="30" cy="52" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="30" y="67" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Marichi</text><circle cx="72" cy="68" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="72" y="83" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Vasishtha</text><circle cx="114" cy="60" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="114" y="75" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Angirasa</text><circle cx="154" cy="64" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="154" y="79" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Atri</text><circle cx="206" cy="40" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="206" y="55" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Kratu</text><circle cx="218" cy="88" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="218" y="103" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Pulaha</text><circle cx="164" cy="98" r="3.6" style="fill:var(--gold);filter:drop-shadow(0 0 5px var(--gold))"/><text x="164" y="113" style="fill:var(--mut);font-size:8.5px;text-anchor:middle">Pulastya</text></svg></div>
 </div>
-    <div class="pane" id="p-gr">
+  </section>
+
+  <section class="screen" id="s-grahas">
+    <div id="p-gr">
     <h2>Seven day-lords</h2>
     <svg class="art" id="orb" viewBox="-150 -150 300 300" aria-label="Planets orbiting the Sun"></svg>
     <div class="gl" id="gl"></div>
@@ -608,31 +610,13 @@ $('#rg').addEventListener('input',lab);
 function setActiveNav(id){
   document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===id));
 }
-function selectSkyPane(paneId){
-  const sky=$('#s-sky');
-  if(!sky)return;
-  sky.querySelectorAll('.seg [role="tab"]').forEach(button=>{
-    const selected=button.dataset.p===paneId;
-    button.classList.toggle('on',selected);
-    button.setAttribute('aria-selected',selected?'true':'false');
-  });
-  sky.querySelectorAll(':scope > .pane').forEach(pane=>{
-    pane.classList.toggle('on',pane.id===paneId);
-  });
-  setActiveNav(paneId==='p-gr'?'grahas':'sky');
-}
 function activateScreen(id){
   document.querySelectorAll('.nav button,.screen').forEach(x=>x.classList.remove('on'));
   const target=$('#s-'+id);if(target)target.classList.add('on');
   setActiveNav(id);
   $('main').scrollTop=0;
 }
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
-  if(b.dataset.s==='grahas'||b.dataset.s==='sky'){
-    activateScreen('sky');
-    selectSkyPane(b.dataset.s==='grahas'?'p-gr':'p-nk');
-  }else activateScreen(b.dataset.s);
-});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>activateScreen(b.dataset.s));
 // splash
 const sp=$('#splash'),go=()=>{sp.classList.add('off');setTimeout(()=>{if(typeof intro==='function')intro()},700)};
 sp.onclick=go;sp.onkeydown=e=>{if(e.key=='Enter'||e.key==' ')go()};setTimeout(go,2800);
@@ -674,13 +658,10 @@ function horaUI(){
   $('#hora').innerHTML=h;
 }
 horaUI();setInterval(horaUI,60000);
-document.querySelector('[data-p=p-gr]').addEventListener('click',()=>{const n=$('#hora .now');if(n)$('#hora').scrollLeft=n.offsetLeft-90});
+function scrollToCurrentHora(){const n=$('#hora .now');if(n)$('#hora').scrollLeft=n.offsetLeft-90}
+window.addEventListener('resize',scrollToCurrentHora);
 
-document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(g.closest('#s-sky')){selectSkyPane(b.dataset.p);return;}
-  g.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});
-  g.parentElement.querySelectorAll(':scope>.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
-}));
+
 // ---- location flow
 // PROTOTYPE ONLY: this fixed, curated city list is for UI exploration, not authoritative location resolution or full geographic coverage. The prototype attempts one GPS reverse-geocoding lookup with OpenStreetMap Nominatim; production must use an approved, reliable provider with documented usage limits and fallback confirmation.
 const CITIES=[['Pune','Maharashtra',18.52,73.86],['Mumbai','Maharashtra',19.08,72.88],['Nagpur','Maharashtra',21.15,79.09],['Nashik','Maharashtra',19.99,73.79],['Kolhapur','Maharashtra',16.70,74.24],['Delhi','Delhi',28.61,77.21],['Bengaluru','Karnataka',12.97,77.59],['Mysuru','Karnataka',12.30,76.64],['Chennai','Tamil Nadu',13.08,80.27],['Madurai','Tamil Nadu',9.93,78.12],['Coimbatore','Tamil Nadu',11.02,76.96],['Hyderabad','Telangana',17.39,78.49],['Visakhapatnam','Andhra Pradesh',17.69,83.22],['Tirupati','Andhra Pradesh',13.63,79.42],['Kolkata','West Bengal',22.57,88.36],['Ahmedabad','Gujarat',23.02,72.57],['Surat','Gujarat',21.17,72.83],['Vadodara','Gujarat',22.31,73.18],['Jaipur','Rajasthan',26.91,75.79],['Lucknow','Uttar Pradesh',26.85,80.95],['Varanasi','Uttar Pradesh',25.32,82.97],['Ayodhya','Uttar Pradesh',26.80,82.20],['Mathura','Uttar Pradesh',27.49,77.67],['Prayagraj','Uttar Pradesh',25.44,81.85],['Agra','Uttar Pradesh',27.18,78.02],['Ujjain','Madhya Pradesh',23.18,75.78],['Indore','Madhya Pradesh',22.72,75.86],['Bhopal','Madhya Pradesh',23.26,77.41],['Patna','Bihar',25.59,85.14],['Haridwar','Uttarakhand',29.95,78.16],['Dehradun','Uttarakhand',30.32,78.03],['Chandigarh','Chandigarh',30.73,76.78],['Amritsar','Punjab',31.63,74.87],['Puri','Odisha',19.81,85.83],['Bhubaneswar','Odisha',20.30,85.82],['Guwahati','Assam',26.14,91.74],['Thiruvananthapuram','Kerala',8.52,76.94],['Kochi','Kerala',9.93,76.27],['Panaji','Goa',15.49,73.83],['Raipur','Chhattisgarh',21.25,81.63]];
