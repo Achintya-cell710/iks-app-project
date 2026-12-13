@@ -3,7 +3,7 @@
 **Project:** KalaDrishti IKS App  
 **Workstream:** Member 4 — IKS Research  
 **Status:** Revised research draft for project-lead and lead-developer review; Hora duration convention explicitly pending project decision  
-**Branch:** `feature/backend-setup`  
+**Branch:** `research/iks-gate1-revision`  
 **Relationship to Panchang:** Hora is a supplementary time-division system; it is not one of the five canonical Panchang limbs.
 
 ## 1. Purpose and scope
@@ -98,7 +98,20 @@ These durations vary with season and latitude. Daytime Horas become longer when 
 
 *Sripatipaddhati* describes Hora, in its planetary-hour interpretation, as one twenty-fourth part of a day/night cycle (Ahoratra). The text establishes the 24-part concept and planetary sequence, but its passage does not give the modern location-specific 12-day/12-night computational recipe.
 
-These descriptions should not be assumed identical. Before implementation, the project lead and domain reviewer must decide whether KalaDrishti follows the 12+12 variable daylight/night method, another explicitly sourced interpretation, or supports more than one named profile. This document does not make that technical/product decision.
+These descriptions are not interchangeable and must not be presented as two wordings for the same calculation.
+
+| Question | A. 12 daytime + 12 nighttime Horas | B. 1/24 of an Ahoratra |
+|---|---|---|
+| What is divided? | The daylight interval and the nighttime interval are divided separately. | The complete Ahoratra (the full day-and-night cycle) is described as the reference whole. |
+| Operational expression | Day Hora = (sunset − sunrise) / 12; night Hora = (next sunrise − sunset) / 12. | Hora = complete Ahoratra / 24, **if** the textual 1/24 description is interpreted as 24 equal parts of the full cycle. |
+| Duration pattern | Day and night Hora lengths can differ from each other and change with season and latitude. | Under the equal-24-part reading, all 24 Horas within that Ahoratra have the same duration; the source passage does not spell out a modern city-specific algorithm or its sunrise/sunset inputs. |
+| What the cited example demonstrates | ePanchang publishes a table that can be reproduced by independently dividing daylight and night into 12 parts. | *Sripatipaddhati* supplies a textual 1/24 Ahoratra description and planetary sequence, but not the same explicit 12+12 calculation recipe. |
+
+**Important interpretation limit:** the *Sripatipaddhati* passage supports the 1/24 wording, but it does not itself fully specify all computational details needed to turn that phrase into a location-aware software algorithm. The “24 equal parts” explanation above is the literal operational reading of one-twenty-fourth; it must be confirmed by the domain reviewer rather than silently assumed.
+
+The two models may yield different Hora boundary times even when they use the same sunrise, sunset and planetary order. In model A, the daylight and nighttime durations are normalized independently. In model B, the complete Ahoratra is the single quantity divided into 24 parts. They must therefore be tested as separate named conventions, not blended into a hybrid.
+
+**Decision status: Pending Project Decision.** Before implementation, the project lead and domain reviewer must decide whether KalaDrishti follows model A, the sourced 1/24 Ahoratra interpretation, or supports more than one explicitly named profile. Neither model is an approved default. This document does not make that technical/product decision.
 
 ## 7. Worked validation examples
 
@@ -201,6 +214,6 @@ After the team approves a method, record expected values from the named referenc
 
 ## 12. Handoff status
 
-Hora research has been added as a separate draft. Two duration descriptions remain documented without selecting one. The ePanchang example is a secondary calculator reproduction; the IMD example is a conditional derivation from the 2026–27 edition's adopted Central Station solar times. IMD does not publish Hora intervals. The project has not selected a KalaDrishti Hora duration convention.
+Hora research has been added as a separate draft. Two duration descriptions remain documented without selecting one. The ePanchang example is a secondary calculator reproduction; the IMD example is a conditional derivation from the 2026–27 edition's adopted Central Station solar times. IMD does not publish Hora intervals. The project has not selected a KalaDrishti Hora duration convention. **Status: Pending Project Decision.** Neither the 12+12 variable day/night method nor the one-twenty-fourth Ahoratra interpretation is approved as the implementation default.
 
 **Next gate:** project lead and lead developer review the Hora duration convention, sunrise/sunset source, and desired product scope. Do not implement or merge based solely on this research draft.
