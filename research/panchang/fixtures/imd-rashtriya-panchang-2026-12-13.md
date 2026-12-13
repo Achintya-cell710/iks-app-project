@@ -44,3 +44,21 @@ A parser or fixture consumer must retain both the source Panchang date and the r
 2. The Tithi/Nakshatra/Yoga/Karana ending moments are reported by IMD in IST as geocentric event times; do not apply a local-city correction to those ending instants.
 3. This fixture validates transcription and date-resolution behavior only. It does not select the project's permanent reference edition, station, calendar profile, or display convention.
 4. Do not treat this fixture as an IMD-published Hora reference. Any Hora intervals derived from these solar times remain conditional on a separately approved Hora convention.
+
+## Current Tithi versus Udaya Tithi validation
+
+This entry also supplies a regression case for separating the Tithi active at an arbitrary instant from the Tithi assigned to the sunrise-based Panchang day.
+
+| Check | Expected value |
+|---|---|
+| Source Panchang date | Sunday, 13 December 2026 |
+| Udaya Tithi (Tithi at sunrise) | Chaturthi |
+| Published Chaturthi ending / transition | Approximately 16:48 IST |
+| Query instant | 17:21 IST on 13 December 2026 |
+| Current Tithi at query instant | Panchami |
+| Udaya Tithi label for the 13 December sunrise-based day | Chaturthi |
+| Elapsed time after the published transition | 33 minutes |
+
+**Expected interpretation:** Chaturthi is the Udaya Tithi for the day's sunrise-based entry, but it is no longer the Current Tithi at 17:21 IST. Panchami has already begun. A UI that shows Chaturthi as the current Tithi, especially with around nine hours remaining, fails this validation. Chaturthi may still be displayed if it is explicitly labelled “Udaya Tithi” or “Tithi at sunrise.”
+
+The expected transition time is approximately 16:48 IST as reported by the IMD daily entry. Preserve that source precision; this test does not establish a general rounding tolerance or endorse a calculation method. It is a reference comparison for this date/time only.
