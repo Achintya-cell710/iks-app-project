@@ -56,9 +56,9 @@ Potential later additions include Sun/Moon position information, eclipses, regio
 - Docker for reproducible deployment.
 - An astronomy/ephemeris library only after reviewing its licensing and validating its output.
 
-### Frontend — not finalised
+### Frontend — React web selected
 
-React or React Native with Expo were discussed. The team should confirm web versus mobile before locking the integration contract.
+The project lead selected React web on 2026-12-13. A Vite-based frontend foundation is on `feature/frontend-foundation`. Production UI implementation remains gated on approved UI/UX, and API integration remains gated on an approved contract.
 
 ## 4. Backend status
 
