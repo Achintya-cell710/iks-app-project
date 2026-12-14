@@ -1,6 +1,6 @@
 # Frontend Panchang integration — implementation note
 
-**Status:** frontend adapter drafted; backend contract and endpoint are not yet approved or confirmed.
+**Status:** frontend adapter drafted against the project-lead-approved Gate 2 v1 interface. Calculation conventions and authoritative live values remain pending.
 
 ## What this change provides
 
@@ -14,17 +14,17 @@
 
 This is not an astronomy engine. It does not calculate tithi, nakshatra, yoga, karana, sunrise, or Hora. It does not choose an ephemeris, ayanamsha, regional convention, or sunrise model.
 
-The API draft in `docs/GATE2_PANCHANG_API_CONTRACT_DRAFT.md` must be reviewed and frozen by the project lead/backend owner before the adapter is connected to live screens. Confirm the exact response shape, endpoint base URL, error envelope, and authentication/CORS policy first.
+The approved interface is documented in `docs/GATE2_PANCHANG_API_CONTRACT_DRAFT.md` on `feature/gate2-panchang-api-contract`. This approval freezes the HTTP contract only; it does not approve an astronomy provider, calculation profile, authoritative values, or production release. Confirm deployment URL and browser CORS configuration before live-screen wiring.
 
 ## Expected request
 
-`GET /api/v1/panchang?date=YYYY-MM-DD&lat=…&lon=…&timezone=Area%2FCity[&at=…][&profile_id=…]`
+`GET /api/v1/panchang?date=YYYY-MM-DD&latitude=…&longitude=…&timezone=Area%2FCity&at=ISO-8601-with-offset[&profile_id=…]`
 
 ## Expected response fields
 
-- `current`: limbs active at the requested instant (or the agreed default instant).
+- `current`: limbs active at the explicitly requested `at` instant; `at` is required and has no server-time default.
 - `udaya`: limbs assigned at the selected local sunrise.
-- `sunrise`, `sunset`: service-provided solar event data.
+- `solar_events`: service-provided sunrise, sunset, and next-sunrise data.
 - `transitions`: event instants supplied by the service.
 - `convention`: convention/provenance metadata.
 - `warnings`: explicit limitations or data-quality notices.
