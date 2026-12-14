@@ -200,8 +200,11 @@ button.chip{font:inherit;font-size:12px;cursor:pointer;color:var(--cy);min-heigh
   .sheet h3{font-size:18px;margin:4px 0 14px}
   .sheet p{font-size:14px}
   .sheet input{min-height:52px}
-  /* Android tablet keyboards shrink visualViewport; reserve more of the remaining height for city results. */
-  .rs{max-height:min(240px,calc(var(--vvh,100dvh) - 220px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  /* Let city results take the remaining keyboard-visible space instead of guessing a fixed height. */
+  .sheet.search-open{display:flex;flex-direction:column;min-height:0}
+  .sheet.search-open #v-search:not([hidden]){display:flex;flex:1 1 auto;flex-direction:column;min-height:0}
+  .sheet.search-open .rs{flex:1 1 auto;min-height:48px;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .sw.keyboard-open #v-search [data-a="gps"]{display:none}
   .rs button{min-height:54px;padding:14px 18px;font-size:15px}
   .sheet .btn{min-height:52px;font-size:15px}
 }
@@ -774,10 +777,11 @@ function syncSheetViewport(){
   const vv=window.visualViewport, h=vv?vv.height:window.innerHeight, top=vv?vv.offsetTop:0;
   document.documentElement.style.setProperty('--vvh',h+'px');
   document.documentElement.style.setProperty('--vvtop',top+'px');
+  SW.classList.toggle('keyboard-open',!!vv&&vv.height<window.innerHeight*.75);
 }
 if(window.visualViewport){visualViewport.addEventListener('resize',syncSheetViewport);visualViewport.addEventListener('scroll',syncSheetViewport)}
 window.addEventListener('resize',syncSheetViewport);syncSheetViewport();
-function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}VW.forEach(v=>$('#v-'+v).hidden=v!==n);
+function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}SW.querySelector('.sheet').classList.toggle('search-open',n==='search');VW.forEach(v=>$('#v-'+v).hidden=v!==n);
   if(n==='search'){rs('');}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>{if(f){f.focus();if(n==='search')f.scrollIntoView({block:'nearest',behavior:'smooth'})}},80)}
 function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus();syncSheetViewport()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
