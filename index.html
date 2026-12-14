@@ -697,7 +697,7 @@ function horaUI(){
     $('#hora-solar-times').textContent='Unavailable';$('#hora-location').textContent='No confirmed coordinates are available.';
     $('#hora').innerHTML='<p class="note">Select a city to view the 24 location-based Hora periods.</p>';return;
   }
-  const tz=loc.country==='India'||loc.state?'Asia/Kolkata':(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
+  const tz=loc.country==='India'||loc.country==='IN'?'Asia/Kolkata':(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
   const local=zonedDateParts(t,tz),todaySolar=solarTimesUtc(local.year,local.month,local.day,+loc.lat,+loc.lon);
   const nextDate=new Date(Date.UTC(local.year,local.month-1,local.day+1));
   const nextSolar=solarTimesUtc(nextDate.getUTCFullYear(),nextDate.getUTCMonth()+1,nextDate.getUTCDate(),+loc.lat,+loc.lon);
@@ -738,6 +738,7 @@ function horaUI(){
     const color=HC[p.planet],on=p===active;
     return `<div class="${on?'now':''}" style="${on?`background:${color};box-shadow:0 0 24px ${color}`:''}"><i style="background:${color}"></i>${p.kind} · ${p.index%12+1}<b>${p.planet}</b><small>${fmt(p.start)} – ${fmt(p.end)}</small></div>`;
   }).join('');
+  scrollToCurrentHora();
 }
 horaUI();setInterval(horaUI,60000);
 function scrollToCurrentHora(){const n=$('#hora .now');if(n)$('#hora').scrollLeft=n.offsetLeft-90}
