@@ -202,9 +202,13 @@ button.chip{font:inherit;font-size:12px;cursor:pointer;color:var(--cy);min-heigh
   .sheet input{min-height:52px}
   /* Keep the search view in normal document flow; constrain only the results list.
      This avoids a nested 100%-height grid collapsing when Android resizes the visual viewport. */
-  .sheet.search-open{height:auto;max-height:calc(var(--vvh,100dvh) - 24px);min-height:0;overflow-y:auto}
+  .sheet.search-open{height:auto;max-height:calc(var(--vvh,100dvh) - 16px);min-height:0;overflow-y:auto}
   .sheet.search-open #v-search:not([hidden]){display:block;height:auto;min-height:0;overflow:visible}
-  .sheet.search-open .rs{display:block;height:auto;max-height:min(220px,32dvh);min-height:72px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .sheet.search-open .rs{display:block;height:auto;max-height:min(220px,calc(var(--vvh,100dvh) - 190px));min-height:72px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  /* Android may keep the layout viewport behind its on-screen keyboard.
+     Re-anchor the picker to the actually visible visual viewport. */
+  .sw.keyboard-open{top:var(--vvtop,0px);bottom:auto;height:var(--vvh,100dvh);align-items:flex-start;padding-top:8px;padding-bottom:8px;overflow-y:auto}
+  .sw.keyboard-open .sheet.search-open{margin:auto 0;max-height:calc(var(--vvh,100dvh) - 16px)}
   .sw.keyboard-open #v-search [data-a="gps"]{display:none}
   .rs button{min-height:54px;padding:14px 18px;font-size:15px}
   .sheet .btn{min-height:52px;font-size:15px}
