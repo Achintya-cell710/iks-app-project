@@ -19,8 +19,10 @@
   }
 
   function validateRequest(params) {
-    if (!params || !/^\d{4}-\d{2}-\d{2}$/.test(params.date || '')) {
-      throw new PanchangApiError('Date must use YYYY-MM-DD.', 'INVALID_DATE', 400);
+    if (!params || !/^\d{4}-\d{2}-\d{2}$/.test(params.date || '') ||
+        Number.isNaN(Date.parse(params.date + 'T00:00:00Z')) ||
+        new Date(params.date + 'T00:00:00Z').toISOString().slice(0, 10) !== params.date) {
+      throw new PanchangApiError('Date must be a valid calendar date in YYYY-MM-DD format.', 'INVALID_DATE', 400);
     }
     const lat = params.latitude, lon = params.longitude;
     if (typeof lat !== 'number' || !Number.isFinite(lat) || lat < -90 || lat > 90 ||
@@ -30,8 +32,16 @@
     if (typeof params.timezone !== 'string' || !params.timezone.trim()) {
       throw new PanchangApiError('A valid IANA timezone is required.', 'INVALID_TIME_ZONE', 400);
     }
-    if (params.at && typeof params.at !== 'string') {
-      throw new PanchangApiError('The at parameter must be an ISO-8601 timestamp.', 'INVALID_TIMESTAMP', 400);
+    try {
+      new Intl.DateTimeFormat('en', { timeZone: params.timezone });
+    } catch (_) {
+      throw new PanchangApiError('A valid IANA timezone is required.', 'INVALID_TIME_ZONE', 400);
+    }
+    // Gate 2 v1 requires an explicit instant with a numeric UTC offset.
+    if (typeof params.at !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?[+-]\d{2}:\d{2}$/.test(params.at) ||
+        Number.isNaN(Date.parse(params.at))) {
+      throw new PanchangApiError('The at parameter must be an ISO-8601 timestamp with an explicit numeric UTC offset.', 'INVALID_TIMESTAMP', 400);
     }
   }
 
@@ -43,7 +53,7 @@
       longitude: String(params.longitude),
       timezone: params.timezone
     });
-    if (params.at) query.set('at', params.at);
+    query.set('at', params.at);
     // Only send a profile when the user/application explicitly supplies one.
     if (params.profileId) query.set('profile_id', params.profileId);
     return query.toString();
