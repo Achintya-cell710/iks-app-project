@@ -1,5 +1,5 @@
 """Typed v1 Panchang response models. No calculation defaults are defined here."""
-from datetime import date, datetime
+from datetime import date as Date, datetime
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -58,7 +58,7 @@ class Transition(StrictModel):
     from_value: LimbValue | None = Field(default=None, alias="from")
     to: LimbValue | None = None
     at: datetime
-    panchang_date: date = Field(description="Source sunrise-based Panchang-day label; may differ from civil date in at.")
+    panchang_date: Date = Field(description="Source sunrise-based Panchang-day label; may differ from civil date in at.")
 
 class WarningItem(StrictModel):
     code: str
@@ -67,7 +67,7 @@ class WarningItem(StrictModel):
 
 class PanchangResponse(StrictModel):
     contract_version: Literal["v1"] = "v1"
-    date: date = Field(description="Sunrise-based Panchang-day label: local Gregorian date on which this day's sunrise occurs.")
+    date: Date = Field(description="Sunrise-based Panchang-day label: local Gregorian date on which this day's sunrise occurs.")
     timezone: str
     location: LocationData
     convention: ConventionData
