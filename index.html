@@ -701,16 +701,23 @@ function horaUI(){
   const local=zonedDateParts(t,tz),todaySolar=solarTimesUtc(local.year,local.month,local.day,+loc.lat,+loc.lon);
   const nextDate=new Date(Date.UTC(local.year,local.month-1,local.day+1));
   const nextSolar=solarTimesUtc(nextDate.getUTCFullYear(),nextDate.getUTCMonth()+1,nextDate.getUTCDate(),+loc.lat,+loc.lon);
-  if(!todaySolar||!nextSolar){
+  const prevDate=new Date(Date.UTC(local.year,local.month-1,local.day-1));
+  const prevSolar=solarTimesUtc(prevDate.getUTCFullYear(),prevDate.getUTCMonth()+1,prevDate.getUTCDate(),+loc.lat,+loc.lon);
+  if(!todaySolar||!nextSolar||!prevSolar){
     $('#hr').textContent='Unavailable';$('#hora-current').textContent='Solar times unavailable';
     $('#hora-current-time').textContent='Sunrise or sunset could not be calculated at this location.';
     $('#hora-solar-times').textContent='Unavailable';$('#hora-location').textContent=loc.name||'Selected location';
     $('#hora').innerHTML='<p class="note">This location/date has no supported sunrise or sunset result. No Hora times have been guessed.</p>';return;
   }
-  const sunrise=todaySolar.sunrise,sunset=todaySolar.sunset,nextSunrise=nextSolar.sunrise;
+  // Before today's sunrise, the active sunrise-based Hora day began yesterday.
+  const beforeSunrise=t<todaySolar.sunrise;
+  const anchorDate=beforeSunrise?prevDate:new Date(Date.UTC(local.year,local.month-1,local.day));
+  const anchorSolar=beforeSunrise?prevSolar:todaySolar;
+  const followingSolar=beforeSunrise?todaySolar:nextSolar;
+  const sunrise=anchorSolar.sunrise,sunset=anchorSolar.sunset,nextSunrise=followingSolar.sunrise;
   const daySpan=sunset-sunrise,nightSpan=nextSunrise-sunset;
   if(daySpan<=0||nightSpan<=0){$('#hora').innerHTML='<p class="note">Solar boundaries are invalid for this date; Hora is unavailable.</p>';return;}
-  const weekday=new Date(Date.UTC(local.year,local.month-1,local.day)).getUTCDay();
+  const weekday=anchorDate.getUTCDay();
   const first=CH.indexOf(DL[weekday]),periods=[];
   for(let i=0;i<12;i++)periods.push({index:i,planet:CH[(first+i)%7],start:new Date(+sunrise+daySpan*i/12),end:new Date(+sunrise+daySpan*(i+1)/12),kind:'Day'});
   for(let i=0;i<12;i++)periods.push({index:i+12,planet:CH[(first+i+12)%7],start:new Date(+sunset+nightSpan*i/12),end:new Date(+sunset+nightSpan*(i+1)/12),kind:'Night'});
