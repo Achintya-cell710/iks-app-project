@@ -1,12 +1,12 @@
 # Frontend screen mapping — Panchang API v1
 
-**Owner:** Apurv (UI/UX)  
+**Owner:** Frontend implementation  
 **Contract:** Gate 2 v1 on `feature/gate2-panchang-api-contract`  
 **Scope:** Frontend presentation and API-client integration only.
 
 ## Contract alignment
 
-The client uses the exact v1 request keys `date`, `latitude`, `longitude`, `timezone`, optional `at`, and optional `profile_id`. It expects `contract_version`, `location`, `convention`, `solar_events`, `current`, `udaya`, `transitions`, and `warnings`. HTTP errors are read from `error.code`, `error.message`, and `error.details`.
+The client uses the exact v1 request keys `date`, `latitude`, `longitude`, `timezone`, required `at`, and optional `profile_id`. It expects `contract_version`, `location`, `convention`, `solar_events`, `current`, `udaya`, `transitions`, and `warnings`. HTTP errors are read from `error.code`, `error.message`, and `error.details`.
 
 No aliases such as `lat`, `lon`, `sunrise`, or `sunset` are used. Hora is not included.
 
