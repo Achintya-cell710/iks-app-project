@@ -201,9 +201,10 @@ button.chip{font:inherit;font-size:12px;cursor:pointer;color:var(--cy);min-heigh
   .sheet p{font-size:14px}
   .sheet input{min-height:52px}
   /* Let city results take the remaining keyboard-visible space instead of guessing a fixed height. */
-  .sheet.search-open{display:flex;flex-direction:column;min-height:0}
+  /* Give the flex column a definite keyboard-visible height; max-height alone does not create free space for the results list. */
+  .sheet.search-open{display:flex;flex-direction:column;height:calc(var(--vvh,100dvh) - 24px);min-height:0}
   .sheet.search-open #v-search:not([hidden]){display:flex;flex:1 1 auto;flex-direction:column;min-height:0}
-  .sheet.search-open .rs{flex:1 1 auto;min-height:48px;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .sheet.search-open .rs{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .sw.keyboard-open #v-search [data-a="gps"]{display:none}
   .rs button{min-height:54px;padding:14px 18px;font-size:15px}
   .sheet .btn{min-height:52px;font-size:15px}
