@@ -200,13 +200,11 @@ button.chip{font:inherit;font-size:12px;cursor:pointer;color:var(--cy);min-heigh
   .sheet h3{font-size:18px;margin:4px 0 14px}
   .sheet p{font-size:14px}
   .sheet input{min-height:52px}
-  /* Let city results take the remaining keyboard-visible space instead of guessing a fixed height. */
-  /* Give the flex column a definite keyboard-visible height; max-height alone does not create free space for the results list. */
-  /* Give the search view a definite keyboard-visible height, then let results occupy its remaining grid row. */
-  .sheet.search-open{display:flex;flex-direction:column;height:calc(var(--vvh,100dvh) - 24px);max-height:calc(var(--vvh,100dvh) - 24px);min-height:0;overflow:hidden}
-  .sheet.search-open #v-search:not([hidden]){display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;flex:1 1 auto;height:100%;min-height:0;overflow:hidden}
-  .sheet.search-open #v-search h3,.sheet.search-open #v-search input,.sheet.search-open #v-search [data-a="gps"]{flex:none}
-  .sheet.search-open .rs{display:block;min-height:0;max-height:none;height:auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  /* Keep the search view in normal document flow; constrain only the results list.
+     This avoids a nested 100%-height grid collapsing when Android resizes the visual viewport. */
+  .sheet.search-open{height:auto;max-height:calc(var(--vvh,100dvh) - 24px);min-height:0;overflow-y:auto}
+  .sheet.search-open #v-search:not([hidden]){display:block;height:auto;min-height:0;overflow:visible}
+  .sheet.search-open .rs{display:block;height:auto;max-height:min(220px,32dvh);min-height:72px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .sw.keyboard-open #v-search [data-a="gps"]{display:none}
   .rs button{min-height:54px;padding:14px 18px;font-size:15px}
   .sheet .btn{min-height:52px;font-size:15px}
