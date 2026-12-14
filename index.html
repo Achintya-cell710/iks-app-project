@@ -185,6 +185,29 @@ button.chip{font:inherit;font-size:12px;cursor:pointer;color:var(--cy);min-heigh
 .cell{aspect-ratio:1/.8;font-size:16px}.wheel,.art{max-width:420px}.gl{grid-template-columns:repeat(3,1fr)}
 .brand{font-size:30px}.sw{align-items:center}.sheet{border-radius:24px;border-bottom:1px solid var(--line);max-width:460px;max-height:80%}
 }
+/* Tablet city picker: use the available viewport instead of the narrow phone-sized sheet. */
+@media (min-width:768px) and (max-width:1099px){
+  .sw{align-items:center;padding:12px 24px;overflow-y:auto}
+  .sheet{
+    width:min(620px,calc(100vw - 48px));
+    max-width:620px;
+    max-height:calc(var(--vvh,100dvh) - 24px);
+    overflow-y:auto;
+    border-radius:24px;
+    border-bottom:1px solid var(--line);
+    padding:24px 30px calc(20px + env(safe-area-inset-bottom,0px));
+  }
+  .sheet h3{font-size:18px;margin:4px 0 14px}
+  .sheet p{font-size:14px}
+  .sheet input{min-height:52px}
+  /* Let city results take the remaining keyboard-visible space instead of guessing a fixed height. */
+  .sheet.search-open{display:flex;flex-direction:column;min-height:0}
+  .sheet.search-open #v-search:not([hidden]){display:flex;flex:1 1 auto;flex-direction:column;min-height:0}
+  .sheet.search-open .rs{flex:1 1 auto;min-height:48px;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .sw.keyboard-open #v-search [data-a="gps"]{display:none}
+  .rs button{min-height:54px;padding:14px 18px;font-size:15px}
+  .sheet .btn{min-height:52px;font-size:15px}
+}
 @media (min-width:1100px){
 .app{max-width:1120px;flex-direction:row;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .nav{order:-1;flex-direction:column;justify-content:flex-start;gap:6px;width:210px;flex:none;border-top:0;border-right:1px solid var(--line);padding:28px 14px}
@@ -237,7 +260,7 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
       <div class="card"><small>Nakshatra pada</small><b id="pd"></b></div>
       <div class="card"><small>Nakshatra lord</small><b id="nl"></b></div>
       <div class="card"><small>Sub-lord</small><b id="sb"></b></div>
-      <div class="card"><small>Hora now <span class="demo">Demo</span></small><b id="hr"></b></div>
+      <div class="card"><small>Hora now</small><b id="hr"></b></div>
     </div>
     <p class="note">Prototype astronomy values use simplified formulas. Current Tithi is estimated at the live instant; the displayed Udaya Tithi uses a fixed 06:00 local proxy, not calculated local sunrise. Production requires a validated ephemeris and location-specific sunrise.</p>
     <a class="web" href="https://mohamadziyanchaudhari.github.io/IKS-Project/#panchang" target="_blank" rel="noopener noreferrer"><span>Visit our website for more info</span><b>↗</b></a>
@@ -258,10 +281,12 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
     <h2>Seven day-lords</h2>
     <svg class="art" id="orb" viewBox="-150 -150 300 300" aria-label="Planets orbiting the Sun"></svg>
     <div class="gl" id="gl"></div>
-    <h2 style="margin-top:20px">24-Hora timetable <span class="demo">Demo data</span></h2>
-    <div class="card"><small>Current Hora</small><b id="hora-current"></b><p class="note">Illustrative clock · sunrise assumed at 06:00.</p></div>
+    <h2 style="margin-top:20px">Planetary Hora timetable</h2>
+    <div class="card"><small>Current Hora</small><b id="hora-current"></b><p class="note" id="hora-current-time">Calculating local solar times…</p></div>
+    <div class="card"><small>Local solar boundaries</small><b id="hora-solar-times">—</b><p class="note" id="hora-location">Select a city to calculate location-specific Hora.</p></div>
     <div class="hora" id="hora"></div>
-    <p class="note">Illustrative demo only: this preview uses 24 equal one-hour slots and assumes sunrise at 06:00. This is not a universal Hora duration. Production Hora periods will use the selected convention and the local day's sunrise and sunset, producing variable-length daytime and nighttime periods.</p>
+    <p class="note">12 equal daytime Horas from local sunrise to sunset, followed by 12 equal nighttime Horas until the next sunrise. The planetary sequence continues across sunset and midnight.</p>
+    <p class="note">Solar boundaries are calculated locally using an approximate solar-position algorithm. Times are estimates, not an official Panchang or observatory feed.</p>
     <p class="note">Every weekday is named after a graha. The drawing is not to scale.</p>
   </div>
   </section>
@@ -648,14 +673,95 @@ const VL=['Ketu','Shukra','Surya','Chandra','Mangala','Rahu','Guru','Shani','Bud
 function sub(sm){const u=360/27,pos=sm%u,l=Math.floor(sm/u)%9;let acc=0;for(let k=0;k<9;k++){const li=(l+k)%9,span=u*VY[li]/120;if(pos<acc+span||k==8)return{lord:VL[l],sub:VL[li],pada:Math.floor(pos/(u/4))+1};acc+=span}}
 const CH=['Shani','Guru','Mangala','Surya','Shukra','Budha','Chandra'],DL=['Surya','Chandra','Mangala','Budha','Guru','Shukra','Shani'];
 const HC={Surya:'#FFC93C',Chandra:'#F4E3B0',Mangala:'#FF6B6B',Budha:'#6EE7A8',Guru:'#FFB347',Shukra:'#E8E4FF',Shani:'#8FA8FF'};
-const hh=n=>String(n%24).padStart(2,'0')+':00';
+const HORA_TIME_ZONE='Asia/Kolkata';
+function zonedDateParts(date,timeZone){
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+  const get=k=>+parts.find(p=>p.type===k).value;
+  return {year:get('year'),month:get('month'),day:get('day')};
+}
+function solarTimesUtc(year,month,day,latitude,longitude){
+  // NOAA-style solar-position approximation; sunrise/sunset altitude is -0.833°.
+  const rad=Math.PI/180, dayStart=Date.UTC(year,month-1,day);
+  const jd=2440587.5+dayStart/86400000;
+  const calc=(hour)=>{
+    const T=(jd+hour/24-2451545)/36525;
+    const L0=((280.46646+T*(36000.76983+T*.0003032))%360+360)%360;
+    const M=(357.52911+T*(35999.05029-.0001537*T))*rad;
+    const e=.016708634-T*(.000042037+.0000001267*T);
+    const C=Math.sin(M)*(1.914602-T*(.004817+.000014*T))+Math.sin(2*M)*(.019993-.000101*T)+Math.sin(3*M)*.000289;
+    const omega=125.04-1934.136*T, lambda=(L0+C-.00569-.00478*Math.sin(omega*rad))*rad;
+    const eps0=23+(26+((21.448-T*(46.815+T*(.00059-T*.001813)))/60))/60;
+    const eps=(eps0+.00256*Math.cos(omega*rad))*rad;
+    const decl=Math.asin(Math.sin(eps)*Math.sin(lambda));
+    const y=Math.tan(eps/2)**2, L=L0*rad;
+    const eq=4/rad*(y*Math.sin(2*L)-2*e*Math.sin(M)+4*e*y*Math.sin(M)*Math.cos(2*L)-.5*y*y*Math.sin(4*L)-1.25*e*e*Math.sin(2*M));
+    return {decl,eq};
+  };
+  const lat=latitude*rad, cosH=(Math.cos(90.833*rad)/(Math.cos(lat)));
+  const hourAngleFor=decl=>{
+    const v=(Math.cos(90.833*rad)-Math.sin(lat)*Math.sin(decl))/(Math.cos(lat)*Math.cos(decl));
+    return v<-1||v>1?null:Math.acos(v)/rad;
+  };
+  let noon=720-4*longitude, decl=calc(12).decl, ha=hourAngleFor(decl);
+  for(let i=0;i<3&&ha!==null;i++){const q=calc(noon/60);decl=q.decl;ha=hourAngleFor(decl);if(ha!==null)noon=720-4*longitude-q.eq;}
+  if(ha===null)return null;
+  const make=minutes=>new Date(dayStart+minutes*60000);
+  return {sunrise:make(noon-4*ha),sunset:make(noon+4*ha)};
+}
+function clockTime(date,timeZone){
+  return new Intl.DateTimeFormat('en-IN',{timeZone,hour:'2-digit',minute:'2-digit',hour12:true}).format(date);
+}
 function horaUI(){
-  const t=new Date(),e=new Date(t.getTime()-216e5),h0=e.getHours(),b=CH.indexOf(DL[e.getDay()]);
+  const t=new Date(),loc=currentLocation;
   const q=sub(pj(t.getTime()).sm);$('#pd').textContent=q.pada+' of 4';$('#nl').textContent=q.lord;$('#sb').textContent=q.sub;
-  const nowL=CH[(b+h0)%7];$('#hr').textContent=nowL+' hora · demo';$('#hora-current').textContent=nowL+' Hora · illustrative slot';
-  let h='';for(let i=0;i<24;i++){const L=CH[(b+i)%7],c=HC[L],on=i==h0;
-    h+=`<div class="${on?'now':''}" style="${on?`background:${c};box-shadow:0 0 24px ${c}`:''}"><i style="background:${c}"></i>Slot ${i+1}<b>${L}</b></div>`}
-  $('#hora').innerHTML=h;
+  if(!loc||!Number.isFinite(+loc.lat)||!Number.isFinite(+loc.lon)){
+    $('#hr').textContent='Set location';$('#hora-current').textContent='Location required';
+    $('#hora-current-time').textContent='Choose a city to calculate the active Hora.';
+    $('#hora-solar-times').textContent='Unavailable';$('#hora-location').textContent='No confirmed coordinates are available.';
+    $('#hora').innerHTML='<p class="note">Select a city to view the 24 location-based Hora periods.</p>';return;
+  }
+  const tz=loc.country==='India'||loc.country==='IN'?'Asia/Kolkata':(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
+  const local=zonedDateParts(t,tz),todaySolar=solarTimesUtc(local.year,local.month,local.day,+loc.lat,+loc.lon);
+  const nextDate=new Date(Date.UTC(local.year,local.month-1,local.day+1));
+  const nextSolar=solarTimesUtc(nextDate.getUTCFullYear(),nextDate.getUTCMonth()+1,nextDate.getUTCDate(),+loc.lat,+loc.lon);
+  const prevDate=new Date(Date.UTC(local.year,local.month-1,local.day-1));
+  const prevSolar=solarTimesUtc(prevDate.getUTCFullYear(),prevDate.getUTCMonth()+1,prevDate.getUTCDate(),+loc.lat,+loc.lon);
+  if(!todaySolar||!nextSolar||!prevSolar){
+    $('#hr').textContent='Unavailable';$('#hora-current').textContent='Solar times unavailable';
+    $('#hora-current-time').textContent='Sunrise or sunset could not be calculated at this location.';
+    $('#hora-solar-times').textContent='Unavailable';$('#hora-location').textContent=loc.name||'Selected location';
+    $('#hora').innerHTML='<p class="note">This location/date has no supported sunrise or sunset result. No Hora times have been guessed.</p>';return;
+  }
+  // Before today's sunrise, the active sunrise-based Hora day began yesterday.
+  const beforeSunrise=t<todaySolar.sunrise;
+  const anchorDate=beforeSunrise?prevDate:new Date(Date.UTC(local.year,local.month-1,local.day));
+  const anchorSolar=beforeSunrise?prevSolar:todaySolar;
+  const followingSolar=beforeSunrise?todaySolar:nextSolar;
+  const sunrise=anchorSolar.sunrise,sunset=anchorSolar.sunset,nextSunrise=followingSolar.sunrise;
+  const daySpan=sunset-sunrise,nightSpan=nextSunrise-sunset;
+  if(daySpan<=0||nightSpan<=0){$('#hora').innerHTML='<p class="note">Solar boundaries are invalid for this date; Hora is unavailable.</p>';return;}
+  const weekday=anchorDate.getUTCDay();
+  const first=CH.indexOf(DL[weekday]),periods=[];
+  for(let i=0;i<12;i++)periods.push({index:i,planet:CH[(first+i)%7],start:new Date(+sunrise+daySpan*i/12),end:new Date(+sunrise+daySpan*(i+1)/12),kind:'Day'});
+  for(let i=0;i<12;i++)periods.push({index:i+12,planet:CH[(first+i+12)%7],start:new Date(+sunset+nightSpan*i/12),end:new Date(+sunset+nightSpan*(i+1)/12),kind:'Night'});
+  const active=periods.find(p=>t>=p.start&&t<p.end);
+  const fmt=d=>clockTime(d,tz);
+  $('#hora-solar-times').textContent=fmt(sunrise)+' sunrise · '+fmt(sunset)+' sunset';
+  $('#hora-location').textContent=(loc.name||'Selected location')+' · '+tz+' · next sunrise '+fmt(nextSunrise);
+  if(active){
+    $('#hr').textContent=active.planet+' Hora';
+    $('#hora-current').textContent=active.planet+' Hora · '+active.kind;
+    $('#hora-current-time').textContent=fmt(active.start)+' – '+fmt(active.end)+' · '+(active.kind==='Day'?'daytime':'nighttime')+' period';
+  }else{
+    $('#hr').textContent='Outside solar day';
+    $('#hora-current').textContent='No active Hora';
+    $('#hora-current-time').textContent='Current instant is outside the calculated sunrise-to-next-sunrise interval.';
+  }
+  $('#hora').innerHTML=periods.map(p=>{
+    const color=HC[p.planet],on=p===active;
+    return `<div class="${on?'now':''}" style="${on?`background:${color};box-shadow:0 0 24px ${color}`:''}"><i style="background:${color}"></i>${p.kind} · ${p.index%12+1}<b>${p.planet}</b><small>${fmt(p.start)} – ${fmt(p.end)}</small></div>`;
+  }).join('');
+  scrollToCurrentHora();
 }
 horaUI();setInterval(horaUI,60000);
 function scrollToCurrentHora(){const n=$('#hora .now');if(n)$('#hora').scrollLeft=n.offsetLeft-90}
@@ -671,14 +777,15 @@ function syncSheetViewport(){
   const vv=window.visualViewport, h=vv?vv.height:window.innerHeight, top=vv?vv.offsetTop:0;
   document.documentElement.style.setProperty('--vvh',h+'px');
   document.documentElement.style.setProperty('--vvtop',top+'px');
+  SW.classList.toggle('keyboard-open',!!vv&&vv.height<window.innerHeight*.75);
 }
 if(window.visualViewport){visualViewport.addEventListener('resize',syncSheetViewport);visualViewport.addEventListener('scroll',syncSheetViewport)}
 window.addEventListener('resize',syncSheetViewport);syncSheetViewport();
-function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}VW.forEach(v=>$('#v-'+v).hidden=v!==n);
+function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}SW.querySelector('.sheet').classList.toggle('search-open',n==='search');VW.forEach(v=>$('#v-'+v).hidden=v!==n);
   if(n==='search'){rs('');}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>{if(f){f.focus();if(n==='search')f.scrollIntoView({block:'nearest',behavior:'smooth'})}},80)}
 function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus();syncSheetViewport()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
-function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();if(!quiet)toast('Location set to '+l.name)}
+function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();if(typeof horaUI==='function')horaUI();if(!quiet)toast('Location set to '+l.name)}
 function fail(k){$('#et').textContent=ERR[k][0];$('#em').textContent=ERR[k][1];$('#v-err [data-a=gps]').hidden=k==='unsupported';show('err')}
 async function reverseGeocode(la,lo){
   const key='kd-reverse-'+la.toFixed(3)+'-'+lo.toFixed(3);
