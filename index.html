@@ -200,11 +200,15 @@ button.chip{font:inherit;font-size:12px;cursor:pointer;color:var(--cy);min-heigh
   .sheet h3{font-size:18px;margin:4px 0 14px}
   .sheet p{font-size:14px}
   .sheet input{min-height:52px}
-  /* Let city results take the remaining keyboard-visible space instead of guessing a fixed height. */
-  /* Give the flex column a definite keyboard-visible height; max-height alone does not create free space for the results list. */
-  .sheet.search-open{display:flex;flex-direction:column;height:calc(var(--vvh,100dvh) - 24px);min-height:0}
-  .sheet.search-open #v-search:not([hidden]){display:flex;flex:1 1 auto;flex-direction:column;min-height:0}
-  .sheet.search-open .rs{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  /* Keep the search view in normal document flow; constrain only the results list.
+     This avoids a nested 100%-height grid collapsing when Android resizes the visual viewport. */
+  .sheet.search-open{height:auto;max-height:calc(var(--vvh,100dvh) - 16px);min-height:0;overflow-y:auto}
+  .sheet.search-open #v-search:not([hidden]){display:block;height:auto;min-height:0;overflow:visible}
+  .sheet.search-open .rs{display:block;height:auto;max-height:min(220px,calc(var(--vvh,100dvh) - 190px));min-height:72px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  /* Android may keep the layout viewport behind its on-screen keyboard.
+     Re-anchor the picker to the actually visible visual viewport. */
+  .sw.keyboard-open{top:var(--vvtop,0px);bottom:auto;height:var(--vvh,100dvh);align-items:flex-start;padding-top:8px;padding-bottom:8px;overflow-y:auto}
+  .sw.keyboard-open .sheet.search-open{margin:auto 0;max-height:calc(var(--vvh,100dvh) - 16px)}
   .sw.keyboard-open #v-search [data-a="gps"]{display:none}
   .rs button{min-height:54px;padding:14px 18px;font-size:15px}
   .sheet .btn{min-height:52px;font-size:15px}
@@ -783,7 +787,7 @@ function syncSheetViewport(){
 if(window.visualViewport){visualViewport.addEventListener('resize',syncSheetViewport);visualViewport.addEventListener('scroll',syncSheetViewport)}
 window.addEventListener('resize',syncSheetViewport);syncSheetViewport();
 function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}SW.querySelector('.sheet').classList.toggle('search-open',n==='search');VW.forEach(v=>$('#v-'+v).hidden=v!==n);
-  if(n==='search'){rs('');}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>{if(f){f.focus();if(n==='search')f.scrollIntoView({block:'nearest',behavior:'smooth'})}},80)}
+  if(n==='search'){const q=$('#q');q.value='';rs('');requestAnimationFrame(()=>{syncSheetViewport();rs(q.value)});}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>{if(f){f.focus();if(n==='search'){f.scrollIntoView({block:'nearest',behavior:'smooth'});rs(f.value)}}},80)}
 function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus();syncSheetViewport()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
 function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();if(typeof horaUI==='function')horaUI();if(!quiet)toast('Location set to '+l.name)}
@@ -824,6 +828,9 @@ function rs(q){const t=q.trim().toLowerCase(),box=$('#rs');
   box.innerHTML=(t?'':'<div class="lbl">Prototype city list · manual selection</div>')+(t?L:L.slice(0,8)).map(x=>`<button type="button" data-i="${x[1]}">${x[0][0]}<small>${x[0][1]}</small></button>`).join('')
    +(t&&!L.length?`<div class="empty">No city found for “${q.replace(/[<>&]/g,'')}”. Check the spelling or try the nearest big city.</div>`:'');}
 $('#q').addEventListener('input',e=>rs(e.target.value));
+$('#q').addEventListener('search',e=>rs(e.target.value));
+$('#q').addEventListener('keyup',e=>{if(e.key==='Backspace'||e.key==='Delete'||e.key.length===1)rs(e.target.value)});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{if(!SW.hidden&&SW.querySelector('.sheet').classList.contains('search-open')){syncSheetViewport();rs($('#q').value)}});
 $('#nk').addEventListener('click',()=>openNakshatraPopup(pj(Date.now()).nak,currentPada));
 $('#tn').addEventListener('click',openTithiInfo);
 $('#yg').addEventListener('click',openYogaInfo);
