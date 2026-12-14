@@ -26,7 +26,7 @@ class SolarEvents(StrictModel):
     source: str | None = None
 
 class LimbValue(StrictModel):
-    index: int
+    index: int = Field(description="Tithi full-month ordinal 1-30; Nakshatra/Yoga 1-27; Karana half-Tithi position 1-60.")
     name: str
     paksha: str | None = None
     starts_at: datetime | None = None
@@ -34,7 +34,7 @@ class LimbValue(StrictModel):
     is_active: bool
 
 class VaraValue(StrictModel):
-    index: int
+    index: int = Field(description="Local civil weekday index: Sunday=0 through Saturday=6.")
     name: str
 
 class CurrentValues(StrictModel):
@@ -58,6 +58,7 @@ class Transition(StrictModel):
     from_value: LimbValue | None = Field(default=None, alias="from")
     to: LimbValue | None = None
     at: datetime
+    panchang_date: date = Field(description="Source sunrise-based Panchang-day label; may differ from civil date in at.")
 
 class WarningItem(StrictModel):
     code: str
@@ -66,7 +67,7 @@ class WarningItem(StrictModel):
 
 class PanchangResponse(StrictModel):
     contract_version: Literal["v1"] = "v1"
-    date: date
+    date: date = Field(description="Sunrise-based Panchang-day label: local Gregorian date on which this day's sunrise occurs.")
     timezone: str
     location: LocationData
     convention: ConventionData
