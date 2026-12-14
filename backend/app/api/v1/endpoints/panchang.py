@@ -21,8 +21,8 @@ def list_conventions() -> ConventionListResponse:
 }, summary="Get Panchang for a sunrise-based Panchang day")
 def get_panchang(
     date: str = Query(..., description="Panchang-day label: local Gregorian date on which the day's sunrise occurs (YYYY-MM-DD)."),
-    latitude: float = Query(..., ge=-90, le=90),
-    longitude: float = Query(..., ge=-180, le=180),
+    latitude: float = Query(...),
+    longitude: float = Query(...),
     timezone: str = Query(..., min_length=1, max_length=64, description="IANA timezone identifier."),
     at: str = Query(..., description="Required ISO-8601 instant with explicit UTC offset, within the selected sunrise-to-next-sunrise interval."),
     profile_id: str | None = Query(default=None),
