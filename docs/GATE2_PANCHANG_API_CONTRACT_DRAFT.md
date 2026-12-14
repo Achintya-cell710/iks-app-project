@@ -20,18 +20,18 @@ Never label a value simply “Tithi” when its Current/Udaya meaning is not cle
 
 ### `GET /api/v1/panchang`
 
-Returns Panchang data for a local civil date, WGS84 location and IANA time zone.
+Returns Panchang data for a sunrise-based Panchang day, identified by the local Gregorian date on which that day's sunrise occurs, plus a WGS84 location and IANA time zone.
 
 | Query field | Type | Required | Rule |
 |---|---|---:|---|
-| `date` | `YYYY-MM-DD` | Yes | Local civil date being requested. |
+| `date` | `YYYY-MM-DD` | Yes | Panchang-day label: the local Gregorian date on which the selected day's sunrise occurs. The Panchang day is the half-open interval from that sunrise (inclusive) to the next local sunrise (exclusive), even when the interval crosses civil midnight. |
 | `latitude` | number | Yes | WGS84 decimal degrees, -90 through 90. |
 | `longitude` | number | Yes | WGS84 decimal degrees, -180 through 180. |
 | `timezone` | string | Yes | Valid IANA time-zone name, e.g. `Asia/Kolkata`. Never infer it from a city label. |
-| `at` | ISO-8601 timestamp | No | Instant for Current values. If omitted, use the server's request-received instant, represented in the requested timezone. |
+| `at` | ISO-8601 timestamp | Yes | Explicit instant for Current values. It must fall within the selected Panchang-day interval `[sunrise, next_sunrise)`. No server-time default is permitted, including for historical or future dates. |
 | `profile_id` | string | No | Explicit convention profile identifier. Omission must not silently select an unapproved profile. |
 
-If `at` is supplied, it must identify an unambiguous instant. Validate its UTC offset against the supplied IANA timezone at that instant; reject mismatches rather than silently reinterpret them.
+`at` must identify an unambiguous instant and include an explicit numeric UTC offset. Validate that offset against the supplied IANA timezone at that instant. This check proves offset consistency only; it does not prove which IANA zone originally produced the timestamp. Use the error code `TIMESTAMP_OFFSET_MISMATCH` for a mismatch. After sunrise data is available, reject an `at` instant outside `[sunrise, next_sunrise)` with `TIMESTAMP_OUTSIDE_PANCHANG_DAY`.
 
 Use the existing backend naming `timezone` and `location_label`. Do not introduce `time_zone` or `label` aliases in v1.
 
@@ -108,13 +108,13 @@ For `tithi`, `nakshatra`, `yoga`, and `karana`, use this object shape when a val
 ```
 
 - `paksha` is present for Tithi and null/omitted for other limbs.
-- Karana must expose its traditional name and its 1–60 position through `index`; a half-Tithi position alone is insufficient.
+- `index` has a limb-specific meaning: Tithi is the full lunar-month ordinal 1–30 (1–15 Shukla, 16–30 Krishna; `paksha` disambiguates the repeated fortnight name); Nakshatra is 1–27; Yoga is 1–27; Karana is the half-Tithi position 1–60. Karana `name` is the traditional 11-name sequence mapping, not an index into an 11-item list. Positions 1 = Kimstughna; 2–57 repeat Bava, Balava, Kaulava, Taitila, Gara, Vanija, Vishti; 58 = Shakuni; 59 = Chatushpada; 60 = Naga.
 - Vara is a weekday value object: `{"index": 0, "name": "Sunday"}`, using local civil weekday semantics for v1. This does not assert a festival or Panchang convention.
 - A missing/unavailable calculation is represented by null only when the response also explains the limitation in `warnings`; do not fabricate placeholder astronomy.
 
 ### Transition object
 
-Each item in `transitions` has: `limb` (one of `tithi`, `nakshatra`, `yoga`, `karana`), `from` (limb object or null), `to` (limb object or null), and `at` (ISO-8601 timestamp with offset). Return transitions relevant to the requested local Panchang date and its sunrise assignment; do not truncate a boundary that crosses midnight.
+Each item in `transitions` has: `limb` (one of `tithi`, `nakshatra`, `yoga`, `karana`), `from` (limb object or null), `to` (limb object or null), `at` (ISO-8601 timestamp with offset), and `panchang_date` (`YYYY-MM-DD`, the source Panchang-day label to which the transition belongs). Return transitions relevant to the requested sunrise-to-next-sunrise interval; do not truncate a boundary that crosses civil midnight. Resolve times beyond 24:00 to the following civil date while retaining `panchang_date`.
 
 ### Convention and warning objects
 
@@ -141,13 +141,13 @@ Use these HTTP statuses consistently:
 
 | HTTP status | Error codes |
 |---|---|
-| 400 | `INVALID_DATE`, `INVALID_COORDINATES`, `INVALID_TIME_ZONE`, `TIMESTAMP_ZONE_MISMATCH` |
+| 400 | `INVALID_DATE`, `INVALID_COORDINATES`, `INVALID_TIME_ZONE`, `TIMESTAMP_OFFSET_MISMATCH`, `TIMESTAMP_OUTSIDE_PANCHANG_DAY` |
 | 404 | `UNKNOWN_PROFILE` |
 | 409 | `CONVENTION_NOT_APPROVED` |
 | 422 | `CALCULATION_OUT_OF_SUPPORTED_RANGE` |
 | 503 | `SUNRISE_UNAVAILABLE`, `ASTRONOMY_PROVIDER_UNAVAILABLE` |
 
-Do not return HTTP 200 with invented or demo values when a required calculation cannot be performed. FastAPI validation errors should be normalised into the same envelope before the endpoint is considered v1-conformant.
+Do not return HTTP 200 with invented or demo values when a required calculation cannot be performed. FastAPI validation errors for every v1 endpoint, including `/location/validate`, must be normalised into this same envelope. Location validation uses stable codes such as `INVALID_LATITUDE`, `INVALID_LONGITUDE`, and `INVALID_TIME_ZONE`; details identify the offending field. No endpoint-specific `{detail: [...]}` envelope is permitted.
 
 ## 5. Required semantics and invariants
 
@@ -156,7 +156,7 @@ Do not return HTTP 200 with invented or demo values when a required calculation 
 3. Current and Udaya are independent response sections and must not be substituted for one another.
 4. The IMD fixture for 13 December 2026 records Chaturthi ending at approximately 16:48 IST; at 17:21 Current is Panchami while Udaya remains Chaturthi.
 5. Location affects solar events and sunrise-based assignment. Under a selected geocentric model, location does not shift the geocentric instant of a Tithi boundary.
-6. All event instants include an explicit UTC offset. Preserve the requested civil date and source Panchang date where source notation crosses midnight.
+6. `date` is the source Panchang-day label, not an arbitrary civil-date query. All event instants include an explicit UTC offset. Preserve `panchang_date` separately from the resolved civil timestamp wherever an event crosses midnight.
 7. Output precision must not exceed the selected calculation/reference precision.
 8. No silent fallback to hard-coded demo values. Unavailable inputs, sunrise, provider, profile, or boundary must be represented by a typed error or warning.
 9. Every calculated response identifies the convention profile/version and calculation source used.
@@ -203,8 +203,28 @@ Expected values and tolerances must come from selected, archived sources; do not
 
 ## 9. Approval record
 
-**Project-lead decision:** The v1 endpoint direction, query field names, response nesting, limb/transition object shapes, and error envelope/status mapping are approved as the integration contract.
+**Project-lead decision:** The v1 endpoint direction, query field names, response nesting, limb/transition object shapes, and error envelope/status mapping are approved as the integration contract. On 14 December 2026, the project lead additionally approved the sunrise-based Panchang-day model: `date` labels the sunrise starting the day; `at` is required and must fall within that sunrise-to-next-sunrise interval.
 
 **Not approved:** astronomy provider, ephemeris/reference frame, ayanamsha, regional profile, authoritative calculations, festivals, Hora, production release.
 
 **Next required reviews:** backend conformance tests and frontend confirmation that the v1 fields support the screens. Record any proposed breaking change as a new contract version; do not silently alter v1.
+
+
+## 10.1 Project-lead amendment — 14 December 2026
+
+This amendment records the approved date-semantics decision and supersedes conflicting optional/default wording above.
+
+1. **Date identity:** request `date` is the Panchang-day label, defined as the local Gregorian date on which the day's local sunrise occurs.
+2. **Day interval:** the requested Panchang day is `[sunrise(date), sunrise(next local date))`. It is a sunrise-to-next-sunrise interval, not midnight-to-midnight.
+3. **Required instant:** `at` is required for every `GET /api/v1/panchang` request. The server must never substitute request-received time.
+4. **Current validity:** `at` must be within the selected Panchang-day interval. If sunrise boundaries cannot be resolved, preserve the existing fail-closed provider/unavailable behavior; do not guess a sunrise.
+5. **Midnight crossing:** every event timestamp is a resolved ISO-8601 civil timestamp. A transition also carries `panchang_date`, preserving its source Panchang-day label. For the IMD 13 December 2026 fixture, `30:05` resolves to 06:05 IST on 14 December while `panchang_date` remains `2026-12-13`.
+6. **IANA validation wording:** numeric UTC-offset comparison validates offset consistency at the instant, not the provenance or identity of the IANA zone. Use `TIMESTAMP_OFFSET_MISMATCH`, not `TIMESTAMP_ZONE_MISMATCH`.
+
+The approved date model does not approve an astronomy provider, sunrise algorithm, ephemeris, ayanamsha, regional calendar profile, or authoritative calculated values.
+
+## 10.2 Schema and validation conformance clarifications
+
+- The successful route must advertise `PanchangResponse` as its response model in OpenAPI while retaining documented error responses, including the fail-closed 409 when no convention profile is approved. A provisional schema must be explicitly labelled provisional and not presented as consumable v1.
+- The limb index ranges and Karana name mapping are defined in Section 3 above.
+- All v1 endpoints use the shared `{ "error": { "code", "message", "details" } }` envelope. Location validation errors must use stable field-specific codes.
