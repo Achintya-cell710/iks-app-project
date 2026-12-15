@@ -2,11 +2,11 @@
 
 > Shared tracker for backend, UI/UX, frontend and integration. Update this file only when repository state or verification evidence changes.
 >
-> Last updated: 2026-12-13
+> Last updated: 2026-12-14
 
 ## Overall status
 
-**Current phase:** The existing backend foundation and pure calculation suite have user-reported verification (26 tests passed). The location-foundation branch contains coordinate/timezone validation and a draft API contract; its local verification and acceptance are pending. The React web frontend foundation has been added on `feature/frontend-foundation`; local build verification is pending. Member 4's IKS research, the UI/UX handoff and API contract review remain upstream gates for production screens and integration.
+**Current phase:** The backend foundation and pure calculation suite have user-reported verification (26 tests passed). The location-foundation branch contains coordinate/timezone validation and a draft API contract; local verification and acceptance are pending. The React frontend has a local build-verified design prototype with illustrative content. UI/UX handoff, API contract and IKS research review remain pending before production data and integration.
 
 | Workstream | Branch | Status | Latest evidence / blocker |
 |---|---|---|---|
@@ -15,7 +15,7 @@
 | Panchang pure calculations | `feature/backend-setup` | Locally verified | Tithi, Nakshatra, Yoga and half-Tithi position (Karana index) have unit-tested pure functions. Astronomical positions, traditional Karana name mapping and date/location Panchang service remain unimplemented. |
 | IKS research / requirements (Member 4) | Research/specification workstream | **Research/review pending** | Need documented Panchang and Hora definitions, regional assumptions, sources, calculation convention options and trusted reference cases. Await user/team review and approval before production calculation work. |
 | UI/UX (Member 3) | `feature/uiux-...` | Prototype submitted; handoff pending | HTML prototype is present at `index.html` on `feature/backend-setup`. Hora and location UI refinements are being explored; final handoff still requires review and explicit approval. |
-| Frontend foundation | `feature/frontend-foundation` | Added — local verification pending | React web + Vite starter scaffold added. UI/UX handoff and API contract remain pending; no production screens or API integration. |
+| Frontend | `feature/frontend-foundation` | React screen port complete; build verified | React now owns shared navigation and all six app screens. Existing location and Panchang detail dialogs remain reused from the deployed HTML snapshot. `pnpm run build` passes; no backend API integration has been added. |
 | Integration | `feature/integration-...` | Blocked | Requires an implemented frontend feature and approved matching backend API contract/endpoint. |
 
 ## Current confirmed decisions
@@ -33,7 +33,7 @@
 ## Immediate next actions
 
 1. Pull `feature/backend-location-foundation` and run the backend test suite locally. Record the actual output; do not mark the new code verified until then.
-2. Run the React starter locally and record the build result; local verification is pending because this environment could not complete a private-repository checkout and npm is unavailable.
+2. Review all six screens in the local preview with the group and note any requested frontend changes.
 3. Continue Member 4's Gate 1 research and review the resulting Panchang/Hora specification before implementing production astronomical calculations.
 4. Continue UI/UX refinement for Hora and location states; frontend integration remains gated on approved design and API contract.
 
@@ -48,7 +48,7 @@
 | Panchang/Hora conventions and IKS requirements | Written research specification, trusted reference cases and explicit user/team approval | Pending |
 | UI/UX handoff | Approved flows, responsive screens, component states and explicit project lead approval | Pending |
 | Backend/API contract | Versioned schemas/examples and frontend agreement, followed by project lead approval | Draft added; review pending |
-| Frontend foundation | React web scaffold, local build result, and project lead review | Added; local verification pending |
-| Frontend implementation | Approved design + API contract consumed, local checks passed | Pending |
+| Frontend foundation | React web scaffold, local build result, and project lead review | Build verified; review pending |
+| Frontend implementation | Approved design + API contract consumed, local checks passed | React navigation and all six screens ported; dialogs remain reused and API integration is pending |
 | End-to-end integration | Integrated test evidence and explicit user/team approval | Pending |
 | Release readiness | Clean setup, reviewed pull requests, known limitations and approval | Pending |
