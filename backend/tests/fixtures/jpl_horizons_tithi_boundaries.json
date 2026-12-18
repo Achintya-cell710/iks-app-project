@@ -1,0 +1,39 @@
+{
+  "reference": {
+    "provider": "JPL Horizons",
+    "ephemeris": "DE441",
+    "center": "geocentric",
+    "quantity": "apparent ecliptic longitude",
+    "displayed_longitude_precision_decimal_places": 7,
+    "displayed_epoch_precision_seconds": 0.0001,
+    "retrieval_context": "Values transcribed from the project's documented manual Horizons cross-checks. These are comparison fixtures, not exact truth data.",
+    "comparison_tolerance_arcseconds": 0.1,
+    "tolerance_note": "Empirical envelope based on the observed DE440s/Skyfield versus DE441/Horizons differences in these checks. It accommodates known display rounding and small unresolved frame/correction differences; it is not a formal accuracy certification."
+  },
+  "cases": [
+    {
+      "id": "march-2027-tithi-13-to-14",
+      "boundary_elongation_deg": 156.0,
+      "instant_utc": "2027-03-20T15:15:46.453857+00:00",
+      "sun_longitude_deg": 359.7868837,
+      "moon_longitude_deg": 155.7868842,
+      "expected_tithi_index_at_boundary": 14
+    },
+    {
+      "id": "april-2027-tithi-30-to-1-wraparound",
+      "boundary_elongation_deg": 0.0,
+      "instant_utc": "2027-04-06T23:51:09.744873+00:00",
+      "sun_longitude_deg": 16.9518052,
+      "moon_longitude_deg": 16.9518077,
+      "expected_tithi_index_at_boundary": 1
+    },
+    {
+      "id": "june-2027-tithi-18-to-19",
+      "boundary_elongation_deg": 216.0,
+      "instant_utc": "2027-06-22T07:37:44.300537+00:00",
+      "sun_longitude_deg": 90.6935232,
+      "moon_longitude_deg": 306.6935258,
+      "expected_tithi_index_at_boundary": 19
+    }
+  ]
+}
