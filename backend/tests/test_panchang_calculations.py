@@ -60,6 +60,7 @@ def test_nakshatra_index_reaches_twenty_seventh_segment() -> None:
 def test_nakshatra_index_wraps_at_360_degrees() -> None:
     assert nakshatra_index(360.0) == 1
 
+
 @pytest.mark.parametrize(
     ("sun", "moon", "expected"),
     [
