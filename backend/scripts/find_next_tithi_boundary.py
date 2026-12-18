@@ -46,6 +46,13 @@ def main() -> None:
     start_elong = elongation(provider, start)
     starting_tithi = tithi_index(0.0, start_elong)
 
+    # Determine the next 12-degree boundary before scanning. The scan and
+    # bisection must use this same forward angular distance.
+    target_boundary_elongation = (int(start_elong // 12.0) + 1) * 12.0
+    if target_boundary_elongation >= 360.0:
+        target_boundary_elongation -= 360.0
+    target_unwrapped = (target_boundary_elongation - start_elong) % 360.0
+
     step = timedelta(minutes=args.step_minutes)
     limit = start + timedelta(days=args.max_days)
     low_time = start
@@ -60,7 +67,7 @@ def main() -> None:
         current_unwrapped = (current_elong - start_elong) % 360.0
         if current_unwrapped > 180.0:
             raise RuntimeError("Unexpected angular reversal/wrap during boundary scan")
-        if current_unwrapped >= 12.0:
+        if current_unwrapped >= target_unwrapped:
             high_time = cursor
             high_unwrapped = current_unwrapped
             break
@@ -71,12 +78,6 @@ def main() -> None:
     if high_time is None or high_unwrapped is None:
         raise RuntimeError("No next Tithi boundary found within search window")
 
-    # Find the next multiple of 12 degrees, not 12 degrees beyond the
-    # starting elongation. For example, 154.18 degrees must target 156.
-    target_boundary_elongation = (int(start_elong // 12.0) + 1) * 12.0
-    if target_boundary_elongation >= 360.0:
-        target_boundary_elongation -= 360.0
-    target_unwrapped = (target_boundary_elongation - start_elong) % 360.0
     original_low = low_time
     original_high = high_time
 
