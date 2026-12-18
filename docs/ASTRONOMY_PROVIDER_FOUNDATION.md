@@ -279,3 +279,16 @@ the elongation (Moon longitude minus Sun longitude, modulo 360 degrees) and
 the boundary location. Do not infer the correct Tithi from a rounded
 longitude display alone; compare unrounded machine-readable values where
 available and document the precision of each source.
+
+
+### Boundary finder correction (2026-12-18)
+
+The first run of `find_next_tithi_boundary.py` exposed a diagnostic-script
+bug: it searched for 12 degrees of additional elongation from the start
+instant, rather than the next multiple of 12 degrees. For the supplied start
+elongation of 154.179340704 degrees, the correct next boundary is 156 degrees,
+not 166.179 degrees. The script has been corrected to target the next
+12-degree multiple and now reports both initial and final bisection bracket
+widths. The earlier 166.179-degree output must not be used as a Tithi
+boundary reference. Re-run the corrected script before requesting the
+boundary-focused Horizons comparison.
