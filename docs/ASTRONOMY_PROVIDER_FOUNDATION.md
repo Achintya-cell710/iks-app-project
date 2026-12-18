@@ -212,3 +212,41 @@ to seven decimal places, limiting the precision of the comparison.
 
 This cross-check is preliminary evidence only. It does not change the
 fail-closed API policy or approve a Panchang calculation convention.
+
+
+## 9. Multi-epoch Tithi sensitivity diagnostic
+
+A diagnostic script has been added at
+`backend/scripts/astronomy_tithi_sensitivity.py`. It evaluates five
+representative UTC epochs across the year (December 2026 and the March, June,
+September and December 2027 seasonal markers). For each epoch it prints:
+
+- apparent geocentric ecliptic Sun and Moon longitudes;
+- Moon-Sun elongation;
+- the existing pure-function Tithi index; and
+- angular distance to the nearest 12-degree Tithi boundary.
+
+Run from the `backend/` directory:
+
+```powershell
+python scripts/astronomy_tithi_sensitivity.py data/ephemeris/de440s.bsp
+```
+
+The script is a reproducible diagnostic, not an independent reference test.
+Its output should be used to select comparison epochs for JPL Horizons,
+including at least one epoch close to a Tithi boundary. A small longitude
+residual matters most near a boundary; a matching Tithi index at a point far
+from a boundary is a weaker test.
+
+The next validation step is to compare each reported epoch with JPL Horizons
+using the same geocentric apparent ecliptic-of-date coordinate definition
+and, where possible, the same ephemeris. Record the full request and output,
+not just rounded values. For the boundary-focused case, obtain a Horizons
+comparison at the same instant and verify that the elongation residual is
+small enough that the Tithi classification is unchanged outside a documented
+boundary tolerance.
+
+No sidereal conversion or ayanamsha is used for Tithi. The Tithi index is
+based on the angular separation of Sun and Moon in the same compatible
+geocentric frame. This does not approve Nakshatra/Yoga sidereal conventions
+or the broader Panchang profile.
