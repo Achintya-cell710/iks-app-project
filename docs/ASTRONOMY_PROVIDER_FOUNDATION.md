@@ -70,17 +70,23 @@ handling and reference tests before production use.
 
 ## 5. Skyfield implementation requirements
 
-The concrete adapter is deliberately not included in this architecture-only
-change. Before implementing it:
+A first Skyfield adapter now exists in
+`backend/app/astronomy/skyfield_provider.py`. It accepts a locally provisioned
+`de440s.bsp`, uses Skyfield's built-in time-scale tables, calculates apparent
+geocentric ecliptic longitudes, and searches local civil dates for sunrise,
+sunset and next sunrise. It does not download data at import time or during
+requests. This adapter is an implementation draft, not yet validated against
+archived reference fixtures. Before enabling it in the API:
 
-- Pin and review the Skyfield dependency/version.
+- Review and pin the Skyfield dependency/version; the current requirement is `skyfield>=1.49,<2.0`.
 - Define how DE440s is acquired, cached, checksum-verified and updated in
-  development, CI and deployment. Do not download ephemeris files at import
-  time or during an API request.
+  development, CI and deployment. The adapter currently requires a local file
+  named `de440s.bsp`; it does not verify a cryptographic checksum yet. Do not
+  download ephemeris files at import time or during an API request.
 - Record the exact ephemeris filename/version and provenance in provider
   metadata.
 - Confirm Skyfield's apparent-position and coordinate-frame APIs against
-  official documentation.
+  official documentation and archived independent reference values.
 - Ensure provider date-range failures become typed, fail-closed service
   errors; never silently fall back to another ephemeris.
 - Define a deterministic policy for missing sunrise/sunset and polar cases.
