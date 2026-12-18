@@ -1,0 +1,303 @@
+# Astronomy Provider Foundation
+
+**Project:** KalaDrishti IKS App  
+**Status:** Provider implementation draft with initial two-date sunrise comparison; calculation conventions pending final IKS research approval  
+**Implementation branch:** feature/backend-astronomy-provider-foundation  
+**API contract:** v1 remains unchanged
+
+## 1. Planning decisions
+
+The project lead approved these choices for implementation planning:
+
+| Concern | Planning choice | Approval boundary |
+|---|---|---|
+| Python astronomy library | Skyfield 1.55 observed locally | Adapter implemented; version range still needs a reproducible lock |
+| Planetary/lunar ephemeris | NASA JPL DE440s | Loaded locally; acquisition, official checksum verification and deployment strategy pending |
+| Position origin | Geocentric | Planning choice |
+| Position type | Apparent | Planning choice |
+| Ayanamsha | Lahiri / IAE 1985 candidate | **Not approved; Ziyan's research review required** |
+| Sunrise | Skyfield event search with solar-centre altitude threshold of -0.8333 degrees | Planning choice; edge-case and reference validation pending |
+| Initial date range | 1849–2150, subject to actual DE440s coverage and validation | Proposed, not a promise of supported API range |
+
+This record does not approve authoritative Panchang calculations or permit the API to return live Panchang values.
+
+## 2. Architecture boundary
+
+The backend exposes a small AstronomyProvider protocol in
+backend/app/astronomy/provider.py. Panchang services consume this protocol
+and must not import Skyfield directly.
+
+The protocol has two responsibilities:
+
+1. Return apparent geocentric ecliptic longitudes of the Sun and Moon at an
+   explicitly supplied instant.
+2. Return sunrise, sunset and next sunrise for a WGS84 location, local date
+   and IANA timezone.
+
+Provider outputs use shared immutable dataclasses in
+backend/app/astronomy/models.py. Instants crossing the provider boundary
+are timezone-aware UTC datetimes. Conversion to the requested local timezone
+belongs in the Panchang service/presentation boundary, not in angular math.
+
+## 3. Coordinate and calculation separation
+
+- The provider returns compatible Sun/Moon longitudes in one documented
+  apparent geocentric ecliptic coordinate convention.
+- The existing Tithi and Karana functions consume the angular separation
+  between Sun and Moon.
+- The existing Yoga function consumes compatible Sun and Moon longitudes.
+- Nakshatra requires a sidereal Moon longitude. Tropical-to-sidereal
+  conversion must be a separate convention service; it must not be silently
+  hard-coded into the ephemeris provider.
+- Lahiri/IAE 1985 remains a candidate until the research review approves the
+  exact definition and reference epoch.
+- Traditional name mapping, regional month names and festival rules remain
+  separate domain layers.
+
+## 4. Sunrise-day semantics
+
+For request date D and IANA timezone Z, the provider must find the
+sunrise occurring on local Gregorian date D and the sunrise on local date
+D + 1. The Panchang day is the half-open interval
+[sunrise(D), sunrise(D + 1)).
+
+The proposed -0.8333-degree solar-centre altitude threshold approximates
+standard apparent sunrise (solar radius plus average refraction). It is a
+calculation convention, not a claim about observed local horizon conditions.
+Elevation, terrain/horizon obstruction, atmospheric variability, polar
+no-sunrise/no-sunset cases and timezone database behavior need explicit
+handling and reference tests before production use.
+
+## 5. Skyfield implementation requirements
+
+A first Skyfield adapter now exists in
+`backend/app/astronomy/skyfield_provider.py`. It accepts a locally provisioned
+`de440s.bsp`, uses Skyfield's built-in time-scale tables, calculates apparent
+geocentric ecliptic longitudes, and searches local civil dates for sunrise,
+sunset and next sunrise. It does not download data at import time or during
+requests. A local smoke test successfully loaded DE440s and produced Sun/Moon
+longitudes and Pune solar events for 18 December 2026. A first independent
+sunrise/sunset comparison against the USNO one-day API is recorded in Section
+7. These are initial smoke-test results, not comprehensive astronomical
+validation. Before enabling it in the API:
+
+- Review and pin the Skyfield dependency/version; the current requirement is `skyfield>=1.49,<2.0`.
+- Define how DE440s is acquired, cached, checksum-verified and updated in
+  development, CI and deployment. The adapter currently requires a local file
+  named `de440s.bsp`; it does not verify a cryptographic checksum yet. Do not
+  download ephemeris files at import time or during an API request.
+- Record the exact ephemeris filename/version and provenance in provider
+  metadata.
+- Confirm Skyfield's apparent-position and coordinate-frame APIs against
+  official documentation and archived independent reference values.
+- Ensure provider date-range failures become typed, fail-closed service
+  errors; never silently fall back to another ephemeris.
+- Define a deterministic policy for missing sunrise/sunset and polar cases.
+- Keep all returned instants timezone-aware and normalized to UTC.
+
+## 6. Validation gates before live API integration
+
+1. Ziyan confirms or revises the Lahiri/IAE 1985 candidate and supplies
+   authoritative terminology/reference evidence.
+2. The project lead approves a versioned calculation profile.
+3. Provider tests cover known Sun/Moon positions and sunrise events against
+   selected, archived references with documented tolerances.
+4. Domain tests cover Tithi, Nakshatra, Yoga and Karana boundaries, including
+   Karana positions 1, 2, 57, 58, 59 and 60.
+5. Panchang service tests verify Current and Udaya independently and enforce
+   at within [sunrise, next_sunrise).
+6. IMD fixtures are archived with edition, station/location, timezone,
+   source page and expected precision before they are treated as acceptance
+   tests.
+
+Until these gates pass and the convention profile is approved, the existing
+Panchang endpoint must remain fail-closed.
+
+
+## 7. Initial local smoke test and independent sunrise comparison
+
+**Local environment:** Windows, Python 3.14, Skyfield 1.55.  
+**Kernel:** `de440s.bsp`, local file size 32,726,016 bytes.  
+**Locally calculated SHA-256:** `c1c7feab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2`.
+
+The hash above is recorded from the developer's local `Get-FileHash`
+output only. It has not yet been independently checked against an official
+published checksum or authenticated manifest.
+
+### Skyfield output
+
+For 18 December 2026 at 06:00 UTC, Pune (18.5204 N, 73.8567 E):
+
+- Apparent geocentric ecliptic Sun longitude: approximately 266.317317633 degrees.
+- Apparent geocentric ecliptic Moon longitude: approximately 8.340268062 degrees.
+- Sunrise: 07:00:23.779 IST.
+- Sunset: 18:01:41.443 IST.
+- Next sunrise: 19 December 07:00:55.711 IST.
+
+The sunrise-day chronological assertion passed:
+`sunrise < sunset < next_sunrise`.
+
+### USNO comparison
+
+The developer queried the USNO Astronomical Applications API
+`/api/rstt/oneday` for the same coordinates and timezone (UTC+05:30).
+USNO returned event times to the nearest minute.
+
+| Local date | Event | Skyfield | USNO displayed | Difference from displayed minute |
+|---|---|---:|---:|---:|
+| 2026-12-18 | Sunrise | 07:00:23.779 | 07:00 | 23.8 seconds |
+| 2026-12-18 | Sunset | 18:01:41.443 | 18:02 | 18.6 seconds |
+| 2026-12-19 | Sunrise | 07:00:55.711 | 07:01 | 4.3 seconds |
+
+These values are consistent with a source that reports only minute precision.
+They are encouraging cross-checks for these two dates and this one location;
+they do not establish sub-minute accuracy, validate the Sun/Moon longitude
+frame, or prove accuracy across dates and latitudes. The USNO rounded display
+must not be treated as an exact reference instant.
+
+### Remaining verification work
+
+- Independently verify the DE440s file checksum and provenance.
+- Obtain a reference with documented precision for apparent geocentric
+  ecliptic Sun/Moon longitudes.
+- Expand sunrise comparisons across multiple dates and locations, including
+  edge cases and polar no-event behavior.
+- Define and test a reproducible ephemeris provisioning process for CI and
+  deployment.
+- Keep the provider out of the live Panchang API until the convention profile
+  and validation gates in Section 6 are approved.
+
+
+## 8. Initial Sun/Moon longitude cross-check against JPL Horizons
+
+**Epoch:** 2026-12-18 06:00:00 UTC  
+**Observer:** geocenter (Earth center)  
+**Horizons output:** observer ecliptic longitude/latitude, quantity 31  
+**Horizons ephemeris source shown in returned output:** DE441  
+**Skyfield local kernel:** DE440s
+
+JPL Horizons returned the following apparent geocentric ecliptic longitudes:
+
+| Body | Skyfield + DE440s | JPL Horizons + DE441 | Skyfield minus Horizons |
+|---|---:|---:|---:|
+| Sun | 266.317317632843° | 266.3173047° | +0.000012932843° (+0.04656 arcsec) |
+| Moon | 8.340268062168° | 8.3402561° | +0.000011962168° (+0.04306 arcsec) |
+
+Horizons' returned column description identifies its output as apparent
+observer-centered IAU76/80 ecliptic-of-date longitude and latitude, including
+light-time, gravitational deflection and stellar aberration. Skyfield's
+`ecliptic_frame` is documented as the true ecliptic and equinox of date.
+These are closely related of-date apparent coordinate products, but the
+frame models and correction details must be confirmed as exactly equivalent
+before interpreting the small residuals as a pure ephemeris difference.
+
+**Interpretation:** the observed longitude residuals are both about 0.05
+arcseconds, which is encouraging. This is not yet a strict apples-to-apples
+accuracy certification because the local Skyfield run used DE440s while the
+Horizons response explicitly reports DE441. Horizons also prints longitude
+to seven decimal places, limiting the precision of the comparison.
+
+### Required follow-up before accepting longitude accuracy
+
+- Repeat the comparison with Horizons configured to use DE440/DE440s if
+  supported, or otherwise document the DE441-vs-DE440s difference.
+- Confirm the exact ecliptic-of-date frame model and apparent corrections
+  used by both systems.
+- Compare additional epochs across the supported date range, including
+  dates near angular wrap and Tithi boundaries.
+- Archive the full Horizons request parameters and response alongside the
+  expected values and tolerances.
+- Do not infer sidereal longitudes or approve an ayanamsha from this tropical
+  longitude comparison.
+
+This cross-check is preliminary evidence only. It does not change the
+fail-closed API policy or approve a Panchang calculation convention.
+
+
+## 9. Multi-epoch Tithi sensitivity diagnostic
+
+A diagnostic script has been added at
+`backend/scripts/astronomy_tithi_sensitivity.py`. It evaluates five
+representative UTC epochs across the year (December 2026 and the March, June,
+September and December 2027 seasonal markers). For each epoch it prints:
+
+- apparent geocentric ecliptic Sun and Moon longitudes;
+- Moon-Sun elongation;
+- the existing pure-function Tithi index; and
+- angular distance to the nearest 12-degree Tithi boundary.
+
+Run from the `backend/` directory:
+
+```powershell
+python scripts/astronomy_tithi_sensitivity.py data/ephemeris/de440s.bsp
+```
+
+The script is a reproducible diagnostic, not an independent reference test.
+Its output should be used to select comparison epochs for JPL Horizons,
+including at least one epoch close to a Tithi boundary. A small longitude
+residual matters most near a boundary; a matching Tithi index at a point far
+from a boundary is a weaker test.
+
+The next validation step is to compare each reported epoch with JPL Horizons
+using the same geocentric apparent ecliptic-of-date coordinate definition
+and, where possible, the same ephemeris. Record the full request and output,
+not just rounded values. For the boundary-focused case, obtain a Horizons
+comparison at the same instant and verify that the elongation residual is
+small enough that the Tithi classification is unchanged outside a documented
+boundary tolerance.
+
+No sidereal conversion or ayanamsha is used for Tithi. The Tithi index is
+based on the angular separation of Sun and Moon in the same compatible
+geocentric frame. This does not approve Nakshatra/Yoga sidereal conventions
+or the broader Panchang profile.
+
+
+## 10. Targeted Tithi-boundary epoch selection
+
+The five-epoch diagnostic output showed the closest sampled boundary at
+2027-03-20 12:00 UTC, with elongation 154.179340704 degrees (Tithi 13),
+1.820659296 degrees from the nearest 12-degree boundary. This is not close
+enough to serve as a boundary acceptance test.
+
+A second developer script has been added:
+`backend/scripts/find_next_tithi_boundary.py`. It scans forward from a
+specified UTC epoch, brackets the next 12-degree elongation crossing, and
+bisects the interval to estimate the crossing time using the local Skyfield
+kernel. It is a candidate-epoch finder only; its output is not an independent
+reference.
+
+Run from `backend/` after pulling the branch:
+
+```powershell
+python -m scripts.find_next_tithi_boundary data/ephemeris/de440s.bsp
+```
+
+The default start epoch is 2027-03-20 12:00 UTC. Use the returned
+`boundary_estimate_utc` as the exact epoch for a JPL Horizons request with
+the same geocentric apparent ecliptic-of-date coordinate quantity. Compare
+the elongation (Moon longitude minus Sun longitude, modulo 360 degrees) and
+the boundary location. Do not infer the correct Tithi from a rounded
+longitude display alone; compare unrounded machine-readable values where
+available and document the precision of each source.
+
+
+### Boundary finder correction (2026-12-18)
+
+The first run of `find_next_tithi_boundary.py` exposed a diagnostic-script
+bug: it searched for 12 degrees of additional elongation from the start
+instant, rather than the next multiple of 12 degrees. For the supplied start
+elongation of 154.179340704 degrees, the correct next boundary is 156 degrees,
+not 166.179 degrees. The script has been corrected to target the next
+12-degree multiple and now reports both initial and final bisection bracket
+widths. The earlier 166.179-degree output must not be used as a Tithi
+boundary reference. Re-run the corrected script before requesting the
+boundary-focused Horizons comparison.
+
+
+A follow-up run exposed a second defect in the boundary-finder scan: the
+bisection target had been corrected to the next 12-degree multiple, but the
+coarse scan still used a hard-coded 12-degree forward increment. This caused
+the bisection to start with a bracket beyond the intended boundary. The scan
+now uses the same computed `target_unwrapped` threshold as the bisection.
+The 2027-03-21 09:30 UTC result from the previous run is invalid and must not
+be used as a boundary epoch. Re-run the corrected script.
