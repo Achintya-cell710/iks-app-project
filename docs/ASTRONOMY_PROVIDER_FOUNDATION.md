@@ -250,3 +250,32 @@ No sidereal conversion or ayanamsha is used for Tithi. The Tithi index is
 based on the angular separation of Sun and Moon in the same compatible
 geocentric frame. This does not approve Nakshatra/Yoga sidereal conventions
 or the broader Panchang profile.
+
+
+## 10. Targeted Tithi-boundary epoch selection
+
+The five-epoch diagnostic output showed the closest sampled boundary at
+2027-03-20 12:00 UTC, with elongation 154.179340704 degrees (Tithi 13),
+1.820659296 degrees from the nearest 12-degree boundary. This is not close
+enough to serve as a boundary acceptance test.
+
+A second developer script has been added:
+`backend/scripts/find_next_tithi_boundary.py`. It scans forward from a
+specified UTC epoch, brackets the next 12-degree elongation crossing, and
+bisects the interval to estimate the crossing time using the local Skyfield
+kernel. It is a candidate-epoch finder only; its output is not an independent
+reference.
+
+Run from `backend/` after pulling the branch:
+
+```powershell
+python -m scripts.find_next_tithi_boundary data/ephemeris/de440s.bsp
+```
+
+The default start epoch is 2027-03-20 12:00 UTC. Use the returned
+`boundary_estimate_utc` as the exact epoch for a JPL Horizons request with
+the same geocentric apparent ecliptic-of-date coordinate quantity. Compare
+the elongation (Moon longitude minus Sun longitude, modulo 360 degrees) and
+the boundary location. Do not infer the correct Tithi from a rounded
+longitude display alone; compare unrounded machine-readable values where
+available and document the precision of each source.
