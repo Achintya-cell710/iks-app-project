@@ -496,3 +496,79 @@ acceptance tolerances before treating these as automated reference tests.
 The Section 6 validation gates remain open. No ayanamsha or convention
 profile is approved by these tropical-longitude comparisons, and the
 Panchang API remains fail-closed.
+
+## 14. Automated Tithi boundary and Horizons regression checks
+
+The validation tests now include two layers:
+
+1. Pure angular tests in `backend/tests/test_panchang_calculations.py`
+   cover values immediately before, at and after a regular 12-degree
+   boundary and the 360-degree/0-degree cycle boundary. These tests require
+   no ephemeris file.
+2. `backend/tests/test_horizons_reference.py` compares the Skyfield
+   provider against archived JPL Horizons longitude values at the three
+   candidate epochs recorded in Sections 11–13.
+
+The machine-readable comparison values are stored in
+`backend/tests/fixtures/jpl_horizons_tithi_boundaries.json`. The fixture
+records the reported DE441 source, geocentric center, displayed precision,
+candidate epochs and a 0.1-arcsecond per-longitude comparison threshold.
+That threshold is an empirical regression envelope based on the three
+observed comparisons; it is not an official JPL tolerance or a formal
+accuracy claim.
+
+The fixture values are transcribed from the comparison results recorded in
+this document. The original complete Horizons request/response payloads
+have not yet been committed as raw artifacts. Therefore the fixture is an
+archived comparison record with provenance notes, not a substitute for
+preserving the original source payloads.
+
+### Running the pure tests
+
+From `backend/`:
+
+```powershell
+pytest -q
+```
+
+The pure Tithi tests run without DE440s. The Horizons integration tests are
+skipped unless `IKS_DE440S_PATH` points to a local `de440s.bsp` file.
+
+### Enabling the optional DE440s/Horizons comparisons
+
+From `backend/` in PowerShell:
+
+```powershell
+$env:IKS_DE440S_PATH = (Resolve-Path "data/ephemeris/de440s.bsp").Path
+pytest -q tests/test_horizons_reference.py
+```
+
+The test loads only the local kernel and does not download ephemeris data.
+It checks the absolute circular difference of each provider longitude from
+the corresponding displayed Horizons value against 0.1 arcseconds.
+
+The three tests compare positions at the same recorded candidate epochs.
+They do not independently solve for the boundary instant using Horizons;
+the candidate epoch itself was found by the Skyfield diagnostic. The
+cross-check therefore validates sampled positions at those epochs, not the
+independent timing of the Tithi transitions.
+
+### CI and acceptance limitations
+
+No GitHub Actions workflow or automated ephemeris provisioning has been
+added in this change. The regular test suite can run in CI without a kernel;
+the three provider/reference comparisons require a separately provisioned
+DE440s file and an explicit `IKS_DE440S_PATH`. Do not add automatic kernel
+downloads to the test or application process.
+
+The three reference comparisons remain preliminary because Horizons
+reported DE441 while the local provider used DE440s, the displayed
+longitudes are rounded to seven decimal places, the displayed epochs are
+rounded to 0.0001 second, and exact apparent-frame/correction equivalence
+has not been established. The 0.1-arcsecond threshold must be revisited if
+the reference setup changes or better-aligned machine-readable reference
+data becomes available.
+
+These tests do not approve Lahiri/IAE 1985, any sidereal conversion,
+the versioned Panchang convention profile, or live API integration. The
+Panchang endpoint remains fail-closed.
