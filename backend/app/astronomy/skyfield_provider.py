@@ -41,6 +41,8 @@ class SkyfieldAstronomyProvider:
         from skyfield.api import load, load_file
 
         path = Path(ephemeris_path).expanduser()
+        if path.name.lower() != "de440s.bsp":
+            raise ValueError("The planning adapter requires the explicitly named de440s.bsp kernel.")
         if not path.is_file():
             raise FileNotFoundError(f"Ephemeris file does not exist: {path}")
         ephemeris = load_file(str(path))
