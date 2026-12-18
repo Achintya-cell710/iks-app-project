@@ -292,3 +292,68 @@ not 166.179 degrees. The script has been corrected to target the next
 widths. The earlier 166.179-degree output must not be used as a Tithi
 boundary reference. Re-run the corrected script before requesting the
 boundary-focused Horizons comparison.
+
+
+## 11. Boundary-focused Sun/Moon cross-check against JPL Horizons
+
+**Candidate boundary epoch from the corrected local finder:** 2027-03-20
+15:15:46.453857 UTC  
+**Horizons table epoch displayed:** 2027-03-20 15:15:46.4540 UT
+(the API rounded the requested epoch to its displayed time precision)  
+**Observer:** geocenter, `CENTER='500@399'`  
+**Targets:** Sun (10) and Moon (301), queried separately  
+**Ephemeris source reported by Horizons:** DE441  
+**Local Skyfield kernel:** DE440s  
+**Horizons quantity:** 31 (observer-centered apparent ecliptic longitude
+and latitude), angle format degrees, CSV output.
+
+The developer ran the Horizons API with `EPHEM_TYPE='OBSERVER'`,
+`CENTER='500@399'`, the same discrete `TLIST` epoch for both targets,
+`QUANTITIES='31'`, `ANG_FORMAT='DEG'`, `EXTRA_PREC='YES'` and
+`CSV_FORMAT='YES'`. The returned tables reported:
+
+| Body | Skyfield DE440s longitude | Horizons DE441 longitude | Skyfield minus Horizons |
+|---|---:|---:|---:|
+| Sun | 359.7868969347871° | 359.7868837° | +0.0000132347871° (+0.04765 arcsec) |
+| Moon | 155.7868969722447° | 155.7868842° | +0.0000127722447° (+0.04598 arcsec) |
+
+Derived elongations (Moon minus Sun, modulo 360 degrees):
+
+- Skyfield DE440s: 156.0000000414576 degrees.
+- Horizons DE441, using the displayed longitudes: 156.0000005 degrees.
+- Skyfield minus Horizons derived elongation: -0.0000004585424 degrees
+  (approximately -0.00165 arcseconds).
+
+The Horizons response explicitly identifies its longitude/latitude columns
+as observer-centered IAU76/80 ecliptic-of-date apparent positions including
+light-time, gravitational deflection of light and stellar aberration. The
+returned longitudes are printed to seven decimal places. The API's displayed
+epoch is rounded to 0.0001 second, while the local candidate timestamp
+contains microseconds. Therefore, the derived residuals are approximate and
+limited by the published output precision and small epoch-rounding difference.
+
+**Interpretation:** at this selected Tithi boundary, the DE440s/Skyfield and
+DE441/Horizons results agree very closely in both individual longitudes and
+derived elongation. This is a useful boundary-focused independent
+cross-check, but not a complete accuracy certification. It does not isolate
+ephemeris differences from coordinate-frame/apparent-correction differences,
+and it is one epoch only. The near-zero derived elongation residual should
+not be interpreted as proof that all implementation conventions are
+identical.
+
+### Evidence and remaining work
+
+- The developer-provided raw Horizons responses for Sun and Moon are the
+  recorded evidence for this comparison; preserve them with the project
+  validation artifacts if the team archives test fixtures.
+- Repeat at multiple epochs, including a different season and a boundary
+  near the 0/360-degree wrap.
+- Where supported, compare against the same ephemeris (DE440/DE440s) and
+  explicitly align the apparent-position frame and correction definitions.
+- Record tolerances that account for Horizons output precision and epoch
+  rounding.
+- Do not infer sidereal longitudes or approve an ayanamsha from this test.
+
+This preliminary boundary cross-check does not change the validation gates
+in Section 6, approve the calculation convention profile, or permit live
+Panchang API activation. The endpoint remains fail-closed.
