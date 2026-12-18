@@ -357,3 +357,72 @@ identical.
 This preliminary boundary cross-check does not change the validation gates
 in Section 6, approve the calculation convention profile, or permit live
 Panchang API activation. The endpoint remains fail-closed.
+
+
+## 12. 0°/360° wraparound Tithi-boundary cross-check against JPL Horizons
+
+**Candidate boundary epoch from the local Skyfield finder:** 2027-04-06
+23:51:09.744873 UTC  
+**Horizons table epoch displayed:** 2027-04-06 23:51:09.7450 UT  
+**Observer:** geocenter, `CENTER='500@399'`  
+**Targets:** Sun (10) and Moon (301), queried separately  
+**Horizons ephemeris source:** DE441  
+**Local Skyfield kernel:** DE440s  
+**Horizons quantity:** 31 (observer-centered apparent ecliptic longitude
+and latitude), angle format degrees, CSV output.
+
+The developer queried both bodies at the same discrete time-list epoch with
+`EPHEM_TYPE='OBSERVER'`, `CENTER='500@399'`, `QUANTITIES='31'`,
+`ANG_FORMAT='DEG'`, `EXTRA_PREC='YES'` and `CSV_FORMAT='YES'`.
+Horizons displayed the requested epoch rounded to 0.0001 second.
+
+| Body | Skyfield DE440s longitude | Horizons DE441 longitude | Skyfield minus Horizons |
+|---|---:|---:|---:|
+| Sun | 16.95181866688865° | 16.9518052° | +0.00001346688865° (+0.04848 arcsec) |
+| Moon | 16.951819993397873° | 16.9518077° | +0.000012293397873° (+0.04426 arcsec) |
+
+Derived elongations, calculated as (Moon longitude - Sun longitude)
+modulo 360 degrees:
+
+- Skyfield DE440s: 0.000001326509224 degrees
+  (approximately 0.004775 arcseconds).
+- Horizons DE441, using the displayed rounded longitudes:
+  0.0000025 degrees (0.009 arcseconds).
+- Skyfield minus Horizons derived elongation:
+  -0.000001173490776 degrees (approximately -0.0042246 arcseconds).
+
+This comparison exercises the 360-degree-to-zero-degree wraparound: the
+finder starts in Tithi 30, targets 0 degrees, and returns an estimate whose
+elongation is just above zero; the Tithi function classifies the estimate as
+Tithi 1. Horizons' rounded longitudes also yield a small positive elongation
+just above zero.
+
+**Interpretation and limitations:** the individual longitude residuals are
+about 0.04–0.05 arcseconds, consistent in scale with the earlier
+boundary-focused comparison. The derived elongation residual is also small.
+However, Horizons prints longitude to seven decimal places and rounds the
+epoch to 0.0001 second, while the local candidate contains microseconds.
+The displayed Horizons elongation is therefore a derived value with limited
+precision, not a full-precision boundary determination. The systems use
+DE440s and DE441 respectively, and the exact equivalence of their apparent
+ecliptic frame/correction models has not been established. This is
+encouraging independent evidence that the implementation handles the
+angular wrap correctly; it is not a complete accuracy certification or a
+proof of identical conventions.
+
+### Remaining validation
+
+- Repeat at additional epochs and boundary phases, including a different
+  season and non-wraparound boundaries.
+- Where possible, compare with the same ephemeris and align frame and
+  apparent-correction definitions.
+- Preserve the full Horizons requests and raw responses with archived
+  validation fixtures.
+- Define tolerances that explicitly account for Horizons display precision
+  and epoch rounding.
+- Keep sidereal conversion, ayanamsha approval and live API activation
+  separate from this tropical longitude/Tithi wraparound test.
+
+This result does not close the validation gates in Section 6. The
+Panchang endpoint remains fail-closed pending convention-profile approval
+and the remaining provider validation work.
