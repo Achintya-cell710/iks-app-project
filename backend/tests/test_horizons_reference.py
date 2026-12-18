@@ -13,6 +13,7 @@ from pathlib import Path
 import pytest
 
 from app.astronomy.skyfield_provider import SkyfieldAstronomyProvider
+from app.calculations.tithi import tithi_index
 
 
 FIXTURE_PATH = Path(__file__).parent / "fixtures" / "jpl_horizons_tithi_boundaries.json"
@@ -51,6 +52,10 @@ def test_horizons_fixture_has_documented_provenance(horizons_data: dict) -> None
     assert reference["displayed_longitude_precision_decimal_places"] == 7
     assert reference["comparison_tolerance_arcseconds"] == pytest.approx(0.1)
     assert len(horizons_data["cases"]) == 3
+    for case in horizons_data["cases"]:
+        assert tithi_index(
+            case["sun_longitude_deg"], case["moon_longitude_deg"]
+        ) == case["expected_tithi_index_at_boundary"]
 
 
 @pytest.mark.parametrize(
