@@ -71,8 +71,12 @@ def main() -> None:
     if high_time is None or high_unwrapped is None:
         raise RuntimeError("No next Tithi boundary found within search window")
 
-    # The next boundary is 12 degrees of forward elongation from start.
-    target_unwrapped = 12.0
+    # Find the next multiple of 12 degrees, not 12 degrees beyond the
+    # starting elongation. For example, 154.18 degrees must target 156.
+    target_boundary_elongation = (int(start_elong // 12.0) + 1) * 12.0
+    if target_boundary_elongation >= 360.0:
+        target_boundary_elongation -= 360.0
+    target_unwrapped = (target_boundary_elongation - start_elong) % 360.0
     original_low = low_time
     original_high = high_time
 
@@ -98,7 +102,7 @@ def main() -> None:
     result = {
         "start_utc": start.isoformat(),
         "start_tithi_index": starting_tithi,
-        "target_boundary_elongation_deg": (starting_tithi * 12.0) % 360.0,
+        "target_boundary_elongation_deg": target_boundary_elongation,
         "bracket_start_utc": original_low.isoformat(),
         "bracket_end_utc": original_high.isoformat(),
         "boundary_estimate_utc": boundary_time.isoformat(),
@@ -109,7 +113,8 @@ def main() -> None:
             boundary_positions.sun_longitude_deg,
             boundary_positions.moon_longitude_deg,
         ),
-        "bracket_width_seconds": (original_high - original_low).total_seconds(),
+        "initial_bracket_width_seconds": (original_high - original_low).total_seconds(),
+        "final_bracket_width_seconds": (high_time - low_time).total_seconds(),
         "note": "Skyfield-derived candidate only; compare this exact epoch with JPL Horizons before treating it as validated.",
     }
     print(json.dumps(result, indent=2))
