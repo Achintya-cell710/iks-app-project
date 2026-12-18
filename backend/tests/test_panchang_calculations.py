@@ -78,6 +78,6 @@ def test_tithi_index_boundary_edges(sun: float, moon: float, expected: int) -> N
 
 
 def test_tithi_index_wraps_from_thirtieth_to_first_tithi() -> None:
-    assert tithi_index(350.0, 9.999) == 30
-    assert tithi_index(350.0, 10.0) == 1
-    assert tithi_index(350.0, 10.001) == 1
+    assert tithi_index(350.0, 349.999) == 30
+    assert tithi_index(350.0, 350.0) == 1
+    assert tithi_index(350.0, 350.001) == 1
