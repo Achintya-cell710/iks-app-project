@@ -166,3 +166,49 @@ must not be treated as an exact reference instant.
   deployment.
 - Keep the provider out of the live Panchang API until the convention profile
   and validation gates in Section 6 are approved.
+
+
+## 8. Initial Sun/Moon longitude cross-check against JPL Horizons
+
+**Epoch:** 2026-12-18 06:00:00 UTC  
+**Observer:** geocenter (Earth center)  
+**Horizons output:** observer ecliptic longitude/latitude, quantity 31  
+**Horizons ephemeris source shown in returned output:** DE441  
+**Skyfield local kernel:** DE440s
+
+JPL Horizons returned the following apparent geocentric ecliptic longitudes:
+
+| Body | Skyfield + DE440s | JPL Horizons + DE441 | Skyfield minus Horizons |
+|---|---:|---:|---:|
+| Sun | 266.317317632843° | 266.3173047° | +0.000012932843° (+0.04656 arcsec) |
+| Moon | 8.340268062168° | 8.3402561° | +0.000011962168° (+0.04306 arcsec) |
+
+Horizons' returned column description identifies its output as apparent
+observer-centered IAU76/80 ecliptic-of-date longitude and latitude, including
+light-time, gravitational deflection and stellar aberration. Skyfield's
+`ecliptic_frame` is documented as the true ecliptic and equinox of date.
+These are closely related of-date apparent coordinate products, but the
+frame models and correction details must be confirmed as exactly equivalent
+before interpreting the small residuals as a pure ephemeris difference.
+
+**Interpretation:** the observed longitude residuals are both about 0.05
+arcseconds, which is encouraging. This is not yet a strict apples-to-apples
+accuracy certification because the local Skyfield run used DE440s while the
+Horizons response explicitly reports DE441. Horizons also prints longitude
+to seven decimal places, limiting the precision of the comparison.
+
+### Required follow-up before accepting longitude accuracy
+
+- Repeat the comparison with Horizons configured to use DE440/DE440s if
+  supported, or otherwise document the DE441-vs-DE440s difference.
+- Confirm the exact ecliptic-of-date frame model and apparent corrections
+  used by both systems.
+- Compare additional epochs across the supported date range, including
+  dates near angular wrap and Tithi boundaries.
+- Archive the full Horizons request parameters and response alongside the
+  expected values and tolerances.
+- Do not infer sidereal longitudes or approve an ayanamsha from this tropical
+  longitude comparison.
+
+This cross-check is preliminary evidence only. It does not change the
+fail-closed API policy or approve a Panchang calculation convention.
