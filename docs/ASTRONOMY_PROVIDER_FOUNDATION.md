@@ -1,7 +1,7 @@
 # Astronomy Provider Foundation
 
 **Project:** KalaDrishti IKS App  
-**Status:** Architecture foundation only; calculation conventions pending final IKS research approval  
+**Status:** Provider implementation draft with initial two-date sunrise comparison; calculation conventions pending final IKS research approval  
 **Implementation branch:** feature/backend-astronomy-provider-foundation  
 **API contract:** v1 remains unchanged
 
@@ -11,8 +11,8 @@ The project lead approved these choices for implementation planning:
 
 | Concern | Planning choice | Approval boundary |
 |---|---|---|
-| Python astronomy library | Skyfield | Provider implementation pending |
-| Planetary/lunar ephemeris | NASA JPL DE440s | File acquisition, checksum and deployment strategy pending |
+| Python astronomy library | Skyfield 1.55 observed locally | Adapter implemented; version range still needs a reproducible lock |
+| Planetary/lunar ephemeris | NASA JPL DE440s | Loaded locally; acquisition, official checksum verification and deployment strategy pending |
 | Position origin | Geocentric | Planning choice |
 | Position type | Apparent | Planning choice |
 | Ayanamsha | Lahiri / IAE 1985 candidate | **Not approved; Ziyan's research review required** |
@@ -75,8 +75,11 @@ A first Skyfield adapter now exists in
 `de440s.bsp`, uses Skyfield's built-in time-scale tables, calculates apparent
 geocentric ecliptic longitudes, and searches local civil dates for sunrise,
 sunset and next sunrise. It does not download data at import time or during
-requests. This adapter is an implementation draft, not yet validated against
-archived reference fixtures. Before enabling it in the API:
+requests. A local smoke test successfully loaded DE440s and produced Sun/Moon
+longitudes and Pune solar events for 18 December 2026. A first independent
+sunrise/sunset comparison against the USNO one-day API is recorded in Section
+7. These are initial smoke-test results, not comprehensive astronomical
+validation. Before enabling it in the API:
 
 - Review and pin the Skyfield dependency/version; the current requirement is `skyfield>=1.49,<2.0`.
 - Define how DE440s is acquired, cached, checksum-verified and updated in
@@ -109,3 +112,57 @@ archived reference fixtures. Before enabling it in the API:
 
 Until these gates pass and the convention profile is approved, the existing
 Panchang endpoint must remain fail-closed.
+
+
+## 7. Initial local smoke test and independent sunrise comparison
+
+**Local environment:** Windows, Python 3.14, Skyfield 1.55.  
+**Kernel:** `de440s.bsp`, local file size 32,726,016 bytes.  
+**Locally calculated SHA-256:** `c1c7feab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2`.
+
+The hash above is recorded from the developer's local `Get-FileHash`
+output only. It has not yet been independently checked against an official
+published checksum or authenticated manifest.
+
+### Skyfield output
+
+For 18 December 2026 at 06:00 UTC, Pune (18.5204 N, 73.8567 E):
+
+- Apparent geocentric ecliptic Sun longitude: approximately 266.317317633 degrees.
+- Apparent geocentric ecliptic Moon longitude: approximately 8.340268062 degrees.
+- Sunrise: 07:00:23.779 IST.
+- Sunset: 18:01:41.443 IST.
+- Next sunrise: 19 December 07:00:55.711 IST.
+
+The sunrise-day chronological assertion passed:
+`sunrise < sunset < next_sunrise`.
+
+### USNO comparison
+
+The developer queried the USNO Astronomical Applications API
+`/api/rstt/oneday` for the same coordinates and timezone (UTC+05:30).
+USNO returned event times to the nearest minute.
+
+| Local date | Event | Skyfield | USNO displayed | Difference from displayed minute |
+|---|---|---:|---:|---:|
+| 2026-12-18 | Sunrise | 07:00:23.779 | 07:00 | 23.8 seconds |
+| 2026-12-18 | Sunset | 18:01:41.443 | 18:02 | 18.6 seconds |
+| 2026-12-19 | Sunrise | 07:00:55.711 | 07:01 | 4.3 seconds |
+
+These values are consistent with a source that reports only minute precision.
+They are encouraging cross-checks for these two dates and this one location;
+they do not establish sub-minute accuracy, validate the Sun/Moon longitude
+frame, or prove accuracy across dates and latitudes. The USNO rounded display
+must not be treated as an exact reference instant.
+
+### Remaining verification work
+
+- Independently verify the DE440s file checksum and provenance.
+- Obtain a reference with documented precision for apparent geocentric
+  ecliptic Sun/Moon longitudes.
+- Expand sunrise comparisons across multiple dates and locations, including
+  edge cases and polar no-event behavior.
+- Define and test a reproducible ephemeris provisioning process for CI and
+  deployment.
+- Keep the provider out of the live Panchang API until the convention profile
+  and validation gates in Section 6 are approved.
