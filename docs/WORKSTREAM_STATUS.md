@@ -2,40 +2,48 @@
 
 > Shared tracker for backend, UI/UX, frontend and integration. Update this file only when repository state or verification evidence changes.
 >
-> Last updated: 2026-12-14
+> Last updated: 2026-12-19
 
 ## Overall status
 
-**Current phase:** The backend foundation and pure calculation suite have user-reported verification (26 tests passed). The location-foundation branch contains coordinate/timezone validation and a draft API contract; local verification and acceptance are pending. The React frontend has a local build-verified design prototype with illustrative content. UI/UX handoff, API contract and IKS research review remain pending before production data and integration.
+**Current phase:** Gate 1 research handoff for Member 4 has been explicitly approved by the project lead on 2026-12-13. The revised research package is accepted as the domain-research baseline. This does not approve unresolved astronomical/product conventions, production calculations, UI/UX, the API contract, or downstream integration. PR #4 remains open, in draft and unmerged by project-lead instruction.
 
 | Workstream | Branch | Status | Latest evidence / blocker |
 |---|---|---|---|
-| Backend foundation | `feature/backend-setup` | Locally verified | Existing baseline: **26 tests passed** (user-reported). |
-| Location foundation | `feature/backend-location-foundation` | **Added — verification pending** | Added a Pydantic location model, `POST /api/v1/location/validate`, four API validation tests, and `docs/API_CONTRACT_DRAFT.md`. No local test run or frontend agreement has been reported yet. |
+| Backend foundation | `feature/backend-setup` | Locally verified | Existing pure-calculation baseline: **26 tests passed** (user-reported). |
+| Location foundation | `feature/backend-location-foundation` | Locally verified | Location schema, `POST /api/v1/location/validate`, four validation tests and draft API contract are present. User pulled the branch and confirmed **30 tests passed**; Swagger endpoint returned HTTP 200. |
 | Panchang pure calculations | `feature/backend-setup` | Locally verified | Tithi, Nakshatra, Yoga and half-Tithi position (Karana index) have unit-tested pure functions. Astronomical positions, traditional Karana name mapping and date/location Panchang service remain unimplemented. |
-| IKS research / requirements (Member 4) | Research/specification workstream | **Research/review pending** | Need documented Panchang and Hora definitions, regional assumptions, sources, calculation convention options and trusted reference cases. Await user/team review and approval before production calculation work. |
-| UI/UX (Member 3) | `feature/uiux-...` | Prototype submitted; handoff pending | HTML prototype is present at `index.html` on `feature/backend-setup`. Hora and location UI refinements are being explored; final handoff still requires review and explicit approval. |
-| Frontend | `feature/frontend-foundation` | React screen port complete; API integration in progress | Today now requests the frozen Panchang v1 endpoint and maps Current/Udaya separately with loading, error, unavailable and 409 states. Explicit location timezone configuration is required because saved locations currently contain coordinates but no IANA timezone. API contract branch is not merged into this frontend checkout. |
-| Integration | `feature/integration-...` | Blocked | Requires an implemented frontend feature and approved matching backend API contract/endpoint. |
+| IKS research / requirements (Member 4) | `research/iks-gate1-revision` | **Gate 1 approved — research handoff** | Project lead approved the revised research package on 2026-12-13. PR #4 remains open, draft and unmerged. Hora duration and other conventions remain separate project decisions. |
+| UI/UX (Member 3) | `feature/uiux-regional-dates-nakshatra` | Prototype revised; PR #3 review pending | Revised six-tab prototype and handoff are in PR #3. Actual phone/tablet responsive verification remains outstanding; no final UI/UX sign-off is claimed. |
+| Frontend (Member 2) | `feature/frontend-foundation` | Integration PR #12 open for review | React screens and API client are implemented; tests and build pass. PR is based on the location-foundation branch. Requests remain blocked until the backend supplies an approved sunrise-day date resolver; no fallback Panchang values are used. |
+| Integration | To be created when needed | Blocked | Requires implemented frontend features and an approved matching backend API contract/endpoint. |
 
 ## Current confirmed decisions
 
 - Repository: `Achintya-cell710/iks-app-project` (private).
-- Default branch: `main`; do not use for in-progress development.
-- Existing backend baseline branch: `feature/backend-setup`.
-- Current location-foundation branch: `feature/backend-location-foundation`.
-- Backend: Python + FastAPI; SQLite/PostgreSQL choice and database layer to be implemented when required.
-- Frontend platform selected by the project lead on 2026-12-13: React web, using Vite.
+- Default branch: `main`; use feature branches for in-progress development.
+- Backend: Python + FastAPI.
+- Location validation accepts latitude, longitude, IANA timezone and optional `location_label`; it does not geocode, calculate sunrise/sunset, calculate Panchang/Hora or persist preferences.
 - The HTML prototype is a design reference, not a source of production astronomical values.
-- Location input is initially supplied by the client: latitude, longitude, IANA timezone and optional display label. The backend validates these values; it does not yet geocode, infer timezone, persist preferences, or calculate sunrise/sunset.
-- Hora is being considered as an additional feature; traditional rules and calculation conventions must be documented and approved before production implementation.
+- Product calendar direction: Indian National/Shaka calendar only; Marathi in Maharashtra and Hindi outside Maharashtra.
+- Main app areas: Today, Sky, Calendar, Grahas, Eras and Learn. Hora is an additional feature within Today initially, with a 24-period detail timetable.
+- Hora production intervals must be location-aware and based on local sunrise/sunset; fixed 60-minute periods are not an approved production rule.
+
+## Open project decisions — do not invent defaults
+
+- Permanent reference edition/year and baseline station/city.
+- Sidereal reference frame and ayanamsha.
+- Daily display behavior for Current Tithi and Udaya Tithi (research supports distinguishing and clearly labelling both; final product behavior remains to be confirmed).
+- Hora duration convention: Model A (12 equal daylight + 12 equal nighttime intervals) versus Model B (24 equal intervals across a complete Ahoratra). **Neither model is approved.**
+- Regional profile details and festival scope.
 
 ## Immediate next actions
 
-1. Pull `feature/backend-location-foundation` and run the backend test suite locally. Record the actual output; do not mark the new code verified until then.
-2. Review all six screens in the local preview with the group and note any requested frontend changes.
-3. Continue Member 4's Gate 1 research and review the resulting Panchang/Hora specification before implementing production astronomical calculations.
-4. Continue UI/UX refinement for Hora and location states; frontend integration remains gated on approved design and API contract.
+1. **Project lead / backend:** begin Gate 2 planning and prepare the versioned API contract, keeping all unresolved domain choices explicit.
+2. **Member 3 (UI/UX):** complete real-device responsive verification and submit the final handoff for review.
+3. **Member 2 (frontend):** keep PR #12 open for review. Coordinate the sunrise-day date resolution with the backend owner before enabling Today API requests.
+4. **Member 4 (research):** Gate 1 research handoff is accepted; provide clarification if requested. No further revision is required for the accepted scope.
+5. Keep PR #4 open, draft and unmerged. Gate 1 approval is not merge authorization.
 
 ## Gate acceptance log
 
@@ -43,12 +51,20 @@
 |---|---|---|
 | Repository setup | Clone, feature branch checkout, virtual environment and dependencies ready | Passed |
 | Existing backend foundation | User-reported baseline test suite passed; root and health Swagger checks returned HTTP 200 | Passed |
-| Existing pure Panchang calculation suite | User confirmed corrected expanded Pytest output: **26 passed** | Passed |
-| Location foundation | New branch code pulled, expanded Pytest suite run locally, and Swagger request checked | Added; verification pending |
-| Panchang/Hora conventions and IKS requirements | Written research specification, trusted reference cases and explicit user/team approval | Pending |
-| UI/UX handoff | Approved flows, responsive screens, component states and explicit project lead approval | Pending |
-| Backend/API contract | Versioned schemas/examples and frontend agreement, followed by project lead approval | Draft added; review pending |
-| Frontend foundation | React web scaffold, local build result, and project lead review | Build verified; review pending |
-| Frontend implementation | Approved design + API contract consumed, local checks passed | React navigation and all six screens ported; dialogs remain reused and API integration is pending |
-| End-to-end integration | Integrated test evidence and explicit user/team approval | Pending |
+| Existing pure Panchang calculation suite | User confirmed expanded Pytest output: **26 passed** | Passed |
+| Location foundation | User pulled branch, ran expanded Pytest suite (**30 passed**) and checked Swagger location endpoint (HTTP 200) | Verified by user |
+| Panchang conventions and IKS requirements (Gate 1) | Revised research-only PR #4, cited source corrections, IMD fixture and explicit project-lead approval on 2026-12-13. Acceptance is for the research handoff only. | **Approved — research handoff only** |
+| UI/UX handoff | Approved flows, responsive screens, component states and explicit project-lead approval | Pending |
+| Backend/API contract | Versioned schemas/examples, frontend agreement and explicit project-lead approval | Draft added; review pending |
+| Frontend implementation | Approved design + API contract consumed, local checks passed | PR #12 open; five frontend tests and production build pass; sunrise-day date resolution remains blocked |
+| End-to-end integration | Integrated test evidence and explicit project-lead approval | Pending |
 | Release readiness | Clean setup, reviewed pull requests, known limitations and approval | Pending |
+
+## Gate 1 decision record — 2026-12-13
+
+- Member: **Member 4 — IKS research (Ziyan)**.
+- Decision: **Approved by project lead**.
+- Scope: acceptance of the revised Panchang/Hora research handoff as the project's research baseline.
+- PR: [#4 — IKS research handoff](https://github.com/Achintya-cell710/iks-app-project/pull/4) remains **open, draft and unmerged**.
+- Explicit exclusions: this approval does not select a Hora duration model, settle the remaining astronomical/product conventions, approve production calculation implementation, approve UI/UX, or approve the API contract.
+- Next phase: Gate 2 planning and versioned API contract work, with unresolved choices documented rather than silently defaulted.
