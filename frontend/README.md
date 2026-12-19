@@ -29,6 +29,8 @@ To make a production build, run `pnpm run build`. To run the frontend tests, run
 
 GitHub Pages deploys only when a GitHub Release is published. The deployment job uses the `approved-release` environment; configure required reviewers for that environment in repository Settings → Environments. The job waits for environment approval before publishing. Pushes to branches and manual workflow runs do not publish the site.
 
+GitHub Actions runs the frontend tests and production build for updates to this branch and for pull requests targeting its base branch.
+
 The preview was locally verified with Node.js 24 and pnpm 11.25.0. `pnpm run build` succeeds. The preview source was copied from the deployed app's `main` page (blob `7e77cf7`).
 
 ## Project gates
