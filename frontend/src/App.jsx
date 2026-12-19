@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { getPanchangForNow, PanchangApiError } from "./api/panchang.js";
+import { getPanchangForNow, mapPanchangResponse, PanchangApiError } from "./api/panchang.js";
 
 const sections = [
   ["today", "◐", "Today"],
@@ -152,9 +152,9 @@ function limbLabel(limb) {
   return limb ? [limb.paksha, limb.name].filter(Boolean).join(" ") : "Unavailable";
 }
 
-function TodayScreen({ data, panchang, refreshPanchang, openLegacyControl }) {
+function TodayScreen({ data, panchang, refreshPanchang, openLegacyControl, timezone }) {
   const ready = panchang.status === "success";
-  const payload = ready ? panchang.data : null;
+  const payload = ready ? mapPanchangResponse(panchang.data) : null;
   const facts = [
     ["Nakshatra", payload?.current?.nakshatra],
     ["Yoga", payload?.current?.yoga],
@@ -182,7 +182,7 @@ function TodayScreen({ data, panchang, refreshPanchang, openLegacyControl }) {
         <div className="tithi-info">
           <span className="today-kicker">CURRENT TITHI</span>
           <strong className="current-tithi">{payload ? limbLabel(payload.current?.tithi) : unavailableText}</strong>
-          {payload?.current?.as_of && <p>As of {new Date(payload.current.as_of).toLocaleString()}</p>}
+          {payload?.current?.as_of && timezone && <p>As of {new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short", timeZone: timezone }).format(new Date(payload.current.as_of))} ({timezone})</p>}
           <span className="today-kicker udaya-kicker">UDAYA TITHI · SUNRISE</span>
           <strong className="udaya-label">{payload ? limbLabel(payload.udaya?.tithi) : unavailableText}</strong>
         </div>
@@ -414,6 +414,7 @@ function App() {
   const [erasData, setErasData] = useState(emptyEras);
   const [panchangState, setPanchangState] = useState(initialPanchangState);
   const [panchangRefresh, setPanchangRefresh] = useState(0);
+  const [selectedTimezone, setSelectedTimezone] = useState(null);
 
   function prepareAppFrame() {
     const document = appFrame.current?.contentDocument;
@@ -464,9 +465,12 @@ function App() {
     } catch {
       location = null;
     }
-    const timezone = location?.timezone || import.meta.env.VITE_PANCHANG_TIME_ZONE;
+    const timezone = location?.timezone || null;
+    setSelectedTimezone(timezone);
 
-    getPanchangForNow({ location, timezone, signal: controller.signal })
+    // The API needs the sunrise-based Panchang date. Do not guess it from the
+    // wall-clock date or the legacy prototype sunrise approximation.
+    getPanchangForNow({ location, timezone, panchangDate: null, signal: controller.signal })
       .then((data) => setPanchangState({ status: "success", data, error: null, message: "Panchang loaded from the v1 API." }))
       .catch((error) => {
         if (error.name === "AbortError") return;
@@ -475,7 +479,7 @@ function App() {
           : { code: "API_ERROR", status: null, details: null };
         if (detail.code === "CONVENTION_NOT_APPROVED") {
           setPanchangState({ status: "unavailable", data: null, error: detail, message: "Panchang values are unavailable until the team approves a calculation convention." });
-        } else if (detail.code === "LOCATION_REQUIRED" || detail.code === "TIMEZONE_REQUIRED") {
+        } else if (["LOCATION_REQUIRED", "TIMEZONE_REQUIRED", "INVALID_TIMEZONE", "PANCHANG_DATE_UNAVAILABLE"].includes(detail.code)) {
           setPanchangState({ status: "configuration", data: null, error: detail, message: error.message });
         } else {
           setPanchangState({ status: "error", data: null, error: detail, message: error.message || "Panchang could not be loaded." });
@@ -512,7 +516,7 @@ function App() {
         onLoad={prepareAppFrame}
       />
       {activeSection === "today" && !showLegacyOverlay && (
-        <TodayScreen data={todayData} panchang={panchangState} refreshPanchang={() => setPanchangRefresh((value) => value + 1)} openLegacyControl={openLegacyControl} />
+        <TodayScreen data={todayData} panchang={panchangState} refreshPanchang={() => setPanchangRefresh((value) => value + 1)} openLegacyControl={openLegacyControl} timezone={selectedTimezone} />
       )}
       {activeSection === "sky" && !showLegacyOverlay && (
         <SkyScreen

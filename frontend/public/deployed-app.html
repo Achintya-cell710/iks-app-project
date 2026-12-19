@@ -857,7 +857,7 @@ $('#wh').addEventListener('keydown',e=>{const p=e.target.closest('[data-nak]');i
 SW.addEventListener('click',e=>{
   if(e.target===SW||e.target.closest('.x'))return closeS();
   const a=e.target.closest('[data-a]');if(a){const k=a.dataset.a;return k==='gps'?gps():k==='search'?show('search'):closeS()}
-  const c=e.target.closest('[data-i]');if(c){const x=CITIES[+c.dataset.i];setLoc({name:x[0],state:x[1],country:'India',lat:x[2],lon:x[3],src:'city'});closeS()}});
+  const c=e.target.closest('[data-i]');if(c){const x=CITIES[+c.dataset.i];setLoc({name:x[0],state:x[1],country:'India',lat:x[2],lon:x[3],timezone:'Asia/Kolkata',src:'city'});closeS()}});
 SW.addEventListener('keydown',e=>{if(e.key==='Escape')return closeS();
   if(e.key==='Tab'){const f=[...SW.querySelectorAll('button,input')].filter(x=>x.offsetParent);if(!f.length)return;const i=f.indexOf(document.activeElement);
    if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});

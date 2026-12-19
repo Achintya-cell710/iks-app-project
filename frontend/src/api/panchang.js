@@ -1,4 +1,12 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+const API_BASE_URL = (import.meta.env?.VITE_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+
+export function mapPanchangResponse(payload) {
+  return {
+    date: payload?.date ?? null,
+    current: payload?.current ?? null,
+    udaya: payload?.udaya ?? null,
+  };
+}
 
 export class PanchangApiError extends Error {
   constructor({ status, code, message, details }) {
@@ -37,18 +45,31 @@ function timestampForZone(instant, timezone, parts) {
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}.${milliseconds}${formatOffset(offsetMinutes)}`;
 }
 
-export async function getPanchangForNow({ location, timezone, signal }) {
+function isIsoDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || "")) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+export async function getPanchangForNow({ location, timezone, panchangDate, signal, now = new Date(), fetchImpl = fetch }) {
   if (!location || !Number.isFinite(Number(location.lat)) || !Number.isFinite(Number(location.lon))) {
     throw new PanchangApiError({ code: "LOCATION_REQUIRED", message: "Choose a location with valid coordinates to request Panchang." });
   }
   if (!timezone) {
     throw new PanchangApiError({ code: "TIMEZONE_REQUIRED", message: "Set the selected location’s IANA time zone before requesting Panchang." });
   }
+  if (!isIsoDate(panchangDate)) {
+    throw new PanchangApiError({ code: "PANCHANG_DATE_UNAVAILABLE", message: "The sunrise-based Panchang date cannot be determined until an approved sunrise source is available." });
+  }
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: timezone }).format(now);
+  } catch {
+    throw new PanchangApiError({ code: "INVALID_TIMEZONE", message: "The selected location has an invalid IANA time zone. Choose a location with a valid time zone." });
+  }
 
-  const now = new Date();
   const local = zonedParts(now, timezone);
   const params = new URLSearchParams({
-    date: `${local.year}-${local.month}-${local.day}`,
+    date: panchangDate,
     latitude: String(location.lat),
     longitude: String(location.lon),
     timezone,
@@ -56,7 +77,7 @@ export async function getPanchangForNow({ location, timezone, signal }) {
   });
   let response;
   try {
-    response = await fetch(`${API_BASE_URL}/api/v1/panchang?${params}`, {
+    response = await fetchImpl(`${API_BASE_URL}/api/v1/panchang?${params}`, {
       headers: { Accept: "application/json" },
       signal,
     });

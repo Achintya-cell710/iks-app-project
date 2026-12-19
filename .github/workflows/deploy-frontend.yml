@@ -1,13 +1,8 @@
 name: Deploy frontend to GitHub Pages
 
 on:
-  push:
-    branches:
-      - feature/frontend-foundation
-    paths:
-      - "frontend/**"
-      - ".github/workflows/deploy-frontend.yml"
-  workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   contents: read
