@@ -57,7 +57,9 @@ test("maps Current and Udaya response values independently", () => {
     date: "2026-12-19",
     current: { tithi: { name: "Ekadashi" }, as_of: "2026-12-19T18:00:00+05:30" },
     udaya: { tithi: { name: "Dashami" } },
+    warnings: [{ code: "PARTIAL_DATA", message: "Some values are unavailable." }],
   });
   assert.equal(mapped.current.tithi.name, "Ekadashi");
   assert.equal(mapped.udaya.tithi.name, "Dashami");
+  assert.equal(mapped.warnings[0].code, "PARTIAL_DATA");
 });

@@ -5,6 +5,7 @@ export function mapPanchangResponse(payload) {
     date: payload?.date ?? null,
     current: payload?.current ?? null,
     udaya: payload?.udaya ?? null,
+    warnings: payload?.warnings ?? [],
   };
 }
 
