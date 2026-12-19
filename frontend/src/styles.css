@@ -170,6 +170,8 @@ body {
   border: 1px solid rgb(255 201 60 / 35%);
 }
 
+.moon-placeholder { width: 132px; height: 132px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6e0, #ffc93c 58%, #7c5a28); box-shadow: 0 0 36px rgb(179 136 255 / 42%); }
+
 .moon-orbit svg {
   position: relative;
   z-index: 1;
@@ -191,12 +193,10 @@ body {
 }
 
 .current-tithi {
+  display: block;
   margin-top: 6px;
-  border: 0;
-  background: none;
   color: #f4eeff;
   font: 700 clamp(18px, 2.5vw, 24px) "Unbounded", "DM Sans", sans-serif;
-  cursor: pointer;
 }
 
 .tithi-info p {
@@ -222,9 +222,17 @@ body {
 }
 
 .tithi-info .udaya-label {
-  margin-top: 8px;
+  margin-top: 6px;
   color: #d8ccf0;
 }
+.udaya-kicker { margin-top: 18px; }
+
+.panchang-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 14px 2px; padding: 12px 14px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 14px; background: rgb(255 255 255 / 4%); color: #a99bc9; font-size: 11px; line-height: 1.45; }
+.panchang-status p { margin: 0; }
+.panchang-status-unavailable { border-color: rgb(255 201 60 / 28%); color: #e2c87f; }
+.panchang-status-error,.panchang-status-configuration { border-color: rgb(255 107 107 / 35%); color: #ffb8b8; }
+.panchang-error-code { opacity: .8; }
+.panchang-status button { margin-left: auto; padding: 6px 10px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 9px; background: rgb(255 255 255 / 5%); color: #f4eeff; cursor: pointer; }
 
 .today-facts {
   display: grid;
@@ -389,6 +397,8 @@ button.today-fact {
 .calendar-details small { color: #a99bc9; }.calendar-details b { color: #f4eeff; }.calendar-details .tsub { color: #a99bc9; font-size: 13px; }
 .calendar-details .festival-detail { color: #ffaad0; }
 .calendar-note { margin-top: 12px; color: #a99bc9; font-size: 12px; }
+.calendar-note strong { display: block; margin-bottom: 4px; color: #f2c879; }
+.prototype-badge { display: inline-block; margin-left: 8px; padding: 4px 8px; border: 1px solid rgb(242 200 121 / 35%); border-radius: 999px; color: #f2c879; font-size: 11px; font-weight: 600; vertical-align: middle; }
 
 .react-grahas {
   position: absolute;

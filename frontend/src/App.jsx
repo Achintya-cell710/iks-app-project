@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { getPanchangForNow, PanchangApiError } from "./api/panchang.js";
 
 const sections = [
   ["today", "◐", "Today"],
@@ -47,6 +48,7 @@ const emptySky = {
 const emptyCalendar = { month: "", days: [], details: "" };
 const emptyGrahas = { orbit: "", days: [], current: "", currentTime: "", solarTimes: "", location: "", periods: [] };
 const emptyEras = { wheel: "", years: [] };
+const initialPanchangState = { status: "loading", data: null, error: null, message: "Requesting Panchang…" };
 
 function readToday(document) {
   const text = (id) => document.getElementById(id)?.textContent?.trim() || "—";
@@ -146,20 +148,27 @@ function readEras(document) {
   };
 }
 
-function TodayScreen({ data, openLegacyControl }) {
+function limbLabel(limb) {
+  return limb ? [limb.paksha, limb.name].filter(Boolean).join(" ") : "Unavailable";
+}
+
+function TodayScreen({ data, panchang, refreshPanchang, openLegacyControl }) {
+  const ready = panchang.status === "success";
+  const payload = ready ? panchang.data : null;
   const facts = [
-    ["Nakshatra", data.nakshatra, "nk"],
-    ["Yoga", data.yoga, "yg"],
-    ["Karana", data.karana, "kr"],
-    ["Vara", data.vara, "vr"],
+    ["Nakshatra", payload?.current?.nakshatra],
+    ["Yoga", payload?.current?.yoga],
+    ["Karana", payload?.current?.karana],
+    ["Vara", payload?.current?.vara],
   ];
+  const unavailableText = panchang.status === "loading" ? "Loading Panchang…" : "Unavailable";
 
   return (
     <div className="react-today">
       <header className="today-header">
-        <div>
+      <div>
           <div className="today-brand">कालदृष्टि</div>
-          <div className="today-date">{data.date}</div>
+          <div className="today-date">{payload?.date || data.date}</div>
           {data.regionalDate && <div className="regional-date">{data.regionalDate}</div>}
           {data.regionalNote && <div className="regional-date-note">{data.regionalNote}</div>}
         </div>
@@ -168,39 +177,31 @@ function TodayScreen({ data, openLegacyControl }) {
         </button>
       </header>
 
-      <section className="today-hero" aria-label="Current Moon and Tithi">
-        <div className="moon-orbit" aria-label="Current Moon phase">
-          <span className="orbit orbit-one" />
-          <span className="orbit orbit-two" />
-          <svg viewBox="0 0 176 176" aria-hidden="true" dangerouslySetInnerHTML={{ __html: data.moon }} />
-        </div>
+      <section className="today-hero" aria-label="Current and Udaya Tithi">
+        <div className="moon-orbit" aria-hidden="true"><span className="orbit orbit-one" /><span className="orbit orbit-two" /><span className="moon-placeholder" /></div>
         <div className="tithi-info">
           <span className="today-kicker">CURRENT TITHI</span>
-          <button className="current-tithi" onClick={() => openLegacyControl("tn")}>
-            {data.tithi}
-          </button>
-          <p>{data.tithiStatus}</p>
-          <div className="tithi-progress" role="progressbar" aria-label="Progress through current Tithi" aria-valuemin="0" aria-valuemax="100" aria-valuenow={Number.parseFloat(data.tithiProgress) || 0}>
-            <span style={{ width: data.tithiProgress }} />
-          </div>
-          <p className="udaya-label">{data.udaya}</p>
+          <strong className="current-tithi">{payload ? limbLabel(payload.current?.tithi) : unavailableText}</strong>
+          {payload?.current?.as_of && <p>As of {new Date(payload.current.as_of).toLocaleString()}</p>}
+          <span className="today-kicker udaya-kicker">UDAYA TITHI · SUNRISE</span>
+          <strong className="udaya-label">{payload ? limbLabel(payload.udaya?.tithi) : unavailableText}</strong>
         </div>
       </section>
 
       <section className="today-facts" aria-label="Panchang details">
-        {facts.map(([label, value, id]) => (
-          <button className="today-fact" key={label} onClick={() => openLegacyControl(id)}>
-            <span>{label}</span><strong>{value}</strong><small>Tap to explore ↗</small>
-          </button>
+        {facts.map(([label, limb]) => (
+          <article className="today-fact" key={label}>
+            <span>Current {label}</span><strong>{label === "Vara" ? (limb?.name || (ready ? "Unavailable" : unavailableText)) : limbLabel(limb)}</strong>
+          </article>
         ))}
-        <article className="today-fact"><span>Moon lit tonight</span><strong>{data.illumination}</strong></article>
-        <article className="today-fact"><span>Nakshatra pada</span><strong>{data.pada}</strong></article>
-        <article className="today-fact"><span>Nakshatra lord</span><strong>{data.lord}</strong></article>
-        <article className="today-fact"><span>Sub-lord</span><strong>{data.subLord}</strong></article>
-        <article className="today-fact"><span>Hora now</span><strong>{data.hora}</strong></article>
       </section>
 
-      <p className="today-disclaimer">Prototype astronomy values use simplified formulas. Current Tithi is estimated at the live instant; the displayed Udaya Tithi uses a fixed 06:00 local proxy, not calculated local sunrise. Production requires a validated ephemeris and location-specific sunrise.</p>
+      <section className={`panchang-status panchang-status-${panchang.status}`} aria-live="polite">
+        <p>{panchang.message}</p>
+        {panchang.error && <p className="panchang-error-code">{panchang.error.code}{panchang.error.status ? ` · HTTP ${panchang.error.status}` : ""}</p>}
+        {payload?.warnings?.map((warning, index) => <p key={`${warning.code}-${index}`}>{warning.message}</p>)}
+        {panchang.status !== "loading" && <button type="button" onClick={refreshPanchang}>Retry Panchang</button>}
+      </section>
     </div>
   );
 }
@@ -301,7 +302,7 @@ function CalendarScreen({ data, updateMonth, selectDay }) {
       </div>
       <div className="calendar-legend"><span><i className="ekadashi" />Ekadashi</span><span><i className="purnima" />Purnima</span><span><i className="amavasya" />Amavasya</span><span><i className="festival" />Festival</span></div>
       <article className="calendar-details" dangerouslySetInnerHTML={{ __html: data.details }} />
-      <div className="calendar-note">Dates and observances are prototype estimates.</div>
+      <div className="calendar-note"><strong>Prototype · not connected to the Panchang API.</strong> Tithi highlights and festival dates are illustrative and are not authoritative observance dates.</div>
     </section>
   );
 }
@@ -328,7 +329,8 @@ function GrahasScreen({ data }) {
           </article>
         ))}
       </div>
-      <h2>Planetary Hora timetable</h2>
+      <h2>Planetary Hora timetable <span className="prototype-badge">Prototype · not integrated</span></h2>
+      <p className="graha-note">Hora is not connected to the v1 API. Its calculated times are illustrative and are not authoritative.</p>
       <div className="graha-summary-grid">
         <article className="graha-summary-card"><small>Current Hora</small><strong>{data.current || "Calculating…"}</strong><span>{data.currentTime}</span></article>
         <article className="graha-summary-card"><small>Local solar boundaries</small><strong>{data.solarTimes || "—"}</strong><span>{data.location}</span></article>
@@ -410,6 +412,8 @@ function App() {
   const [calendarData, setCalendarData] = useState(emptyCalendar);
   const [grahasData, setGrahasData] = useState(emptyGrahas);
   const [erasData, setErasData] = useState(emptyEras);
+  const [panchangState, setPanchangState] = useState(initialPanchangState);
+  const [panchangRefresh, setPanchangRefresh] = useState(0);
 
   function prepareAppFrame() {
     const document = appFrame.current?.contentDocument;
@@ -446,6 +450,41 @@ function App() {
     return () => observer.disconnect();
   }, [activeSection, frameReady]);
 
+  useEffect(() => {
+    if (!frameReady) return undefined;
+    const document = appFrame.current?.contentDocument;
+    const appWindow = document?.defaultView;
+    if (!appWindow) return undefined;
+
+    const controller = new AbortController();
+    setPanchangState({ status: "loading", data: null, error: null, message: "Requesting Panchang…" });
+    let location = null;
+    try {
+      location = JSON.parse(appWindow.localStorage.getItem("kd-loc") || "null");
+    } catch {
+      location = null;
+    }
+    const timezone = location?.timezone || import.meta.env.VITE_PANCHANG_TIME_ZONE;
+
+    getPanchangForNow({ location, timezone, signal: controller.signal })
+      .then((data) => setPanchangState({ status: "success", data, error: null, message: "Panchang loaded from the v1 API." }))
+      .catch((error) => {
+        if (error.name === "AbortError") return;
+        const detail = error instanceof PanchangApiError
+          ? { code: error.code, status: error.status, details: error.details }
+          : { code: "API_ERROR", status: null, details: null };
+        if (detail.code === "CONVENTION_NOT_APPROVED") {
+          setPanchangState({ status: "unavailable", data: null, error: detail, message: "Panchang values are unavailable until the team approves a calculation convention." });
+        } else if (detail.code === "LOCATION_REQUIRED" || detail.code === "TIMEZONE_REQUIRED") {
+          setPanchangState({ status: "configuration", data: null, error: detail, message: error.message });
+        } else {
+          setPanchangState({ status: "error", data: null, error: detail, message: error.message || "Panchang could not be loaded." });
+        }
+      });
+
+    return () => controller.abort();
+  }, [frameReady, panchangRefresh, todayData.location]);
+
   function openLegacyControl(id) {
     const target = appFrame.current?.contentDocument?.getElementById(id);
     if (!target) return;
@@ -473,7 +512,7 @@ function App() {
         onLoad={prepareAppFrame}
       />
       {activeSection === "today" && !showLegacyOverlay && (
-        <TodayScreen data={todayData} openLegacyControl={openLegacyControl} />
+        <TodayScreen data={todayData} panchang={panchangState} refreshPanchang={() => setPanchangRefresh((value) => value + 1)} openLegacyControl={openLegacyControl} />
       )}
       {activeSection === "sky" && !showLegacyOverlay && (
         <SkyScreen
