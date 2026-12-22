@@ -2,7 +2,7 @@
 
 > Shared tracker for backend, UI/UX, frontend and integration. Update this file only when repository state or verification evidence changes.
 >
-> Last updated: 2026-12-13 (project-lead Gate 1 approval)
+> Last updated: 2026-12-19
 
 ## Overall status
 
@@ -15,7 +15,7 @@
 | Panchang pure calculations | `feature/backend-setup` | Locally verified | Tithi, Nakshatra, Yoga and half-Tithi position (Karana index) have unit-tested pure functions. Astronomical positions, traditional Karana name mapping and date/location Panchang service remain unimplemented. |
 | IKS research / requirements (Member 4) | `research/iks-gate1-revision` | **Gate 1 approved — research handoff** | Project lead approved the revised research package on 2026-12-13. PR #4 remains open, draft and unmerged. Hora duration and other conventions remain separate project decisions. |
 | UI/UX (Member 3) | `feature/uiux-regional-dates-nakshatra` | Prototype revised; PR #3 review pending | Revised six-tab prototype and handoff are in PR #3. Actual phone/tablet responsive verification remains outstanding; no final UI/UX sign-off is claimed. |
-| Frontend (Member 2) | `feature/frontend-foundation` | Foundation in progress | React/Vite starter foundation exists. Final screens and backend integration remain gated on approved UI/UX handoff and API contract. |
+| Frontend (Member 2) | `feature/frontend-foundation` | Integration PR #12 open for review | React screens and API client are implemented; tests and build pass. PR is based on the location-foundation branch. Requests remain blocked until the backend supplies an approved sunrise-day date resolver; no fallback Panchang values are used. |
 | Integration | To be created when needed | Blocked | Requires implemented frontend features and an approved matching backend API contract/endpoint. |
 
 ## Current confirmed decisions
@@ -41,7 +41,7 @@
 
 1. **Project lead / backend:** begin Gate 2 planning and prepare the versioned API contract, keeping all unresolved domain choices explicit.
 2. **Member 3 (UI/UX):** complete real-device responsive verification and submit the final handoff for review.
-3. **Member 2 (frontend):** continue React foundation/basic setup only; do not begin final screen implementation or backend integration until the relevant handoffs are approved.
+3. **Member 2 (frontend):** keep PR #12 open for review. Coordinate the sunrise-day date resolution with the backend owner before enabling Today API requests.
 4. **Member 4 (research):** Gate 1 research handoff is accepted; provide clarification if requested. No further revision is required for the accepted scope.
 5. Keep PR #4 open, draft and unmerged. Gate 1 approval is not merge authorization.
 
@@ -56,7 +56,7 @@
 | Panchang conventions and IKS requirements (Gate 1) | Revised research-only PR #4, cited source corrections, IMD fixture and explicit project-lead approval on 2026-12-13. Acceptance is for the research handoff only. | **Approved — research handoff only** |
 | UI/UX handoff | Approved flows, responsive screens, component states and explicit project-lead approval | Pending |
 | Backend/API contract | Versioned schemas/examples, frontend agreement and explicit project-lead approval | Draft added; review pending |
-| Frontend implementation | Approved design + API contract consumed, local checks passed | Pending |
+| Frontend implementation | Approved design + API contract consumed, local checks passed | PR #12 open; five frontend tests and production build pass; sunrise-day date resolution remains blocked |
 | End-to-end integration | Integrated test evidence and explicit project-lead approval | Pending |
 | Release readiness | Clean setup, reviewed pull requests, known limitations and approval | Pending |
 
