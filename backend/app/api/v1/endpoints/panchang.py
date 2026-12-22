@@ -67,7 +67,7 @@ def _parse_instant(at: str, timezone_name: str) -> tuple[datetime, ZoneInfo]:
         raise APIError(400, "INVALID_TIME_ZONE", "The supplied timezone is not a valid IANA timezone.") from exc
     # Accept the RFC3339 profile used by the API: full date/time, seconds,
     # optional fractional seconds, and an explicit Z or ±HH:MM offset.
-    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})", at):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})", at):
         raise APIError(400, "INVALID_TIMESTAMP",
                        "at must be an RFC3339 timestamp with seconds and an explicit UTC offset.")
     try:
