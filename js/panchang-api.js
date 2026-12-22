@@ -123,6 +123,9 @@
     });
     current.vara = validateVara(payload.current.vara, 'current.vara');
     udaya.vara = validateVara(payload.udaya.vara, 'udaya.vara');
+    if (typeof payload.current.as_of !== 'string') {
+      throw new PanchangApiError('current.as_of is required by Panchang API v1.', 'INVALID_RESPONSE', 200);
+    }
     validOptionalTimestamp(payload.current.as_of, 'current.as_of');
     validOptionalTimestamp(payload.udaya.at, 'udaya.at');
 
