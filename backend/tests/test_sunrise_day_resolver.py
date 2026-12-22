@@ -1,5 +1,5 @@
 """Controlled-provider tests for sunrise-day resolution."""
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import math
 
 import pytest
@@ -41,6 +41,11 @@ def pune_provider():
             datetime(2026, 12, 19, 1, 31, tzinfo=UTC),
             datetime(2026, 12, 19, 12, 31, tzinfo=UTC),
             datetime(2026, 12, 20, 1, 32, tzinfo=UTC),
+        ),
+        date(2026, 12, 20): SunriseDayEvents(
+            datetime(2026, 12, 20, 1, 32, tzinfo=UTC),
+            datetime(2026, 12, 20, 12, 32, tzinfo=UTC),
+            datetime(2026, 12, 21, 1, 33, tzinfo=UTC),
         ),
     })
 
@@ -157,7 +162,7 @@ def test_rejects_non_finite_or_out_of_range_coordinates(latitude, longitude):
 @pytest.mark.parametrize("instant", [
     datetime(2026, 12, 19, 4, 0),
     datetime(2026, 12, 19, 9, 30, tzinfo=timezone.utc).astimezone(
-        timezone(__import__("datetime").timedelta(hours=5, minutes=30))
+        timezone(timedelta(hours=5, minutes=30))
     ),
 ])
 def test_rejects_naive_or_non_utc_instant(instant):
@@ -192,7 +197,7 @@ def test_fails_if_adjacent_intervals_have_a_gap_or_overlap():
 def test_fails_when_no_candidate_interval_contains_instant():
     provider = pune_provider()
     with pytest.raises(SunriseIntervalNotFoundError):
-        resolve(provider, datetime(2026, 12, 18, 0, 0, tzinfo=UTC))
+        resolve(provider, datetime(2026, 12, 19, 0, 0, tzinfo=UTC))
 
 
 def test_provider_solar_event_error_propagates_unchanged():
