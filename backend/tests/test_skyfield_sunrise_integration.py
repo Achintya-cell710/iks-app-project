@@ -38,6 +38,8 @@ def provider() -> SkyfieldAstronomyProvider:
         (date(2026, 12, 18), 18.5204, 73.8567, "Asia/Kolkata"),
         # US spring-forward date: local midnight bounds span 23 elapsed hours.
         (date(2026, 3, 8), 40.7128, -74.0060, "America/New_York"),
+        # US fall-back date: local midnight bounds span 25 elapsed hours.
+        (date(2026, 11, 1), 40.7128, -74.0060, "America/New_York"),
     ],
 )
 def test_real_kernel_returns_ordered_sunrise_day_events(
