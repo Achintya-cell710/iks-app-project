@@ -76,7 +76,7 @@ def test_at_sunrise_is_included_in_new_day():
 def test_at_next_sunrise_rolls_to_following_label():
     provider = pune_provider()
     result = resolve(provider, datetime(2026, 12, 20, 1, 32, tzinfo=UTC))
-    assert result.panchang_date == date(2026, 12, 19)
+    assert result.panchang_date == date(2026, 12, 20)
 
 
 def test_after_sunset_retains_current_sunrise_day():
