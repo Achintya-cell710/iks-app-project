@@ -5,6 +5,7 @@ on:
     branches:
       - feature/backend-astronomy-provider-foundation
       - feature/astronomy-provider-hardening
+      - feature/sunrise-day-resolver-refresh
   pull_request:
     branches:
       - feature/backend-panchang-api-v1
