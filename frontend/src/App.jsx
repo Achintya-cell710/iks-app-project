@@ -168,9 +168,13 @@ function TodayScreen({ data, panchang, refreshPanchang, openLegacyControl, timez
       <header className="today-header">
       <div>
           <div className="today-brand">कालदृष्टि</div>
-          <div className="today-date">{payload?.date || data.date}</div>
-          {data.regionalDate && <div className="regional-date">{data.regionalDate}</div>}
-          {data.regionalNote && <div className="regional-date-note">{data.regionalNote}</div>}
+          <div className="today-date">{data.date}</div>
+          <div className="regional-date-block">
+            <span className="regional-date-label">INDIAN NATIONAL CALENDAR · SHAKA</span>
+            <div className="regional-date">{data.regionalDate || "Shaka date unavailable"}</div>
+            {data.regionalNote && <div className="regional-date-note">{data.regionalNote}</div>}
+            <span className="demo-data-badge">Prototype date · reference validation pending</span>
+          </div>
         </div>
         <button className="location-button" onClick={() => openLegacyControl("locb")}>
           {data.location} <span aria-hidden="true">▾</span>
@@ -194,6 +198,17 @@ function TodayScreen({ data, panchang, refreshPanchang, openLegacyControl, timez
             <span>Current {label}</span><strong>{label === "Vara" ? (limb?.name || (ready ? "Unavailable" : unavailableText)) : limbLabel(limb)}</strong>
           </article>
         ))}
+      </section>
+
+      <section className="today-hora-preview" aria-label="Current Hora preview">
+        <div>
+          <span className="today-kicker">CURRENT HORA</span>
+          <strong>{data.hora || "Unavailable"}</strong>
+        </div>
+        <div className="today-hora-meta">
+          <span className="demo-data-badge">Illustrative preview · not authoritative</span>
+          <a href="#grahas" onClick={(event) => { event.preventDefault(); document.querySelector('.react-navigation button:nth-child(4)')?.click(); }}>View 24-period timetable <span aria-hidden="true">→</span></a>
+        </div>
       </section>
 
       <section className={`panchang-status panchang-status-${panchang.status}`} aria-live="polite">
