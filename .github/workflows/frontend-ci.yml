@@ -11,6 +11,7 @@ on:
   pull_request:
     branches:
       - feature/backend-location-foundation
+      - feature/frontend-foundation
     paths:
       - "frontend/**"
       - ".github/workflows/frontend-ci.yml"
