@@ -88,6 +88,21 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 #splash .dv{font-size:44px;color:var(--gold);text-shadow:0 0 30px rgba(179,136,255,.6)}
 #splash h1{font-size:15px;color:var(--cy);letter-spacing:.35em}
 #splash p{font-size:13px;color:var(--mut);margin-top:6px}
+#splash{overflow:hidden;isolation:isolate;gap:12px;background:radial-gradient(ellipse at 50% 44%,rgba(91,49,145,.5),transparent 42%),radial-gradient(circle at 50% 50%,#211039 0,#0A0612 72%);transition:opacity .55s ease,visibility .55s ease}
+#splash:before,#splash:after{content:"";position:absolute;left:50%;top:43%;width:min(76vw,330px);aspect-ratio:1;border:1px solid rgba(179,136,255,.17);border-radius:50%;transform:translate(-50%,-50%) scale(.72);animation:arrival-ring 2.4s cubic-bezier(.16,.75,.24,1) both;pointer-events:none}
+#splash:after{width:min(92vw,410px);border-color:rgba(255,201,60,.11);animation-delay:.12s}
+#splash.off{opacity:0;visibility:hidden}
+#splash .eye{position:relative;z-index:1;width:min(48vw,190px);height:auto;overflow:visible;animation:eye-arrive 1.7s cubic-bezier(.2,.8,.2,1) both}
+#splash .eye circle:first-of-type{transform-origin:95px 65px;animation:orbit-arrive 2.8s linear infinite}
+#splash .dv,#splash h1,#splash p{position:relative;z-index:1;animation:word-arrive .8s .45s both}
+#splash h1{animation-delay:.62s}
+#splash p{animation-delay:.78s}
+.splash-kicker{font-size:10px;letter-spacing:.24em;color:var(--gold);opacity:.8;margin-top:10px;animation:word-arrive .8s .95s both}
+@keyframes arrival-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}35%{opacity:1}100%{opacity:.25;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes eye-arrive{0%{opacity:0;transform:scale(.72);filter:blur(8px) drop-shadow(0 0 0 transparent)}55%{opacity:1;filter:blur(0) drop-shadow(0 0 24px rgba(179,136,255,.9))}100%{transform:scale(1);filter:drop-shadow(0 0 12px rgba(179,136,255,.5))}}
+@keyframes orbit-arrive{to{transform:rotate(360deg)}}
+@keyframes word-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#splash:before,#splash:after,#splash .eye,#splash .dv,#splash h1,#splash p,.splash-kicker{animation:none!important;opacity:1;transform:none;filter:none}}
 .eye{animation:pulse 3s ease-in-out infinite}
 @keyframes pulse{50%{filter:drop-shadow(0 0 18px var(--saf))}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -211,6 +226,7 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
   <div class="dv">कालदृष्टि</div>
   <h1>KALADRISHTI</h1>
   <p>Rediscovering India’s Cosmic Wisdom</p>
+  <div class="splash-kicker" aria-hidden="true">A JOURNEY THROUGH COSMIC TIME</div>
 </div>
 
 <div class="app">
@@ -617,14 +633,39 @@ function activateScreen(id){
   $('main').scrollTop=0;
 }
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>activateScreen(b.dataset.s));
-// splash
-const sp=$('#splash'),go=()=>{sp.classList.add('off');setTimeout(()=>{if(typeof intro==='function')intro()},700)};
-sp.onclick=go;sp.onkeydown=e=>{if(e.key=='Enter'||e.key==' ')go()};setTimeout(go,2800);
-// stars
-(function(){const c=$('#st'),x=c.getContext('2d');let W,H,S=[];
-  function rs(){W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:130},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,p:Math.random()*6,s:.4+Math.random()*1.2}))}
-  rs();addEventListener('resize',rs);
-  (function f(t){x.clearRect(0,0,W,H);for(const s of S){x.globalAlpha=.25+.6*Math.abs(Math.sin(t/1000*s.s+s.p));x.fillStyle=s.r>1.1?'#FFC93C':'#CFE8FF';x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill()}requestAnimationFrame(f)})(0);
+// Lightweight welcome sequence: tap/click to skip; replayed on each fresh app entry.
+const sp=$('#splash');
+let splashClosed=false;
+const go=()=>{if(splashClosed)return;splashClosed=true;sp.classList.add('off');setTimeout(()=>{if(typeof intro==='function')intro()},560)};
+sp.onclick=go;
+sp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const splashTimer=setTimeout(go,reducedMotion?900:2600);
+// Stars use a capped backing resolution, fewer particles on small screens, and pause when hidden.
+(function(){
+  const c=$('#st'),x=c&&c.getContext('2d',{alpha:true});
+  if(!c||!x)return;
+  let W=0,H=0,S=[],raf=0,last=0,visible=!document.hidden;
+  const motionOff=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rs(){
+    const dpr=Math.min(window.devicePixelRatio||1,1.25);
+    W=innerWidth;H=innerHeight;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
+    c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.max(28,Math.min(92,Math.round(W*H/10500)));
+    S=Array.from({length:count},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.15+.2,p:Math.random()*6,s:.4+Math.random()*.8}));
+  }
+  function draw(t){
+    raf=0;if(!visible||motionOff)return;
+    if(t-last<32){raf=requestAnimationFrame(draw);return}last=t;
+    x.clearRect(0,0,W,H);
+    for(const q of S){x.globalAlpha=.2+.48*Math.abs(Math.sin(t/1200*q.s+q.p));x.fillStyle=q.r>.95?'#FFC93C':'#CFE8FF';x.beginPath();x.arc(q.x,q.y,q.r,0,6.3);x.fill()}
+    x.globalAlpha=1;raf=requestAnimationFrame(draw);
+  }
+  function start(){if(visible&&!motionOff&&!raf)raf=requestAnimationFrame(draw)}
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+  rs();addEventListener('resize',rs,{passive:true});
+  document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)start();else stop()});
+  start();
 })();
 
 const GR=[['रविवार','Ravivara','Surya, the Sun','#FFC93C'],['सोमवार','Somavara','Chandra, the Moon','#F4E3B0'],['मंगलवार','Mangalavara','Mangala, Mars','#FF6B6B'],['बुधवार','Budhavara','Budha, Mercury','#6EE7A8'],['गुरुवार','Guruvara','Guru, Jupiter','#FFB347'],['शुक्रवार','Shukravara','Shukra, Venus','#E8E4FF'],['शनिवार','Shanivara','Shani, Saturn','#8FA8FF']];
