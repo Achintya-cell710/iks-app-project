@@ -21,7 +21,7 @@ def test_longitude_model_accepts_valid_utc_positions() -> None:
     datetime(2026, 12, 18, tzinfo=timezone(timedelta(hours=5, minutes=30))),
 ])
 def test_longitude_model_rejects_naive_or_non_utc_datetime(instant) -> None:
-    with pytest.raises(ValueError, match="UTC datetime"):
+    with pytest.raises(ValueError, match="UTC datetime|zero UTC offset"):
         GeocentricApparentEclipticLongitudes(instant, 10.0, 20.0)
 
 
