@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/backend-astronomy-provider-foundation
+      - feature/astronomy-provider-hardening
   pull_request:
     branches:
       - feature/backend-panchang-api-v1
