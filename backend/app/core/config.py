@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     environment: str = "development"
     api_v1_prefix: str = "/api/v1"
     cors_origins: list[str] = []
+    ephemeris_path: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=".env",
