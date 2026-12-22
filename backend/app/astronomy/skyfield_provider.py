@@ -9,7 +9,6 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from app.astronomy.errors import (
     SolarEventUnavailableError,
-    UnsupportedEphemerisDateError,
 )
 from app.astronomy.models import (
     GeocentricApparentEclipticLongitudes,
@@ -69,17 +68,12 @@ class SkyfieldAstronomyProvider:
         self._require_utc_datetime(instant_utc)
         from skyfield.framelib import ecliptic_frame
 
-        try:
-            t = self._timescale.from_datetime(instant_utc)
-            earth_at = self._earth.at(t)
-            sun_apparent = earth_at.observe(self._sun).apparent()
-            moon_apparent = earth_at.observe(self._moon).apparent()
-            _, sun_longitude, _ = sun_apparent.frame_latlon(ecliptic_frame)
-            _, moon_longitude, _ = moon_apparent.frame_latlon(ecliptic_frame)
-        except Exception as exc:
-            raise UnsupportedEphemerisDateError(
-                "The loaded ephemeris could not calculate the requested instant."
-            ) from exc
+        t = self._timescale.from_datetime(instant_utc)
+        earth_at = self._earth.at(t)
+        sun_apparent = earth_at.observe(self._sun).apparent()
+        moon_apparent = earth_at.observe(self._moon).apparent()
+        _, sun_longitude, _ = sun_apparent.frame_latlon(ecliptic_frame)
+        _, moon_longitude, _ = moon_apparent.frame_latlon(ecliptic_frame)
 
         return GeocentricApparentEclipticLongitudes(
             instant_utc=instant_utc.astimezone(timezone.utc),
@@ -137,18 +131,11 @@ class SkyfieldAstronomyProvider:
         next_day_start = self._local_midnight(local_date + timedelta(days=1), zone)
         following_day_start = self._local_midnight(local_date + timedelta(days=2), zone)
 
-        try:
-            sunrise = self._find_event(observer, self._sun, day_start, next_day_start, rising=True)
-            sunset = self._find_event(observer, self._sun, day_start, next_day_start, rising=False)
-            next_sunrise = self._find_event(
-                observer, self._sun, next_day_start, following_day_start, rising=True
-            )
-        except SolarEventUnavailableError:
-            raise
-        except Exception as exc:
-            raise UnsupportedEphemerisDateError(
-                "The loaded ephemeris could not calculate solar events for the requested date."
-            ) from exc
+        sunrise = self._find_event(observer, self._sun, day_start, next_day_start, rising=True)
+        sunset = self._find_event(observer, self._sun, day_start, next_day_start, rising=False)
+        next_sunrise = self._find_event(
+            observer, self._sun, next_day_start, following_day_start, rising=True
+        )
 
         if not sunrise < sunset < next_sunrise:
             raise SolarEventUnavailableError(
