@@ -8,7 +8,6 @@ from app.astronomy.errors import SolarEventUnavailableError
 from app.astronomy.models import SunriseDayEvents
 from app.astronomy.sunrise_day_resolver import (
     InvalidSunriseDayEventsError,
-    SunriseIntervalNotFoundError,
     resolve_panchang_day,
 )
 
@@ -217,10 +216,15 @@ def test_fails_if_adjacent_intervals_have_a_gap_or_overlap():
         resolve(provider, datetime(2026, 12, 19, 4, 0, tzinfo=UTC))
 
 
-def test_fails_when_no_candidate_interval_contains_instant():
+def test_rejects_events_outside_their_requested_local_date_window():
     provider = pune_provider()
-    with pytest.raises(SunriseIntervalNotFoundError):
-        resolve(provider, datetime(2026, 12, 19, 0, 0, tzinfo=UTC))
+    provider.events_by_date[date(2026, 12, 18)] = SunriseDayEvents(
+        datetime(2026, 12, 17, 1, 30, tzinfo=UTC),
+        datetime(2026, 12, 17, 12, 30, tzinfo=UTC),
+        datetime(2026, 12, 19, 1, 31, tzinfo=UTC),
+    )
+    with pytest.raises(InvalidSunriseDayEventsError, match="requested local date"):
+        resolve(provider, datetime(2026, 12, 19, 4, 0, tzinfo=UTC))
 
 
 def test_provider_solar_event_error_propagates_unchanged():
