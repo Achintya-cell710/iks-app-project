@@ -781,3 +781,40 @@ body { background: var(--kd-bg); color: var(--kd-text); }
   .era-year-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .react-learn { max-width: 1040px; }
 }
+
+
+.regional-date-block { display: grid; justify-items: start; gap: 4px; margin-top: 10px; }
+.regional-date-label { color: var(--kd-muted); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.regional-date { margin-top: 0; color: var(--kd-text); font: 600 15px/1.45 "Noto Sans Devanagari", "Sora", sans-serif; }
+.demo-data-badge {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1px solid rgb(227 176 75 / 32%);
+  border-radius: 999px;
+  background: rgb(227 176 75 / 7%);
+  color: #f3d99c;
+  font-size: 10px;
+  line-height: 1.35;
+}
+.today-hora-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 15px 17px;
+  border: 1px solid var(--kd-border);
+  border-radius: 16px;
+  background: linear-gradient(110deg, rgb(242 140 40 / 8%), rgb(11 16 38 / 88%) 58%);
+}
+.today-hora-preview>div:first-child { display: grid; gap: 5px; }
+.today-hora-preview strong { color: var(--kd-text); font-size: 17px; }
+.today-hora-meta { display: grid; justify-items: end; gap: 8px; }
+.today-hora-meta a { color: var(--kd-cyan); font-size: 12px; font-weight: 600; text-decoration: none; }
+.today-hora-meta a:hover { text-decoration: underline; }
+@media (max-width: 599px) {
+  .today-hora-preview { align-items: flex-start; flex-direction: column; }
+  .today-hora-meta { justify-items: start; }
+}
