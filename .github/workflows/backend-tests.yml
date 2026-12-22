@@ -5,9 +5,11 @@ on:
     branches:
       - feature/backend-astronomy-provider-foundation
       - feature/astronomy-provider-hardening
+      - test/real-kernel-sunrise-smoke
   pull_request:
     branches:
       - feature/backend-panchang-api-v1
+      - feature/astronomy-provider-hardening
       - main
   workflow_dispatch:
 
@@ -24,16 +26,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: backend/requirements.txt
-
       - name: Install backend dependencies
         run: python -m pip install -r requirements.txt
-
       - name: Run backend tests
         run: python -m pytest -q
