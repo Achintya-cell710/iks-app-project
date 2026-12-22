@@ -59,3 +59,26 @@ def test_nakshatra_index_reaches_twenty_seventh_segment() -> None:
 
 def test_nakshatra_index_wraps_at_360_degrees() -> None:
     assert nakshatra_index(360.0) == 1
+
+
+@pytest.mark.parametrize(
+    ("sun", "moon", "expected"),
+    [
+        # Immediately before, at, and after the 360°/0° cycle boundary.
+        (0.0, 359.999, 30),
+        (0.0, 0.0, 1),
+        (0.0, 0.001, 1),
+        # Immediately before, at, and after a regular 12° boundary.
+        (0.0, 11.999, 1),
+        (0.0, 12.0, 2),
+        (0.0, 12.001, 2),
+    ],
+)
+def test_tithi_index_boundary_edges(sun: float, moon: float, expected: int) -> None:
+    assert tithi_index(sun, moon) == expected
+
+
+def test_tithi_index_wraps_from_thirtieth_to_first_tithi() -> None:
+    assert tithi_index(350.0, 349.999) == 30
+    assert tithi_index(350.0, 350.0) == 1
+    assert tithi_index(350.0, 350.001) == 1
