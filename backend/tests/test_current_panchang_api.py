@@ -79,3 +79,32 @@ def test_current_endpoint_fails_closed_without_configured_kernel(monkeypatch):
     })
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "ASTRONOMY_PROVIDER_UNAVAILABLE"
+
+
+def test_current_endpoint_rejects_non_rfc3339_timestamp(monkeypatch):
+    def should_not_load(_request):
+        raise AssertionError("provider must not load for malformed timestamp")
+    monkeypatch.setattr(endpoint, "get_astronomy_provider", should_not_load)
+    client = TestClient(app)
+    for malformed in ("2026-12-19 12:00:00+05:30", "2026-12-19T12:00+05:30", "2026-12-19T12:00:00"):
+        response = client.get("/api/v1/panchang/current", params={
+            "latitude": 18.5204, "longitude": 73.8567, "timezone": "Asia/Kolkata",
+            "at": malformed,
+        })
+        assert response.status_code == 400
+        assert response.json()["error"]["code"] == "INVALID_TIMESTAMP"
+
+
+def test_current_endpoint_maps_unexpected_provider_failure_to_503(monkeypatch):
+    class BrokenProvider(ControlledProvider):
+        def apparent_geocentric_ecliptic_longitudes(self, instant_utc):
+            raise RuntimeError("internal provider detail")
+    monkeypatch.setattr(endpoint, "get_astronomy_provider", lambda request: BrokenProvider())
+    client = TestClient(app)
+    response = client.get("/api/v1/panchang/current", params={
+        "latitude": 18.5204, "longitude": 73.8567, "timezone": "Asia/Kolkata",
+        "at": "2026-12-19T12:00:00+05:30",
+    })
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "ASTRONOMY_CALCULATION_UNAVAILABLE"
+    assert "internal provider detail" not in response.text
