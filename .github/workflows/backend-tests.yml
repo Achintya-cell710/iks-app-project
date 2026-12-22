@@ -6,10 +6,12 @@ on:
       - feature/backend-astronomy-provider-foundation
       - feature/astronomy-provider-hardening
       - feature/sunrise-day-resolver
+      - feature/current-panchang-api
   pull_request:
     branches:
       - feature/backend-panchang-api-v1
       - feature/astronomy-provider-hardening
+      - feature/sunrise-day-resolver
       - main
   workflow_dispatch:
 
