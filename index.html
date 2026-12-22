@@ -209,6 +209,33 @@ button.chip{font:inherit;font-size:12px;cursor:pointer;color:var(--cy);min-heigh
   .rs button{min-height:54px;padding:14px 18px;font-size:15px}
   .sheet .btn{min-height:52px;font-size:15px}
 }
+/* Tablet layout: use the available width without squeezing Panchang cards. */
+@media (min-width:768px) and (max-width:1099px){
+  .app{width:100%;max-width:100%;height:100%;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  main{padding:28px clamp(24px,4vw,44px) 20px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .card{padding:16px 17px}
+  .card small{font-size:12.5px}
+  .card b{font-size:17px}
+  .card.wide{grid-column:1/-1}
+  .hero{margin:14px 0 20px}
+  .moonw{width:clamp(210px,28vw,260px);height:clamp(210px,28vw,260px)}
+  .tname{font-size:24px}
+  .tsub{font-size:14px}
+  .wheel,.art{max-width: min(100%,420px)}
+  .gl{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gl .card{padding:13px 14px}
+  .nav button{font-size:12px;min-height:48px}
+  .sw{align-items:center;padding:16px}
+  .sheet{width:min(100%,520px);max-height:calc(var(--vvh,100dvh) - 32px);border:1px solid var(--line);border-radius:24px;padding:26px 24px calc(24px + env(safe-area-inset-bottom,0px))}
+  .sheet input{font-size:16px}
+  .rs{max-height:min(38vh,300px);overflow-y:auto}
+}
+@media (min-width:768px) and (max-width:900px){
+  main{padding-left:22px;padding-right:22px}
+  .grid{gap:11px}
+  .card{padding:14px}
+}
 @media (min-width:1100px){
 .app{max-width:1120px;flex-direction:row;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .nav{order:-1;flex-direction:column;justify-content:flex-start;gap:6px;width:210px;flex:none;border-top:0;border-right:1px solid var(--line);padding:28px 14px}
