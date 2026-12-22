@@ -20,7 +20,7 @@
   }
 
   function validateRequest(params) {
-    if (!params || !/^\\d{4}-\\d{2}-\\d{2}$/.test(params.date || '') ||
+    if (!params || !/^\d{4}-\d{2}-\d{2}$/.test(params.date || '') ||
         Number.isNaN(Date.parse(params.date + 'T00:00:00Z')) ||
         new Date(params.date + 'T00:00:00Z').toISOString().slice(0, 10) !== params.date) {
       throw new PanchangApiError('Date must be a valid calendar date in YYYY-MM-DD format.', 'INVALID_DATE', 400);
@@ -39,7 +39,7 @@
       throw new PanchangApiError('A valid IANA timezone is required.', 'INVALID_TIME_ZONE', 400);
     }
     if (typeof params.at !== 'string' ||
-        !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?[+-]\\d{2}:\\d{2}$/.test(params.at) ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?[+-]\d{2}:\d{2}$/.test(params.at) ||
         Number.isNaN(Date.parse(params.at))) {
       throw new PanchangApiError('The at parameter must be an ISO-8601 timestamp with an explicit numeric UTC offset.', 'INVALID_TIMESTAMP', 400);
     }
@@ -71,7 +71,7 @@
   function validOptionalTimestamp(value, fieldName) {
     if (value === null || value === undefined) return;
     if (typeof value !== 'string' || Number.isNaN(Date.parse(value)) ||
-        !/(?:Z|[+-]\\d{2}:\\d{2})$/.test(value)) {
+        !/(?:Z|[+-]\d{2}:\d{2})$/.test(value)) {
       throw new PanchangApiError('Invalid ' + fieldName + ' timestamp.', 'INVALID_RESPONSE', 200);
     }
   }
@@ -108,7 +108,7 @@
         payload.contract_version !== 'v1') {
       throw new PanchangApiError('Response does not match Panchang API contract v1.', 'INVALID_RESPONSE', 200);
     }
-    if (typeof payload.date !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(payload.date) ||
+    if (typeof payload.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(payload.date) ||
         typeof payload.timezone !== 'string' || !payload.timezone ||
         !payload.current || !payload.udaya || !payload.location ||
         !payload.solar_events || !payload.convention ||
@@ -149,7 +149,7 @@
     const controller = new AbortController();
     const timer = setTimeout(function () { controller.abort(); }, timeoutMs);
     try {
-      const response = await fetch(baseUrl.replace(/\\/$/, '') + path + (query ? '?' + query : ''), {
+      const response = await fetch(baseUrl.replace(/\/$/, '') + path + (query ? '?' + query : ''), {
         method: 'GET',
         headers: { Accept: 'application/json' },
         signal: controller.signal
