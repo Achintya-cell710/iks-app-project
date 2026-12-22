@@ -4,6 +4,7 @@ The adapter never downloads ephemeris data. Provision and verify the .bsp file
 outside the application process, then pass its local path to from_file().
 """
 from datetime import date, datetime, time, timedelta, timezone
+import math
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -27,6 +28,10 @@ class SkyfieldAstronomyProvider:
     """
 
     def __init__(self, ephemeris, timescale, horizon_degrees: float = SUNRISE_HORIZON_DEGREES):
+        if isinstance(horizon_degrees, bool) or not isinstance(horizon_degrees, (int, float)):
+            raise ValueError("horizon_degrees must be a finite angle between -90 and 90 degrees")
+        if not math.isfinite(horizon_degrees) or not -90.0 <= horizon_degrees <= 90.0:
+            raise ValueError("horizon_degrees must be a finite angle between -90 and 90 degrees")
         self._ephemeris = ephemeris
         self._timescale = timescale
         self._horizon_degrees = float(horizon_degrees)
@@ -112,10 +117,16 @@ class SkyfieldAstronomyProvider:
         longitude_deg: float,
         timezone_name: str,
     ) -> SunriseDayEvents:
-        if not -90.0 <= latitude_deg <= 90.0:
-            raise ValueError("latitude_deg must be between -90 and 90")
-        if not -180.0 <= longitude_deg <= 180.0:
-            raise ValueError("longitude_deg must be between -180 and 180")
+        if not isinstance(local_date, date) or isinstance(local_date, datetime):
+            raise ValueError("local_date must be a date, not a datetime")
+        for value, field_name, lower, upper in (
+            (latitude_deg, "latitude_deg", -90.0, 90.0),
+            (longitude_deg, "longitude_deg", -180.0, 180.0),
+        ):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ValueError(f"{field_name} must be a finite number between {lower} and {upper}")
+            if not math.isfinite(value) or not lower <= value <= upper:
+                raise ValueError(f"{field_name} must be a finite number between {lower} and {upper}")
         try:
             zone = ZoneInfo(timezone_name)
         except (ZoneInfoNotFoundError, ValueError) as exc:
