@@ -100,7 +100,12 @@ def test_sunrise_day_handles_dst_length_local_day(monkeypatch) -> None:
     assert calls[0][1].isoformat() == "2026-03-09T00:00:00-04:00"
 
 
-@pytest.mark.parametrize("latitude,longitude", [(91, 0), (-91, 0), (0, 181), (0, -181)])
+@pytest.mark.parametrize("latitude,longitude", [
+    (91, 0), (-91, 0), (0, 181), (0, -181),
+    (float("nan"), 0), (float("inf"), 0), (float("-inf"), 0),
+    (0, float("nan")), (0, float("inf")), (0, float("-inf")),
+    (True, 0), (0, False),
+])
 def test_sunrise_day_rejects_invalid_coordinates(monkeypatch, latitude, longitude) -> None:
     provider = _provider_with_event_stub(monkeypatch, lambda *args, **kwargs: None)
     with pytest.raises(ValueError):
@@ -124,3 +129,26 @@ def test_sunrise_day_preserves_no_event_result(monkeypatch) -> None:
 
 def test_sunrise_horizon_is_explicit_planning_constant() -> None:
     assert SUNRISE_HORIZON_DEGREES == pytest.approx(-0.8333333333333334)
+
+
+@pytest.mark.parametrize("horizon", [
+    float("nan"), float("inf"), float("-inf"), -91.0, 91.0, True, "invalid",
+])
+def test_provider_rejects_invalid_horizon_configuration(horizon) -> None:
+    with pytest.raises(ValueError, match="horizon_degrees"):
+        SkyfieldAstronomyProvider(
+            {"earth": object(), "sun": object(), "moon": object()},
+            object(),
+            horizon_degrees=horizon,
+        )
+
+
+def test_provider_rejects_datetime_where_local_date_is_required(monkeypatch) -> None:
+    provider = _provider_with_event_stub(monkeypatch, lambda *args, **kwargs: None)
+    with pytest.raises(ValueError, match="local_date must be a date"):
+        provider.sunrise_day(
+            datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc),
+            18.5,
+            73.8,
+            "Asia/Kolkata",
+        )
