@@ -6,7 +6,8 @@
   'use strict';
 
   const DEFAULT_TIMEOUT_MS = 12000;
-  const LIMBS = ['tithi', 'vara', 'nakshatra', 'yoga', 'karana'];
+  const LIMBS = ['tithi', 'nakshatra', 'yoga', 'karana'];
+  const INDEX_RANGES = { tithi: [1, 30], nakshatra: [1, 27], yoga: [1, 27], karana: [1, 60] };
 
   class PanchangApiError extends Error {
     constructor(message, code, status, details) {
@@ -19,7 +20,7 @@
   }
 
   function validateRequest(params) {
-    if (!params || !/^\d{4}-\d{2}-\d{2}$/.test(params.date || '') ||
+    if (!params || !/^\\d{4}-\\d{2}-\\d{2}$/.test(params.date || '') ||
         Number.isNaN(Date.parse(params.date + 'T00:00:00Z')) ||
         new Date(params.date + 'T00:00:00Z').toISOString().slice(0, 10) !== params.date) {
       throw new PanchangApiError('Date must be a valid calendar date in YYYY-MM-DD format.', 'INVALID_DATE', 400);
@@ -37,9 +38,8 @@
     } catch (_) {
       throw new PanchangApiError('A valid IANA timezone is required.', 'INVALID_TIME_ZONE', 400);
     }
-    // Gate 2 v1 requires an explicit instant with a numeric UTC offset.
     if (typeof params.at !== 'string' ||
-        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?[+-]\d{2}:\d{2}$/.test(params.at) ||
+        !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?[+-]\\d{2}:\\d{2}$/.test(params.at) ||
         Number.isNaN(Date.parse(params.at))) {
       throw new PanchangApiError('The at parameter must be an ISO-8601 timestamp with an explicit numeric UTC offset.', 'INVALID_TIMESTAMP', 400);
     }
@@ -54,7 +54,6 @@
       timezone: params.timezone
     });
     query.set('at', params.at);
-    // Only send a profile when the user/application explicitly supplies one.
     if (params.profileId) query.set('profile_id', params.profileId);
     return query.toString();
   }
@@ -69,11 +68,37 @@
     );
   }
 
-  function validateLimb(value, fieldName) {
+  function validOptionalTimestamp(value, fieldName) {
+    if (value === null || value === undefined) return;
+    if (typeof value !== 'string' || Number.isNaN(Date.parse(value)) ||
+        !/(?:Z|[+-]\\d{2}:\\d{2})$/.test(value)) {
+      throw new PanchangApiError('Invalid ' + fieldName + ' timestamp.', 'INVALID_RESPONSE', 200);
+    }
+  }
+
+  function validateLimb(value, fieldName, range) {
     if (value === null || value === undefined) return null;
-    if (typeof value !== 'object' || Array.isArray(value) ||
-        typeof value.index !== 'number' || typeof value.name !== 'string') {
+    if (!value || typeof value !== 'object' || Array.isArray(value) ||
+        !Number.isInteger(value.index) || value.index < range[0] || value.index > range[1] ||
+        typeof value.name !== 'string' || !value.name.trim() ||
+        typeof value.is_active !== 'boolean') {
       throw new PanchangApiError('Invalid ' + fieldName + ' limb object.', 'INVALID_RESPONSE', 200);
+    }
+    if (value.paksha !== null && value.paksha !== undefined &&
+        value.paksha !== 'Shukla' && value.paksha !== 'Krishna') {
+      throw new PanchangApiError('Invalid ' + fieldName + '.paksha value.', 'INVALID_RESPONSE', 200);
+    }
+    validOptionalTimestamp(value.starts_at, fieldName + '.starts_at');
+    validOptionalTimestamp(value.ends_at, fieldName + '.ends_at');
+    return value;
+  }
+
+  function validateVara(value, fieldName) {
+    if (value === null || value === undefined) return null;
+    if (!value || typeof value !== 'object' || Array.isArray(value) ||
+        !Number.isInteger(value.index) || value.index < 0 || value.index > 6 ||
+        typeof value.name !== 'string' || !value.name.trim()) {
+      throw new PanchangApiError('Invalid ' + fieldName + ' weekday object.', 'INVALID_RESPONSE', 200);
     }
     return value;
   }
@@ -83,18 +108,23 @@
         payload.contract_version !== 'v1') {
       throw new PanchangApiError('Response does not match Panchang API contract v1.', 'INVALID_RESPONSE', 200);
     }
-    if (!payload.current || !payload.udaya ||
-        !payload.location || !payload.solar_events ||
-        !payload.convention || !Array.isArray(payload.transitions) ||
-        !Array.isArray(payload.warnings)) {
-      throw new PanchangApiError('Panchang response is missing required v1 sections.', 'INVALID_RESPONSE', 200);
+    if (typeof payload.date !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(payload.date) ||
+        typeof payload.timezone !== 'string' || !payload.timezone ||
+        !payload.current || !payload.udaya || !payload.location ||
+        !payload.solar_events || !payload.convention ||
+        !Array.isArray(payload.transitions) || !Array.isArray(payload.warnings)) {
+      throw new PanchangApiError('Panchang response is missing required v1 sections or fields.', 'INVALID_RESPONSE', 200);
     }
 
     const current = {}, udaya = {};
     LIMBS.forEach(function (limb) {
-      current[limb] = validateLimb(payload.current[limb], 'current.' + limb);
-      udaya[limb] = validateLimb(payload.udaya[limb], 'udaya.' + limb);
+      current[limb] = validateLimb(payload.current[limb], 'current.' + limb, INDEX_RANGES[limb]);
+      udaya[limb] = validateLimb(payload.udaya[limb], 'udaya.' + limb, INDEX_RANGES[limb]);
     });
+    current.vara = validateVara(payload.current.vara, 'current.vara');
+    udaya.vara = validateVara(payload.udaya.vara, 'udaya.vara');
+    validOptionalTimestamp(payload.current.as_of, 'current.as_of');
+    validOptionalTimestamp(payload.udaya.at, 'udaya.at');
 
     return {
       contractVersion: payload.contract_version,
@@ -107,10 +137,7 @@
       udaya: { at: payload.udaya.at || null, limbs: udaya },
       transitions: payload.transitions,
       warnings: payload.warnings,
-      // A calculation profile that is not approved must never be presented
-      // as authoritative merely because the endpoint returned HTTP 200.
-      isAuthoritative: payload.convention.status === 'approved' &&
-        !!payload.convention.profile_id,
+      isAuthoritative: payload.convention.status === 'approved' && !!payload.convention.profile_id,
       raw: payload
     };
   }
@@ -122,7 +149,7 @@
     const controller = new AbortController();
     const timer = setTimeout(function () { controller.abort(); }, timeoutMs);
     try {
-      const response = await fetch(baseUrl.replace(/\/$/, '') + path + (query ? '?' + query : ''), {
+      const response = await fetch(baseUrl.replace(/\\/$/, '') + path + (query ? '?' + query : ''), {
         method: 'GET',
         headers: { Accept: 'application/json' },
         signal: controller.signal
