@@ -95,6 +95,29 @@ def test_provider_receives_preceding_then_current_local_date():
     ]
 
 
+
+def test_dst_fall_back_uses_25_hour_local_day_without_24_hour_arithmetic():
+    provider = ControlledProvider({
+        date(2026, 10, 31): SunriseDayEvents(
+            datetime(2026, 10, 31, 11, 15, tzinfo=UTC),
+            datetime(2026, 10, 31, 22, 0, tzinfo=UTC),
+            datetime(2026, 11, 1, 11, 16, tzinfo=UTC),
+        ),
+        date(2026, 11, 1): SunriseDayEvents(
+            datetime(2026, 11, 1, 11, 16, tzinfo=UTC),
+            datetime(2026, 11, 1, 22, 30, tzinfo=UTC),
+            datetime(2026, 11, 2, 12, 17, tzinfo=UTC),
+        ),
+    })
+    result = resolve_panchang_day(
+        instant_utc=datetime(2026, 11, 1, 16, 0, tzinfo=UTC),
+        latitude_deg=40.7128,
+        longitude_deg=-74.006,
+        timezone_name="America/New_York",
+        astronomy_provider=provider,
+    )
+    assert result.panchang_date == date(2026, 11, 1)
+
 def test_utc_local_date_rollover_uses_local_civil_date():
     provider = ControlledProvider({
         date(2026, 12, 18): SunriseDayEvents(
