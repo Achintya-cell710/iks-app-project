@@ -1,7 +1,7 @@
 # Astronomy Provider Foundation
 
 **Project:** KalaDrishti IKS App  
-**Status:** Provider implementation draft with preliminary ephemeris cross-checks and sunrise orchestration tests; calculation conventions pending final IKS research approval  
+**Status:** Local v1 upper-limb apparent sunrise convention approved by project lead on 2026-12-22; provider validation and ephemeris provenance gates remain open  
 **Implementation branch:** feature/backend-astronomy-provider-foundation  
 **API contract:** v1 remains unchanged
 
@@ -16,7 +16,7 @@ The project lead approved these choices for implementation planning:
 | Position origin | Geocentric | Planning choice |
 | Position type | Apparent | Planning choice |
 | Ayanamsha | Lahiri / IAE 1985 candidate | **Not approved; Ziyan's research review required** |
-| Sunrise | Skyfield event search with solar-centre altitude threshold of -0.8333 degrees | Planning choice; edge-case and reference validation pending |
+| Sunrise | Standard upper-limb apparent sunrise: solar-centre altitude threshold -0.8333333333333334 degrees (approximately 50 arcminutes below geometric horizon) | **Approved for local v1 by project lead on 2026-12-22**; real-kernel and independent reference validation still required |
 | Initial date range | 1849–2150, subject to actual DE440s coverage and validation | Proposed, not a promise of supported API range |
 
 This record does not approve authoritative Panchang calculations or permit the API to return live Panchang values.
@@ -61,12 +61,19 @@ sunrise occurring on local Gregorian date D and the sunrise on local date
 D + 1. The Panchang day is the half-open interval
 [sunrise(D), sunrise(D + 1)).
 
-The proposed -0.8333-degree solar-centre altitude threshold approximates
-standard apparent sunrise (solar radius plus average refraction). It is a
-calculation convention, not a claim about observed local horizon conditions.
-Elevation, terrain/horizon obstruction, atmospheric variability, polar
-no-sunrise/no-sunset cases and timezone database behavior need explicit
-handling and reference tests before production use.
+The approved local v1 convention uses the Sun's apparent upper limb, represented
+by a solar-centre altitude threshold of -0.8333333333333334 degrees (about
+50 arcminutes: approximately 34 arcminutes of average horizon refraction plus
+16 arcminutes of solar semidiameter). It is a standardized astronomical
+calculation convention, not a claim about observed local horizon conditions
+or a universal convention followed by every Indian Panchang tradition.
+
+V1 assumes a sea-level observer, no elevation correction, and a flat,
+unobstructed horizon. It does not model local terrain, buildings, variable
+atmospheric refraction, or observer elevation. Missing sunrise or sunset,
+polar no-event cases, unsupported dates, and invalid chronology remain
+fail-closed. The selected sunrise's local Gregorian date labels the Panchang
+day, and the interval is [sunrise, next sunrise) in UTC instants.
 
 ## 5. Skyfield implementation requirements
 
@@ -97,16 +104,22 @@ validation. Before enabling it in the API:
 
 ## 6. Validation gates before live API integration
 
-1. Ziyan confirms or revises the Lahiri/IAE 1985 candidate and supplies
-   authoritative terminology/reference evidence.
-2. The project lead approves a versioned calculation profile.
-3. Provider tests cover known Sun/Moon positions and sunrise events against
+1. The local v1 sunrise convention is approved by the project lead; the
+   separate sidereal/ayanamsha convention remains unapproved and requires
+   research approval before Nakshatra/Yoga and other sidereal outputs.
+2. Verify the DE440s kernel's authoritative provenance and checksum, and pin
+   reproducible Skyfield/dependency versions.
+3. Run real-kernel sunrise tests for Pune, DST spring-forward and fall-back,
+   and polar no-event cases; archive the actual run evidence.
+4. Compare sunrise/sunset against independent references at multiple dates
+   and locations using matching event definitions and documented tolerances.
+5. Provider tests cover known Sun/Moon positions and sunrise events against
    selected, archived references with documented tolerances.
-4. Domain tests cover Tithi, Nakshatra, Yoga and Karana boundaries, including
+6. Domain tests cover Tithi, Nakshatra, Yoga and Karana boundaries, including
    Karana positions 1, 2, 57, 58, 59 and 60.
-5. Panchang service tests verify Current and Udaya independently and enforce
+7. Panchang service tests verify Current and Udaya independently and enforce
    at within [sunrise, next_sunrise).
-6. IMD fixtures are archived with edition, station/location, timezone,
+8. IMD fixtures are archived with edition, station/location, timezone,
    source page and expected precision before they are treated as acceptance
    tests.
 
@@ -602,3 +615,34 @@ process must pin and verify an authoritative checksum and record the
 kernel's embedded target and coverage metadata. The locally observed hash
 must not be promoted to an official expected checksum without independent
 verification.
+
+
+## 15. Local v1 sunrise convention approval (2026-12-22)
+
+The project lead explicitly approved the following local v1 sunrise
+convention on 2026-12-22:
+
+- **Definition:** standard apparent upper-limb sunrise, represented by the
+  Sun's apparent centre at -0.8333333333333334 degrees altitude.
+- **Rationale:** approximately 34 arcminutes of average atmospheric horizon
+  refraction plus 16 arcminutes of solar semidiameter (50 arcminutes total).
+- **Observer assumptions:** sea level; no elevation correction; flat,
+  unobstructed horizon; no terrain/building obstruction model.
+- **Location/time:** WGS84 latitude and longitude with an explicit IANA
+  timezone; independently constructed local civil-date windows.
+- **Day assignment:** the local Gregorian date on which the selected sunrise
+  occurs; the active Panchang day is [sunrise, next sunrise).
+- **Failure policy:** missing sunrise/sunset, polar no-event, unsupported
+  ephemeris coverage, invalid chronology, or ambiguous interval fails closed.
+
+This approval applies to the app's location-specific local v1 convention.
+It does not claim that all Indian Panchang traditions use the same definition.
+It does not approve an ayanamsha, sidereal conversion, month system, festival
+rules, or successful API activation.
+
+Before production activation, the project must still complete real-kernel
+sunrise tests, independent sunrise/sunset reference comparisons, authoritative
+DE440s provenance/checksum verification, reproducible dependency pinning,
+and tests confirming that the approved configuration is the one actually
+used. The API remains fail-closed until those validation gates and the
+remaining calculation-profile decisions are complete.
