@@ -1,7 +1,7 @@
 # Astronomy Provider Foundation
 
 **Project:** KalaDrishti IKS App  
-**Status:** Provider implementation draft with initial two-date sunrise comparison; calculation conventions pending final IKS research approval  
+**Status:** Provider implementation draft with preliminary ephemeris cross-checks and sunrise orchestration tests; calculation conventions pending final IKS research approval  
 **Implementation branch:** feature/backend-astronomy-provider-foundation  
 **API contract:** v1 remains unchanged
 
@@ -540,7 +540,7 @@ From `backend/` in PowerShell:
 
 ```powershell
 $env:IKS_DE440S_PATH = (Resolve-Path "data/ephemeris/de440s.bsp").Path
-pytest -q tests/test_horizons_reference.py
+python -m pytest -q tests/test_horizons_reference.py
 ```
 
 The test loads only the local kernel and does not download ephemeris data.
@@ -572,3 +572,33 @@ data becomes available.
 These tests do not approve Lahiri/IAE 1985, any sidereal conversion,
 the versioned Panchang convention profile, or live API integration. The
 Panchang endpoint remains fail-closed.
+
+
+### Provider boundary hardening
+
+The provider-neutral dataclasses now enforce the invariants stated in their
+docstrings: UTC-aware zero-offset datetimes, finite tropical longitudes in
+[0, 360), and strictly ordered sunrise, sunset and next-sunrise events.
+The Skyfield adapter no longer converts every unexpected calculation
+exception into an ephemeris-coverage error; unexpected defects remain
+visible with their original exception type and traceback.
+
+The sunrise provider tests use a controlled event-search double to exercise
+local-date windows, UTC date rollover, a daylight-saving transition,
+coordinate/timezone validation, no-event propagation and the configured
+-0.8333333333333334-degree horizon threshold. These tests validate provider
+orchestration and input handling, not the physical accuracy of Skyfield's
+solar-event search. A real-kernel sunrise regression suite and polar-region
+reference comparisons remain outstanding.
+
+### Kernel provenance gate
+
+The adapter currently loads a local file named `de440s.bsp`; filename
+validation is not cryptographic identity verification. No official,
+independently verified DE440s checksum or signed provenance manifest is
+committed in this change. Do not treat the filename check as proof that the
+kernel is authentic or uncorrupted. Before production use, the deployment
+process must pin and verify an authoritative checksum and record the
+kernel's embedded target and coverage metadata. The locally observed hash
+must not be promoted to an official expected checksum without independent
+verification.
