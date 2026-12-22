@@ -95,7 +95,7 @@ def test_sunrise_day_handles_dst_length_local_day(monkeypatch) -> None:
     result = provider.sunrise_day(date(2026, 3, 8), 40.7128, -74.006, "America/New_York")
 
     assert result.sunrise_utc < result.sunset_utc < result.next_sunrise_utc
-    assert (calls[0][1].utcoffset().total_seconds() - calls[0][0].utcoffset().total_seconds()) == 0
+    assert (calls[0][1].utcoffset().total_seconds() - calls[0][0].utcoffset().total_seconds()) == -3600
     assert calls[0][0].isoformat() == "2026-03-08T00:00:00-05:00"
     assert calls[0][1].isoformat() == "2026-03-09T00:00:00-04:00"
 
