@@ -9,9 +9,11 @@ import math
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import APIRouter, Depends, Query, Request
+from fastapi import APIRouter, Query, Request
 
 from app.astronomy.provider import AstronomyProvider
+from app.astronomy.errors import AstronomyProviderError
+from app.astronomy.sunrise_day_resolver import SunriseDayResolutionError
 from app.astronomy.skyfield_provider import SkyfieldAstronomyProvider
 from app.astronomy.sunrise_day_resolver import resolve_panchang_day
 from app.calculations.tithi import tithi_index
@@ -93,7 +95,7 @@ def get_current_panchang(
     timezone_name: str = Query(..., alias="timezone", min_length=1, max_length=64),
     at: str = Query(..., description="ISO-8601 instant with explicit UTC offset."),
     profile_id: str | None = Query(default=None),
-    provider: AstronomyProvider = Depends(get_astronomy_provider),
+    request: Request,
 ) -> PanchangResponse:
     """Return sunrise-day assignment and tropical-longitude Tithi values."""
     if not math.isfinite(latitude) or not math.isfinite(longitude):
@@ -102,6 +104,7 @@ def get_current_panchang(
         raise APIError(404, "UNKNOWN_PROFILE", "The requested convention profile does not exist.",
                        {"profile_id": profile_id})
     instant_utc, zone = _parse_instant(at, timezone_name)
+    provider = get_astronomy_provider(request)
     try:
         resolved = resolve_panchang_day(
             instant_utc=instant_utc, latitude_deg=latitude,
@@ -112,7 +115,7 @@ def get_current_panchang(
         sunrise_positions = provider.apparent_geocentric_ecliptic_longitudes(resolved.sunrise_utc)
     except APIError:
         raise
-    except Exception as exc:
+    except (AstronomyProviderError, SunriseDayResolutionError, ValueError, OSError) as exc:
         # Provider-specific exceptions are intentionally not exposed to clients.
         raise APIError(503, "ASTRONOMY_CALCULATION_UNAVAILABLE",
                        "Required sunrise or ephemeris data is unavailable for this request.") from exc
