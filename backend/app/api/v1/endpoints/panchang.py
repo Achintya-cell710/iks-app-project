@@ -6,6 +6,7 @@ unavailable until their conventions are separately approved.
 """
 from datetime import date, datetime, timezone
 import math
+import re
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -51,7 +52,8 @@ def get_astronomy_provider(request: Request) -> AstronomyProvider:
                        "No local ephemeris kernel is configured.")
     try:
         provider = SkyfieldAstronomyProvider.from_file(Path(path))
-    except (FileNotFoundError, ImportError, ValueError, OSError) as exc:
+    except Exception as exc:
+        # Keep implementation details out of the public API error envelope.
         raise APIError(503, "ASTRONOMY_PROVIDER_UNAVAILABLE",
                        "The configured local ephemeris provider could not be loaded.") from exc
     request.app.state.astronomy_provider = provider
@@ -63,10 +65,15 @@ def _parse_instant(at: str, timezone_name: str) -> tuple[datetime, ZoneInfo]:
         zone = ZoneInfo(timezone_name)
     except (ZoneInfoNotFoundError, ValueError) as exc:
         raise APIError(400, "INVALID_TIME_ZONE", "The supplied timezone is not a valid IANA timezone.") from exc
+    # Accept the RFC3339 profile used by the API: full date/time, seconds,
+    # optional fractional seconds, and an explicit Z or ±HH:MM offset.
+    if not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|[+-]\\d{2}:\\d{2})", at):
+        raise APIError(400, "INVALID_TIMESTAMP",
+                       "at must be an RFC3339 timestamp with seconds and an explicit UTC offset.")
     try:
-        instant = datetime.fromisoformat(at.replace("Z", "+00:00"))
+        instant = datetime.fromisoformat(at[:-1] + "+00:00" if at.endswith("Z") else at)
     except ValueError as exc:
-        raise APIError(400, "INVALID_TIMESTAMP", "at must be an ISO-8601 timestamp with an explicit UTC offset.") from exc
+        raise APIError(400, "INVALID_TIMESTAMP", "at must be a valid RFC3339 timestamp.") from exc
     if instant.tzinfo is None or instant.utcoffset() is None:
         raise APIError(400, "INVALID_TIMESTAMP", "at must include an explicit UTC offset.")
     if instant.utcoffset() != instant.astimezone(zone).utcoffset():
@@ -115,8 +122,8 @@ def get_current_panchang(
         sunrise_positions = provider.apparent_geocentric_ecliptic_longitudes(resolved.sunrise_utc)
     except APIError:
         raise
-    except (AstronomyProviderError, SunriseDayResolutionError, ValueError, OSError) as exc:
-        # Provider-specific exceptions are intentionally not exposed to clients.
+    except Exception as exc:
+        # Fail closed for provider and calculation failures; never leak internals.
         raise APIError(503, "ASTRONOMY_CALCULATION_UNAVAILABLE",
                        "Required sunrise or ephemeris data is unavailable for this request.") from exc
 
