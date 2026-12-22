@@ -90,6 +90,7 @@ def _tithi(longitudes, at: datetime) -> LimbValue:
     503: {"description": "Local ephemeris or solar events unavailable"},
 }, summary="Resolve the current sunrise-based Panchang day")
 def get_current_panchang(
+    request: Request,
     latitude: float = Query(..., ge=-90, le=90),
     longitude: float = Query(..., ge=-180, le=180),
     timezone_name: str = Query(..., alias="timezone", min_length=1, max_length=64),
