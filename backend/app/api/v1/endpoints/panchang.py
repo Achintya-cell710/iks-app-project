@@ -95,7 +95,6 @@ def get_current_panchang(
     timezone_name: str = Query(..., alias="timezone", min_length=1, max_length=64),
     at: str = Query(..., description="ISO-8601 instant with explicit UTC offset."),
     profile_id: str | None = Query(default=None),
-    request: Request,
 ) -> PanchangResponse:
     """Return sunrise-day assignment and tropical-longitude Tithi values."""
     if not math.isfinite(latitude) or not math.isfinite(longitude):
