@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/android-capacitor-apk
+      - fix/android-react-entry-api
     paths:
       - "frontend/**"
       - ".github/workflows/android-apk.yml"
