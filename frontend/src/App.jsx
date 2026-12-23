@@ -114,28 +114,6 @@ function LocationDialog({ value, onClose, onSave }) {
   return <div className="location-dialog-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><form className="location-dialog" onSubmit={submit} aria-labelledby="location-title"><button type="button" className="dialog-close" onClick={onClose} aria-label="Close location settings">×</button><h2 id="location-title">Your location</h2><p>Enter coordinates and an IANA timezone. The app will not infer a timezone from coordinates.</p><label>Location name<input value={label} onChange={e=>setLabel(e.target.value)} /></label><div className="location-coordinate-grid"><label>Latitude<input type="number" step="any" value={lat} onChange={e=>setLat(e.target.value)} required/></label><label>Longitude<input type="number" step="any" value={lon} onChange={e=>setLon(e.target.value)} required/></label></div><label>IANA timezone<input value={timezone} onChange={e=>setTimezone(e.target.value)} placeholder="Asia/Kolkata" required/></label>{error&&<p role="alert" className="panchang-error-code">{error}</p>}<div className="location-dialog-actions"><button type="button" onClick={onClose}>Cancel</button><button type="submit">Save location</button></div></form></div>;
 }
 
-function WelcomeIntro({ onFinish }) {
-  useEffect(() => {
-    const timer = window.setTimeout(onFinish, 2400);
-    return () => window.clearTimeout(timer);
-  }, [onFinish]);
-  return <div className="welcome-intro" role="presentation" onClick={onFinish}>
-    <div className="welcome-stars" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div>
-    <div className="welcome-eye-wrap" aria-hidden="true">
-      <svg className="welcome-eye" viewBox="0 0 240 140">
-        <path className="welcome-eye-outline" d="M12 70 Q120 -24 228 70 Q120 164 12 70Z"/>
-        <circle className="welcome-iris" cx="120" cy="70" r="34"/>
-        <circle className="welcome-pupil" cx="120" cy="70" r="13"/>
-        <path className="welcome-glint" d="M108 56 Q116 48 126 54"/>
-      </svg>
-      <span className="welcome-eye-ray"/>
-    </div>
-    <div className="welcome-wordmark" lang="sa">कालदृष्टि</div>
-    <div className="welcome-caption">A moment beyond time</div>
-    <div className="welcome-skip">Tap to enter</div>
-  </div>;
-}
-
 export default function App() {
   const [active,setActive]=useState("today");
   const [showWelcome,setShowWelcome]=useState(true);
@@ -144,7 +122,7 @@ export default function App() {
   const [showLocation,setShowLocation]=useState(false);
   const [panchang,setPanchang]=useState(initialPanchang);
   const [refresh,setRefresh]=useState(0);
-  useEffect(()=>{const controller=new AbortController();setPanchang({status:"loading",data:null,error:null,message:"Checking Panchang availability…"});getPanchangForNow({location,timezone:location?.timezone,signal:controller.signal}).then(data=>setPanchang({status:"success",data,error:null,message:data.warnings?.length ? "Panchang loaded with calculation limitations noted below." : "Panchang loaded."})).catch(error=>{if(error.name==="AbortError")return;const detail=error instanceof PanchangApiError?{code:error.code,status:error.status,details:error.details}:{code:"API_ERROR",status:null};setPanchang({status:detail.code==="PANCHANG_DATE_UNAVAILABLE"||detail.code==="CONVENTION_NOT_APPROVED"?"unavailable":"configuration",data:null,error:detail,message:error.message});});return()=>controller.abort();},[location,refresh]);
+  useEffect(()=>{\n    const splash=document.getElementById("kd-boot-welcome");\n    const dismiss=()=>{ if(splash){ splash.style.opacity="0"; splash.style.transition="opacity 180ms ease"; window.setTimeout(()=>splash.remove(),190); } };\n    const timer=window.setTimeout(dismiss,2400);\n    splash?.addEventListener("click",dismiss,{once:true});\n    return ()=>{ window.clearTimeout(timer); splash?.removeEventListener("click",dismiss); };\n  },[]);\n  useEffect(()=>{const controller=new AbortController();setPanchang({status:"loading",data:null,error:null,message:"Checking Panchang availability…"});getPanchangForNow({location,timezone:location?.timezone,signal:controller.signal}).then(data=>setPanchang({status:"success",data,error:null,message:data.warnings?.length ? "Panchang loaded with calculation limitations noted below." : "Panchang loaded."})).catch(error=>{if(error.name==="AbortError")return;const detail=error instanceof PanchangApiError?{code:error.code,status:error.status,details:error.details}:{code:"API_ERROR",status:null};setPanchang({status:detail.code==="PANCHANG_DATE_UNAVAILABLE"||detail.code==="CONVENTION_NOT_APPROVED"?"unavailable":"configuration",data:null,error:detail,message:error.message});});return()=>controller.abort();},[location,refresh]);
   function saveLocation(next){localStorage.setItem("kd-loc",JSON.stringify(next));setLocation(next);setShowLocation(false);}
-  return <main className="app-preview"><div className="app-screen" key={active}>{active==="today"&&<TodayScreen location={location} panchang={panchang} retry={()=>setRefresh(x=>x+1)} openLocation={()=>setShowLocation(true)} />}{active==="sky"&&<SkyScreen/>}{active==="cal"&&<CalendarScreen/>}{active==="grahas"&&<GrahasScreen/>}{active==="eras"&&<ErasScreen/>}{active==="learn"&&<LearnScreen/>}</div><nav className="react-navigation" aria-label="Main navigation">{sections.map(([id,icon,label])=><button key={id} type="button" className={active===id?"active":""} aria-current={active===id?"page":undefined} onClick={()=>setActive(id)}><span aria-hidden="true">{icon}</span>{label}</button>)}</nav>{showWelcome&&<WelcomeIntro onFinish={finishWelcome}/>}{showLocation&&<LocationDialog value={location} onClose={()=>setShowLocation(false)} onSave={saveLocation}/>}</main>;
+  return <main className="app-preview"><div className="app-screen" key={active}>{active==="today"&&<TodayScreen location={location} panchang={panchang} retry={()=>setRefresh(x=>x+1)} openLocation={()=>setShowLocation(true)} />}{active==="sky"&&<SkyScreen/>}{active==="cal"&&<CalendarScreen/>}{active==="grahas"&&<GrahasScreen/>}{active==="eras"&&<ErasScreen/>}{active==="learn"&&<LearnScreen/>}</div><nav className="react-navigation" aria-label="Main navigation">{sections.map(([id,icon,label])=><button key={id} type="button" className={active===id?"active":""} aria-current={active===id?"page":undefined} onClick={()=>setActive(id)}><span aria-hidden="true">{icon}</span>{label}</button>)}</nav>{showLocation&&<LocationDialog value={location} onClose={()=>setShowLocation(false)} onSave={saveLocation}/>}</main>;
 }
