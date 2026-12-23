@@ -101,12 +101,12 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 #splash p{animation-delay:.78s}
 .splash-kicker{font-size:10px;letter-spacing:.24em;color:var(--gold);opacity:.8;margin-top:10px;animation:word-arrive .8s .95s both}
 @keyframes arrival-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}35%{opacity:1}100%{opacity:.25;transform:translate(-50%,-50%) scale(1.08)}}
-@keyframes eye-arrive{0%{opacity:0;transform:scale(.72);filter:blur(8px) drop-shadow(0 0 0 transparent)}55%{opacity:1;filter:blur(0) drop-shadow(0 0 24px rgba(179,136,255,.9))}100%{transform:scale(1);filter:drop-shadow(0 0 12px rgba(179,136,255,.5))}}
+@keyframes eye-arrive{0%{opacity:0;transform:scale(.78)}55%{opacity:1;transform:scale(1.025)}100%{opacity:1;transform:scale(1)}}
 @keyframes orbit-arrive{to{transform:rotate(360deg)}}
 @keyframes word-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#splash:before,#splash:after,#splash .eye,#splash .dv,#splash h1,#splash p,.splash-kicker{animation:none!important;opacity:1;transform:none;filter:none}}
 .eye{animation:pulse 3s ease-in-out infinite}
-@keyframes pulse{50%{filter:drop-shadow(0 0 18px var(--saf))}}
+@keyframes pulse{50%{opacity:.88}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .nav button{font-size:10.5px}.tname{font-size:18px}
 .gl{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
@@ -123,7 +123,7 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 .gl .card.td{animation:glow 2s ease-in-out infinite;position:relative;z-index:1}
 .gl .card.td i{background:#10081c;box-shadow:none}
 .gl .card.td small{color:#2a1650;font-weight:600}
-@keyframes glow{50%{filter:brightness(1.3) saturate(1.2)}}
+@keyframes glow{50%{opacity:.88}}
 .hora{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;position:relative}
 .hora div{flex:none;min-width:78px;text-align:center;border:1px solid var(--line);background:var(--glass);border-radius:14px;padding:9px 6px;font-size:11px;color:var(--mut)}
 .hora div b{display:block;font-size:13px;font-weight:600;color:var(--txt);margin-top:3px}
@@ -729,6 +729,24 @@ const splashTimer=setTimeout(go,reducedMotion?900:2600);
   document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)start();else stop()});
   if(motionQuery&&motionQuery.addEventListener)motionQuery.addEventListener('change',e=>{if(e.matches){stop();x.clearRect(0,0,W,H)}else start()});
   start();
+})();
+
+// Pause decorative SVG motion when its section is off-screen or the tab is hidden.
+// This avoids spending frames on the planetary and calendar wheels users cannot see.
+(function(){
+  const svgs=[...document.querySelectorAll('#orb,#mnd')].filter(s=>typeof s.pauseAnimations==='function');
+  if(!svgs.length)return;
+  const pause=()=>svgs.forEach(s=>s.pauseAnimations());
+  const resume=()=>svgs.forEach(s=>s.unpauseAnimations());
+  let inView=false;
+  const sync=()=>{if(document.hidden||!inView)pause();else resume()};
+  const observer=new IntersectionObserver(entries=>{
+    inView=entries.some(entry=>entry.isIntersecting);
+    sync();
+  },{root:document.querySelector('main'),threshold:0.05});
+  svgs.forEach(s=>observer.observe(s));
+  document.addEventListener('visibilitychange',sync);
+  sync();
 })();
 
 const GR=[['रविवार','Ravivara','Surya, the Sun','#FFC93C'],['सोमवार','Somavara','Chandra, the Moon','#F4E3B0'],['मंगलवार','Mangalavara','Mangala, Mars','#FF6B6B'],['बुधवार','Budhavara','Budha, Mercury','#6EE7A8'],['गुरुवार','Guruvara','Guru, Jupiter','#FFB347'],['शुक्रवार','Shukravara','Shukra, Venus','#E8E4FF'],['शनिवार','Shanivara','Shani, Saturn','#8FA8FF']];
