@@ -1,0 +1,8 @@
+{
+  "appId": "in.kaladrishti.app",
+  "appName": "KalaDrishti",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

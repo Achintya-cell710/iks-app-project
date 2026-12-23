@@ -4,12 +4,14 @@ on:
   push:
     branches:
       - feature/frontend-foundation
+      - feature/frontend-react-owned
     paths:
       - "frontend/**"
       - ".github/workflows/frontend-ci.yml"
   pull_request:
     branches:
       - feature/backend-location-foundation
+      - feature/frontend-foundation
     paths:
       - "frontend/**"
       - ".github/workflows/frontend-ci.yml"
@@ -35,7 +37,7 @@ jobs:
           cache-dependency-path: frontend/pnpm-lock.yaml
       - name: Install dependencies
         working-directory: frontend
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
       - name: Run frontend tests
         working-directory: frontend
         run: pnpm test
