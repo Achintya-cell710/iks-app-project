@@ -39,3 +39,5 @@ jobs:
 
       - name: Run backend tests
         run: python -m pytest -q
+      - name: Build backend container image
+        run: docker build --tag kaladrishti-api:test --file Dockerfile .
