@@ -61,7 +61,7 @@ jobs:
         working-directory: frontend
         run: |
           rm -rf node_modules
-          npm install --no-save --package-lock=false @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8
+          npm install --no-save --package-lock=false @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/geolocation@^8
 
       - name: Generate Android project
         working-directory: frontend
