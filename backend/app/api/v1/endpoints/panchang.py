@@ -18,6 +18,7 @@ from app.astronomy.sunrise_day_resolver import SunriseDayResolutionError
 from app.astronomy.skyfield_provider import SkyfieldAstronomyProvider
 from app.astronomy.sunrise_day_resolver import resolve_panchang_day
 from app.calculations.tithi import tithi_index
+from app.calculations.sidereal import nakshatra_index, yoga_index
 from app.core.errors import APIError
 from app.schemas.panchang import (
     ConventionListResponse, ConventionData, CurrentValues, LimbValue,
@@ -130,16 +131,22 @@ def get_current_panchang(
     vara_index = (resolved.panchang_date.weekday() + 1) % 7
     vara = VaraValue(index=vara_index, name=VARA_NAMES[vara_index])
     current = CurrentValues(as_of=instant_utc, tithi=_tithi(current_positions, instant_utc),
-                            vara=vara, nakshatra=None, yoga=None, karana=None)
+                            vara=vara,
+                            nakshatra=nakshatra_index(current_positions.moon_longitude_deg, instant_utc),
+                            yoga=yoga_index(current_positions.sun_longitude_deg, current_positions.moon_longitude_deg, instant_utc),
+                            karana=None)
     udaya = UdayaValues(at=resolved.sunrise_utc,
                         tithi=_tithi(sunrise_positions, resolved.sunrise_utc),
-                        vara=vara, nakshatra=None, yoga=None, karana=None)
+                        vara=vara,
+                        nakshatra=nakshatra_index(sunrise_positions.moon_longitude_deg, resolved.sunrise_utc),
+                        yoga=yoga_index(sunrise_positions.sun_longitude_deg, sunrise_positions.moon_longitude_deg, resolved.sunrise_utc),
+                        karana=None)
     return PanchangResponse(
         date=resolved.panchang_date, timezone=timezone_name,
         location=LocationData(latitude=latitude, longitude=longitude),
         convention=ConventionData(
-            profile_id="local-v1-sunrise-only", status="unapproved",
-            ephemeris="de440s", ayanamsha=None,
+            profile_id="local-v1-lahiri", status="draft",
+            ephemeris="de440s", ayanamsha="Lahiri (Chitrapaksha)",
             daily_assignment="local apparent upper-limb sunrise; [sunrise, next_sunrise)",
             month_system=None,
         ),
@@ -149,12 +156,12 @@ def get_current_panchang(
                                  source="Skyfield DE440s; local v1 sunrise convention"),
         current=current, udaya=udaya, transitions=[],
         warnings=[
-            WarningItem(code="SIDEREAL_CONVENTION_PENDING",
-                        message="Nakshatra and Yoga are unavailable until an ayanamsha and sidereal convention are approved."),
+            WarningItem(code="SIDEREAL_LAHIRI_V1",
+                        message="Nakshatra and Yoga use the approved Lahiri (Chitrapaksha) sidereal convention; independent reference validation remains in progress."),
             WarningItem(code="KARANA_NAMING_PENDING",
                         message="Karana is unavailable until the traditional naming sequence is verified and approved."),
             WarningItem(code="PARTIAL_CONVENTION",
-                        message="This response applies the approved local sunrise convention only; it is not a fully approved Panchang profile."),
+                        message="Lahiri sidereal Nakshatra and Yoga are enabled; Karana naming and the complete Panchang profile remain pending validation."),
         ],
     )
 
