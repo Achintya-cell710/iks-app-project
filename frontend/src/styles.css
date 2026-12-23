@@ -9,7 +9,7 @@ body,
 body {
   min-width: 320px;
   overflow: hidden;
-  background: #090817;
+  background: #060918;
 }
 
 .app-preview {
@@ -53,7 +53,7 @@ body {
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #a99bc9;
+  color: #aab3d0;
   font-size: 10px;
   cursor: pointer;
 }
@@ -64,8 +64,8 @@ body {
 }
 
 .react-navigation button.active {
-  background: rgb(179 136 255 / 14%);
-  color: #f4eeff;
+  background: rgb(227 176 75 / 14%);
+  color: #eef1ff;
 }
 
 .react-navigation button.active span {
@@ -73,7 +73,7 @@ body {
 }
 
 .react-navigation button:focus-visible {
-  outline: 2px solid #3df5a0;
+  outline: 2px solid #7b9bb8;
   outline-offset: 2px;
 }
 
@@ -90,8 +90,8 @@ body {
   margin: 0 auto;
   padding: 26px 40px 100px;
   overflow-y: auto;
-  color: #f4eeff;
-  background: radial-gradient(120% 60% at 50% 0, rgb(179 136 255 / 13%), transparent 60%), #0a0612;
+  color: #eef1ff;
+  background: radial-gradient(120% 60% at 50% 0, rgb(227 176 75 / 13%), transparent 60%), #060918;
   font-family: "Outfit", "DM Sans", system-ui, sans-serif;
 }
 
@@ -110,7 +110,7 @@ body {
 
 .today-date,
 .regional-date-note {
-  color: #a99bc9;
+  color: #aab3d0;
   font-size: 12px;
 }
 
@@ -133,7 +133,7 @@ body {
 .location-button:focus-visible,
 .current-tithi:focus-visible,
 .today-fact:focus-visible {
-  outline: 2px solid #3df5a0;
+  outline: 2px solid #7b9bb8;
   outline-offset: 3px;
 }
 
@@ -170,7 +170,7 @@ body {
   border: 1px solid rgb(255 201 60 / 35%);
 }
 
-.moon-placeholder { width: 132px; height: 132px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6e0, #ffc93c 58%, #7c5a28); box-shadow: 0 0 36px rgb(179 136 255 / 42%); }
+.moon-placeholder { width: 132px; height: 132px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff6e0, #ffc93c 58%, #7c5a28); box-shadow: 0 0 36px rgb(227 176 75 / 42%); }
 
 .moon-orbit svg {
   position: relative;
@@ -186,7 +186,7 @@ body {
 
 .today-kicker {
   display: block;
-  color: #a99bc9;
+  color: #aab3d0;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .14em;
@@ -195,13 +195,13 @@ body {
 .current-tithi {
   display: block;
   margin-top: 6px;
-  color: #f4eeff;
+  color: #eef1ff;
   font: 700 clamp(18px, 2.5vw, 24px) "Unbounded", "DM Sans", sans-serif;
 }
 
 .tithi-info p {
   margin: 5px 0 0;
-  color: #a99bc9;
+  color: #aab3d0;
   font-size: 12px;
 }
 
@@ -217,8 +217,8 @@ body {
 .tithi-progress span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #b388ff, #ffc93c, #3df5a0);
-  box-shadow: 0 0 14px #b388ff;
+  background: linear-gradient(90deg, #e3b04b, #ffc93c, #7b9bb8);
+  box-shadow: 0 0 14px #e3b04b;
 }
 
 .tithi-info .udaya-label {
@@ -227,12 +227,12 @@ body {
 }
 .udaya-kicker { margin-top: 18px; }
 
-.panchang-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 14px 2px; padding: 12px 14px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 14px; background: rgb(255 255 255 / 4%); color: #a99bc9; font-size: 11px; line-height: 1.45; }
+.panchang-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 14px 2px; padding: 12px 14px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 14px; background: rgb(255 255 255 / 4%); color: #aab3d0; font-size: 11px; line-height: 1.45; }
 .panchang-status p { margin: 0; }
 .panchang-status-unavailable { border-color: rgb(255 201 60 / 28%); color: #e2c87f; }
 .panchang-status-error,.panchang-status-configuration { border-color: rgb(255 107 107 / 35%); color: #ffb8b8; }
 .panchang-error-code { opacity: .8; }
-.panchang-status button { margin-left: auto; padding: 6px 10px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 9px; background: rgb(255 255 255 / 5%); color: #f4eeff; cursor: pointer; }
+.panchang-status button { margin-left: auto; padding: 6px 10px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 9px; background: rgb(255 255 255 / 5%); color: #eef1ff; cursor: pointer; }
 
 .today-facts {
   display: grid;
@@ -251,7 +251,7 @@ body {
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 15px;
   background: rgb(255 255 255 / 5%);
-  color: #f4eeff;
+  color: #eef1ff;
   text-align: left;
 }
 
@@ -260,7 +260,7 @@ button.today-fact {
 }
 
 .today-fact span {
-  color: #a99bc9;
+  color: #aab3d0;
   font-size: 11px;
 }
 
@@ -270,22 +270,22 @@ button.today-fact {
 }
 
 .today-fact small {
-  color: #b388ff;
+  color: #e3b04b;
   font-size: 9px;
 }
 
 .today-disclaimer {
   margin: 16px 2px;
-  color: #a99bc9;
+  color: #aab3d0;
   font-size: 10px;
   line-height: 1.55;
 }
 
 .react-sky {
-  --saf: #b388ff;
+  --saf: #e3b04b;
   --gold: #ffc93c;
-  --cy: #3df5a0;
-  --mut: #a99bc9;
+  --cy: #7b9bb8;
+  --mut: #aab3d0;
   position: absolute;
   inset: 0;
   box-sizing: border-box;
@@ -293,8 +293,8 @@ button.today-fact {
   margin: 0 auto;
   padding: 38px 40px 110px;
   overflow-y: auto;
-  color: #f4eeff;
-  background: radial-gradient(120% 60% at 50% 0, rgb(179 136 255 / 13%), transparent 60%), #0a0612;
+  color: #eef1ff;
+  background: radial-gradient(120% 60% at 50% 0, rgb(227 176 75 / 13%), transparent 60%), #060918;
   font-family: "Outfit", "DM Sans", system-ui, sans-serif;
 }
 
@@ -307,14 +307,14 @@ button.today-fact {
 
 .react-sky>h1 {
   margin: 8px 0;
-  color: #f4eeff;
+  color: #eef1ff;
   font: 700 clamp(22px, 3vw, 30px) "Unbounded", "DM Sans", sans-serif;
 }
 
 .sky-intro {
   max-width: 660px;
   margin: 0 0 20px;
-  color: #a99bc9;
+  color: #aab3d0;
   font-size: 13px;
   line-height: 1.65;
 }
@@ -350,13 +350,13 @@ button.today-fact {
 }
 
 .react-nakshatra-wheel .seg.cur,.react-nakshatra-wheel .seg:focus {
-  fill: rgb(179 136 255 / 38%);
-  stroke: #b388ff;
-  filter: drop-shadow(0 0 6px #b388ff);
+  fill: rgb(227 176 75 / 38%);
+  stroke: #e3b04b;
+  filter: drop-shadow(0 0 6px #e3b04b);
 }
 
 .react-nakshatra-wheel .seg:focus { outline: none; }
-.react-nakshatra-wheel text { fill: #a99bc9; font-size: 8px; text-anchor: middle; font-family: "Outfit", sans-serif; }
+.react-nakshatra-wheel text { fill: #aab3d0; font-size: 8px; text-anchor: middle; font-family: "Outfit", sans-serif; }
 
 .react-calendar {
   position: absolute;
@@ -367,8 +367,8 @@ button.today-fact {
   margin: 0 auto;
   padding: 30px 40px 105px;
   overflow-y: auto;
-  color: #f4eeff;
-  background: radial-gradient(120% 60% at 50% 0, rgb(179 136 255 / 13%), transparent 60%), #0a0612;
+  color: #eef1ff;
+  background: radial-gradient(120% 60% at 50% 0, rgb(227 176 75 / 13%), transparent 60%), #060918;
   font-family: "Outfit", "DM Sans", system-ui, sans-serif;
 }
 
@@ -376,10 +376,10 @@ button.today-fact {
 .calendar-month h1 { margin: 0; font-size: 22px; }
 .calendar-month button { width: 40px; height: 40px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 12px; background: rgb(255 255 255 / 5%); color: inherit; font: inherit; font-size: 24px; cursor: pointer; }
 .calendar-weekdays,.calendar-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 6px; }
-.calendar-weekdays { margin-bottom: 6px; color: #a99bc9; font-size: 12px; text-align: center; }
+.calendar-weekdays { margin-bottom: 6px; color: #aab3d0; font-size: 12px; text-align: center; }
 .calendar-days button { position: relative; display: flex; min-width: 0; min-height: 48px; aspect-ratio: 1/.98; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 3px 1px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 12px; background: rgb(255 255 255 / 4%); color: inherit; font: inherit; cursor: pointer; }
-.calendar-days button span { color: #a99bc9; font-size: 10px; }
-.calendar-days button.today { border-color: #3df5a0; box-shadow: 0 0 10px rgb(61 245 160 / 32%); }
+.calendar-days button span { color: #aab3d0; font-size: 10px; }
+.calendar-days button.today { border-color: #7b9bb8; box-shadow: 0 0 10px rgb(61 245 160 / 32%); }
 .calendar-days button.e { background: rgb(61 245 160 / 11%); }
 .calendar-days button.p { background: rgb(255 201 60 / 12%); }
 .calendar-days button.a { background: rgb(139 123 255 / 14%); }
@@ -387,16 +387,16 @@ button.today-fact {
 .calendar-days button.festival.e { background: linear-gradient(135deg,rgb(255 120 183 / 20%) 0 50%,rgb(61 245 160 / 12%) 50%); }
 .calendar-days button.festival.p { background: linear-gradient(135deg,rgb(255 120 183 / 20%) 0 50%,rgb(255 201 60 / 13%) 50%); }
 .calendar-days button.festival.a { background: linear-gradient(135deg,rgb(255 120 183 / 20%) 0 50%,rgb(139 123 255 / 15%) 50%); }
-.calendar-days button.sel { outline: 1px solid #b388ff; outline-offset: -3px; }
+.calendar-days button.sel { outline: 1px solid #e3b04b; outline-offset: -3px; }
 .calendar-days button .festival-name { display: -webkit-box; max-width: 100%; overflow: hidden; color: #ffaad0; font-size: 8px; line-height: 1.05; text-align: center; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.calendar-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 2px; color: #a99bc9; font-size: 12px; }
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 2px; color: #aab3d0; font-size: 12px; }
 .calendar-legend span { display: inline-flex; align-items: center; }
 .calendar-legend i { width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; }
-.calendar-legend .ekadashi { background: #3df5a0; }.calendar-legend .purnima { background: #ffc93c; }.calendar-legend .amavasya { background: #8b7bff; }.calendar-legend .festival { background: #ff78b7; }
+.calendar-legend .ekadashi { background: #7b9bb8; }.calendar-legend .purnima { background: #ffc93c; }.calendar-legend .amavasya { background: #8b7bff; }.calendar-legend .festival { background: #ff78b7; }
 .calendar-details { display: grid; gap: 5px; padding: 16px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 16px; background: rgb(255 255 255 / 4%); }
-.calendar-details small { color: #a99bc9; }.calendar-details b { color: #f4eeff; }.calendar-details .tsub { color: #a99bc9; font-size: 13px; }
+.calendar-details small { color: #aab3d0; }.calendar-details b { color: #eef1ff; }.calendar-details .tsub { color: #aab3d0; font-size: 13px; }
 .calendar-details .festival-detail { color: #ffaad0; }
-.calendar-note { margin-top: 12px; color: #a99bc9; font-size: 12px; }
+.calendar-note { margin-top: 12px; color: #aab3d0; font-size: 12px; }
 .calendar-note strong { display: block; margin-bottom: 4px; color: #f2c879; }
 .prototype-badge { display: inline-block; margin-left: 8px; padding: 4px 8px; border: 1px solid rgb(242 200 121 / 35%); border-radius: 999px; color: #f2c879; font-size: 11px; font-weight: 600; vertical-align: middle; }
 
@@ -409,8 +409,8 @@ button.today-fact {
   margin: 0 auto;
   padding: 28px 40px 105px;
   overflow-y: auto;
-  color: #f4eeff;
-  background: radial-gradient(120% 60% at 50% 0, rgb(179 136 255 / 13%), transparent 60%), #0a0612;
+  color: #eef1ff;
+  background: radial-gradient(120% 60% at 50% 0, rgb(227 176 75 / 13%), transparent 60%), #060918;
   font-family: "Outfit", "DM Sans", system-ui, sans-serif;
 }
 
@@ -423,30 +423,30 @@ button.today-fact {
 .graha-day-card > i { width: 14px; height: 14px; flex: none; border-radius: 50%; background: var(--graha-color); box-shadow: 0 0 12px var(--graha-color); }
 .graha-day-card div { display: grid; min-width: 0; gap: 2px; }
 .graha-day-card strong { font-size: 14px; }
-.graha-day-card span { overflow: hidden; color: #a99bc9; font-size: 10px; text-overflow: ellipsis; }
+.graha-day-card span { overflow: hidden; color: #aab3d0; font-size: 10px; text-overflow: ellipsis; }
 .graha-day-card.current { border-color: white; background: var(--graha-color); box-shadow: 0 0 22px color-mix(in srgb,var(--graha-color) 70%,transparent); color: #10081c; }
 .graha-day-card.current span { color: #2a1650; font-weight: 600; }
 .graha-day-card.current > i { background: #10081c; box-shadow: none; }
 .graha-summary-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
 .graha-summary-card { display: grid; gap: 5px; min-width: 0; padding: 14px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 16px; background: rgb(255 255 255 / 4%); }
-.graha-summary-card small,.graha-summary-card span { color: #a99bc9; font-size: 12px; }
+.graha-summary-card small,.graha-summary-card span { color: #aab3d0; font-size: 12px; }
 .graha-summary-card strong { font-size: 15px; }
 .graha-summary-card span { overflow-wrap: anywhere; }
 .hora-periods { display: flex; gap: 8px; overflow-x: auto; padding: 12px 4px 16px; scroll-behavior: smooth; }
-.hora-period { display: grid; min-width: 90px; flex: none; justify-items: center; gap: 4px; padding: 10px 7px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 14px; background: rgb(255 255 255 / 4%); color: #a99bc9; font-size: 11px; text-align: center; }
+.hora-period { display: grid; min-width: 90px; flex: none; justify-items: center; gap: 4px; padding: 10px 7px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 14px; background: rgb(255 255 255 / 4%); color: #aab3d0; font-size: 11px; text-align: center; }
 .hora-period i { width: 8px; height: 8px; border-radius: 50%; background: var(--hora-color); }
-.hora-period strong { color: #f4eeff; font-size: 13px; }
+.hora-period strong { color: #eef1ff; font-size: 13px; }
 .hora-period span { font-size: 10px; white-space: nowrap; }
 .hora-period.current { border-color: white; background: var(--hora-color); box-shadow: 0 0 20px var(--hora-color); color: #10081c; }
 .hora-period.current strong { color: #10081c; }
 .hora-period.current i { background: #10081c; }
-.graha-note { margin: 10px 0; color: #a99bc9; font-size: 12px; line-height: 1.5; }
+.graha-note { margin: 10px 0; color: #aab3d0; font-size: 12px; line-height: 1.5; }
 
 .react-eras {
-  --saf: #b388ff;
+  --saf: #e3b04b;
   --gold: #ffc93c;
-  --cy: #3df5a0;
-  --mut: #a99bc9;
+  --cy: #7b9bb8;
+  --mut: #aab3d0;
   position: absolute;
   inset: 0;
   box-sizing: border-box;
@@ -455,21 +455,21 @@ button.today-fact {
   margin: 0 auto;
   padding: 28px 40px 105px;
   overflow-y: auto;
-  color: #f4eeff;
-  background: radial-gradient(120% 60% at 50% 0, rgb(179 136 255 / 13%), transparent 60%), #0a0612;
+  color: #eef1ff;
+  background: radial-gradient(120% 60% at 50% 0, rgb(227 176 75 / 13%), transparent 60%), #060918;
   font-family: "Outfit", "DM Sans", system-ui, sans-serif;
 }
 
-.react-eras h1 { margin: 0 0 8px; color: #f4eeff; font: 700 clamp(22px,3vw,30px) "Unbounded", "DM Sans", sans-serif; }
+.react-eras h1 { margin: 0 0 8px; color: #eef1ff; font: 700 clamp(22px,3vw,30px) "Unbounded", "DM Sans", sans-serif; }
 .eras-wheel { display: block; width: min(100%, 400px); max-height: 56vh; margin: 0 auto 12px; }
 .era-year-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
 .era-year-card { display: grid; gap: 4px; padding: 14px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 16px; background: rgb(255 255 255 / 4%); }
-.era-year-card small,.era-new-years>small { color: #a99bc9; font-size: 12px; }
-.era-year-card strong { color: #f4eeff; font-size: 19px; }
+.era-year-card small,.era-new-years>small { color: #aab3d0; font-size: 12px; }
+.era-year-card strong { color: #eef1ff; font-size: 19px; }
 .era-new-years { display: grid; gap: 10px; margin-top: 12px; padding: 15px; border: 1px solid rgb(255 255 255 / 10%); border-radius: 16px; background: rgb(255 255 255 / 4%); }
 .era-new-years div { display: flex; flex-wrap: wrap; gap: 7px; }
-.era-new-years span { padding: 6px 9px; border: 1px solid rgb(179 136 255 / 22%); border-radius: 999px; background: rgb(179 136 255 / 9%); color: #d9caff; font-size: 11px; }
-.era-note { margin: 12px 2px; color: #a99bc9; font-size: 12px; }
+.era-new-years span { padding: 6px 9px; border: 1px solid rgb(227 176 75 / 22%); border-radius: 999px; background: rgb(227 176 75 / 9%); color: #d9caff; font-size: 11px; }
+.era-note { margin: 12px 2px; color: #aab3d0; font-size: 12px; }
 
 .react-learn {
   position: absolute;
@@ -480,31 +480,31 @@ button.today-fact {
   margin: 0 auto;
   padding: 28px 40px 105px;
   overflow-y: auto;
-  color: #f4eeff;
-  background: radial-gradient(120% 60% at 50% 0, rgb(179 136 255 / 13%), transparent 60%), #0a0612;
+  color: #eef1ff;
+  background: radial-gradient(120% 60% at 50% 0, rgb(227 176 75 / 13%), transparent 60%), #060918;
   font-family: "Outfit", "DM Sans", system-ui, sans-serif;
 }
 
 .react-learn h1,.react-learn h2 { margin: 0 0 12px; font: 700 clamp(22px,3vw,30px) "Unbounded", "DM Sans", sans-serif; }
 .react-learn h2 { margin-top: 24px; font-size: 20px; }
-.tithi-lab { padding: 16px; border: 1px solid rgb(61 245 160 / 40%); border-radius: 20px; background: linear-gradient(160deg,rgb(61 245 160 / 9%),rgb(179 136 255 / 7%)); }
+.tithi-lab { padding: 16px; border: 1px solid rgb(61 245 160 / 40%); border-radius: 20px; background: linear-gradient(160deg,rgb(61 245 160 / 9%),rgb(227 176 75 / 7%)); }
 .tithi-lab p { margin: 0 0 8px; color: #d8ccf0; font-size: 13px; line-height: 1.55; }
 .tithi-model { display: block; width: 150px; height: 150px; margin: 0 auto; }
-.tithi-slider-label { display: block; margin: 8px 0 0; color: #a99bc9; font-size: 12px; }
-.tithi-lab input[type="range"] { width: 100%; margin: 8px 0; accent-color: #b388ff; }
+.tithi-slider-label { display: block; margin: 8px 0 0; color: #aab3d0; font-size: 12px; }
+.tithi-lab input[type="range"] { width: 100%; margin: 8px 0; accent-color: #e3b04b; }
 .tithi-output { margin-top: 4px; color: #ffc93c; font: 600 16px "Unbounded", "DM Sans", sans-serif; text-align: center; }
-.learn-note { margin: 12px 2px; color: #a99bc9; font-size: 12px; line-height: 1.5; }
+.learn-note { margin: 12px 2px; color: #aab3d0; font-size: 12px; line-height: 1.5; }
 .react-learn details { margin-bottom: 9px; padding: 12px 14px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 16px; background: rgb(255 255 255 / 4%); }
 .react-learn summary { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; list-style: none; cursor: pointer; }
 .react-learn summary::-webkit-details-marker { display: none; }
-.react-learn summary::after { color: #b388ff; font-size: 18px; line-height: 1; content: "+"; }
+.react-learn summary::after { color: #e3b04b; font-size: 18px; line-height: 1; content: "+"; }
 .react-learn details[open] summary::after { content: "−"; }
 .react-learn details p { max-width: 60ch; margin-top: 9px; color: #d8ccf0; font-size: 13px; line-height: 1.6; }
-.react-learn summary:focus-visible { outline: 2px solid #3df5a0; outline-offset: 3px; }
+.react-learn summary:focus-visible { outline: 2px solid #7b9bb8; outline-offset: 3px; }
 
 .wheel-hint {
   margin: 0 0 5px;
-  color: #a99bc9;
+  color: #aab3d0;
   font-size: 10px;
   text-align: center;
 }
@@ -519,7 +519,7 @@ button.today-fact {
 
 .sky-card h2 {
   margin: 7px 0 10px;
-  color: #f4eeff;
+  color: #eef1ff;
   font: 600 17px "Unbounded", "DM Sans", sans-serif;
 }
 
@@ -530,7 +530,7 @@ button.today-fact {
   line-height: 1.6;
 }
 
-.sky-card .nakshatra-meaning { margin-top: 10px; color: #a99bc9; }
+.sky-card .nakshatra-meaning { margin-top: 10px; color: #aab3d0; }
 .nakshatra-list { margin: 20px 0; }
 .nakshatra-list h2 { color: #ffc93c; font-size: 13px; }
 .nakshatra-list>div { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -546,12 +546,12 @@ button.today-fact {
 }
 
 .nakshatra-list button[aria-pressed="true"] {
-  border-color: #b388ff;
-  background: rgb(179 136 255 / 22%);
+  border-color: #e3b04b;
+  background: rgb(227 176 75 / 22%);
   color: #fff;
 }
 
-.nakshatra-list button:focus-visible { outline: 2px solid #3df5a0; outline-offset: 2px; }
+.nakshatra-list button:focus-visible { outline: 2px solid #7b9bb8; outline-offset: 2px; }
 .saptarishi-card { max-width: 520px; }
 .saptarishi-art { display: block; width: min(100%, 380px); margin: 4px auto 0; }
 
@@ -1034,4 +1034,19 @@ body { background: var(--kd-bg); color: var(--kd-text); }
 }
 @media (prefers-reduced-motion: reduce) {
   .app-screen, .react-navigation button.active span { animation: none; }
+}
+
+/* First-run location permission prompt */
+.use-current-location {
+  display:flex; align-items:center; justify-content:center; width:100%;
+  margin:12px 0 16px; padding:13px 15px; border:1px solid rgb(227 176 75 / 45%);
+  border-radius:12px; background:rgb(227 176 75 / 12%); color:#f4d28a;
+  font:600 14px system-ui,sans-serif; cursor:pointer;
+}
+.location-permission-message {
+  position:fixed; z-index:20; left:50%; bottom:calc(94px + env(safe-area-inset-bottom));
+  width:min(520px,calc(100% - 36px)); transform:translateX(-50%);
+  padding:12px 15px; border:1px solid rgb(227 176 75 / 38%); border-radius:12px;
+  background:#10172a; color:#eef1ff; box-shadow:0 12px 32px rgb(0 0 0 / 35%);
+  font-size:13px; line-height:1.5;
 }
