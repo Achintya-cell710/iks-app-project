@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Geolocation } from "@capacitor/geolocation";
 import { getPanchangForNow, mapPanchangResponse, PanchangApiError } from "./api/panchang.js";
 
 const sections = [
@@ -42,7 +43,7 @@ const nakshatras = [
 
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const weekdayLords = [["Ravi","Sun"],["Soma","Moon"],["Mangala","Mars"],["Budha","Mercury"],["Guru","Jupiter"],["Shukra","Venus"],["Shani","Saturn"]];
-const initialPanchang = { status: "configuration", data: null, error: null, message: "Panchang values are unavailable until the sunrise-day resolver and convention profile are approved." };
+const initialPanchang = { status: "configuration", data: null, error: null, message: "Panchang values are unavailable until the app connects to its configured service." };
 
 function localDateLabel(date) {
   // Treat the API's date-only sunrise-day label as a calendar date, not an instant.
@@ -53,7 +54,7 @@ function readSavedLocation() {
   try { return JSON.parse(localStorage.getItem("kd-loc") || "null"); } catch { return null; }
 }
 function limbLabel(limb) {
-  return limb ? [limb.paksha, limb.name].filter(Boolean).join(" ") : "Unavailable";
+  return limb ? [limb.paksha, limb.name].filter(Boolean).join(" ") : "Pending validation";
 }
 
 function TodayScreen({ location, panchang, retry, openLocation }) {
@@ -104,23 +105,46 @@ function LearnScreen() {
   return <section className="react-learn"><h1>Tithi Lab</h1><div className="tithi-lab"><p>A Tithi is defined by each 12° of angular separation between the Sun and Moon. Move the Moon to explore the 30-part cycle.</p><svg className="tithi-model" viewBox="-70 -70 140 140" role="img" aria-label={`Illustrative angular separation: ${angle} degrees`}><circle r="50" fill="none" stroke="rgba(255,255,255,.18)" strokeDasharray="2 4"/><circle cy="-50" r="9" fill="#B388FF"/><line x1="0" y1="0" x2="0" y2="-50" stroke="#E8B75E" transform={`rotate(${angle})`}/><circle cy="-50" r="6" fill="#F4E3B0" transform={`rotate(${angle})`}/><circle r="5" fill="#3DF5A0"/></svg><label className="tithi-slider-label" htmlFor="tithi-angle">Illustrative Sun–Moon angle</label><input id="tithi-angle" type="range" min="0" max="359" value={angle} onChange={e=>setAngle(Number(e.target.value))}/><div className="tithi-output" aria-live="polite">{angle}° → {paksha} {tithi}</div></div><p className="learn-note">Educational model only. This slider does not calculate the live Moon position or today's Tithi.</p><h2>Masters of the sky</h2><details><summary>Aryabhata (born 476 CE)</summary><p>His Aryabhatiya presents mathematical methods for astronomy, including explanations of eclipses and Earth's rotation.</p></details><details><summary>Varahamihira (6th century CE)</summary><p>The Pancha-Siddhantika discusses five astronomical traditions and preserves important historical material.</p></details><details><summary>Bhaskaracharya (12th century CE)</summary><p>The Siddhanta Shiromani includes substantial work on planetary mathematics, timekeeping and eclipses.</p></details></section>;
 }
 
-function LocationDialog({ value, onClose, onSave }) {
+function LocationDialog({ value, onClose, onSave, onLocate }) {
   const [label,setLabel]=useState(value?.label||"Pune");
   const [lat,setLat]=useState(value?.lat??"18.5204");
   const [lon,setLon]=useState(value?.lon??"73.8567");
   const [timezone,setTimezone]=useState(value?.timezone||"Asia/Kolkata");
   const [error,setError]=useState("");
   function submit(event){event.preventDefault();const latitude=Number(lat),longitude=Number(lon);if(!Number.isFinite(latitude)||latitude < -90||latitude>90||!Number.isFinite(longitude)||longitude < -180||longitude>180){setError("Enter valid latitude and longitude.");return;}try{new Intl.DateTimeFormat("en",{timeZone:timezone});}catch{setError("Enter a valid IANA timezone, such as Asia/Kolkata.");return;}onSave({label:label.trim()||"Selected location",lat:latitude,lon:longitude,timezone});}
-  return <div className="location-dialog-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><form className="location-dialog" onSubmit={submit} aria-labelledby="location-title"><button type="button" className="dialog-close" onClick={onClose} aria-label="Close location settings">×</button><h2 id="location-title">Your location</h2><p>Enter coordinates and an IANA timezone. The app will not infer a timezone from coordinates.</p><label>Location name<input value={label} onChange={e=>setLabel(e.target.value)} /></label><div className="location-coordinate-grid"><label>Latitude<input type="number" step="any" value={lat} onChange={e=>setLat(e.target.value)} required/></label><label>Longitude<input type="number" step="any" value={lon} onChange={e=>setLon(e.target.value)} required/></label></div><label>IANA timezone<input value={timezone} onChange={e=>setTimezone(e.target.value)} placeholder="Asia/Kolkata" required/></label>{error&&<p role="alert" className="panchang-error-code">{error}</p>}<div className="location-dialog-actions"><button type="button" onClick={onClose}>Cancel</button><button type="submit">Save location</button></div></form></div>;
+  return <div className="location-dialog-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><form className="location-dialog" onSubmit={submit} aria-labelledby="location-title"><button type="button" className="dialog-close" onClick={onClose} aria-label="Close location settings">×</button><h2 id="location-title">Your location</h2><p>Allow location access to calculate your local Panchang. Your coordinates are used to request sunrise and current sky calculations.</p><button type="button" className="use-current-location" onClick={onLocate}>◎ Use my current location</button><label>Location name<input value={label} onChange={e=>setLabel(e.target.value)} /></label><div className="location-coordinate-grid"><label>Latitude<input type="number" step="any" value={lat} onChange={e=>setLat(e.target.value)} required/></label><label>Longitude<input type="number" step="any" value={lon} onChange={e=>setLon(e.target.value)} required/></label></div><label>IANA timezone<input value={timezone} onChange={e=>setTimezone(e.target.value)} placeholder="Asia/Kolkata" required/></label>{error&&<p role="alert" className="panchang-error-code">{error}</p>}<div className="location-dialog-actions"><button type="button" onClick={onClose}>Cancel</button><button type="submit">Save location</button></div></form></div>;
 }
 
 export default function App() {
   const [active,setActive]=useState("today");
   const [location,setLocation]=useState(readSavedLocation);
   const [showLocation,setShowLocation]=useState(false);
+  const [locationMessage,setLocationMessage]=useState("");
   const [panchang,setPanchang]=useState(initialPanchang);
   const [refresh,setRefresh]=useState(0);
+  useEffect(()=>{
+    const splash=document.getElementById("kd-boot-welcome");
+    const dismiss=()=>{ if(splash){ splash.style.opacity="0"; splash.style.transition="opacity 180ms ease"; window.setTimeout(()=>splash.remove(),190); } };
+    const timer=window.setTimeout(dismiss,2400);
+    splash?.addEventListener("click",dismiss,{once:true});
+    return ()=>{ window.clearTimeout(timer); splash?.removeEventListener("click",dismiss); };
+  },[]);
   useEffect(()=>{const controller=new AbortController();setPanchang({status:"loading",data:null,error:null,message:"Checking Panchang availability…"});getPanchangForNow({location,timezone:location?.timezone,signal:controller.signal}).then(data=>setPanchang({status:"success",data,error:null,message:data.warnings?.length ? "Panchang loaded with calculation limitations noted below." : "Panchang loaded."})).catch(error=>{if(error.name==="AbortError")return;const detail=error instanceof PanchangApiError?{code:error.code,status:error.status,details:error.details}:{code:"API_ERROR",status:null};setPanchang({status:detail.code==="PANCHANG_DATE_UNAVAILABLE"||detail.code==="CONVENTION_NOT_APPROVED"?"unavailable":"configuration",data:null,error:detail,message:error.message});});return()=>controller.abort();},[location,refresh]);
-  function saveLocation(next){localStorage.setItem("kd-loc",JSON.stringify(next));setLocation(next);setShowLocation(false);}
-  return <main className="app-preview"><div className="app-screen" key={active}>{active==="today"&&<TodayScreen location={location} panchang={panchang} retry={()=>setRefresh(x=>x+1)} openLocation={()=>setShowLocation(true)} />}{active==="sky"&&<SkyScreen/>}{active==="cal"&&<CalendarScreen/>}{active==="grahas"&&<GrahasScreen/>}{active==="eras"&&<ErasScreen/>}{active==="learn"&&<LearnScreen/>}</div><nav className="react-navigation" aria-label="Main navigation">{sections.map(([id,icon,label])=><button key={id} type="button" className={active===id?"active":""} aria-current={active===id?"page":undefined} onClick={()=>setActive(id)}><span aria-hidden="true">{icon}</span>{label}</button>)}</nav>{showLocation&&<LocationDialog value={location} onClose={()=>setShowLocation(false)} onSave={saveLocation}/>}</main>;
+  async function requestDeviceLocation(){
+    setLocationMessage("Waiting for Android location permission…");
+    try {
+      const permission = await Geolocation.requestPermissions();
+      if (permission.location !== "granted" && permission.coarseLocation !== "granted") {
+        setLocationMessage("Location access was not granted. You can enter your location manually below or enable it in Android Settings.");
+        return;
+      }
+      const position = await Geolocation.getCurrentPosition({ enableHighAccuracy:false, timeout:15000, maximumAge:300000 });
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
+      saveLocation({ label:"Current location", lat:position.coords.latitude, lon:position.coords.longitude, timezone });
+    } catch (error) {
+      setLocationMessage(error?.message || "Could not get your location. Please enter it manually.");
+    }
+  }
+  function saveLocation(next){localStorage.setItem("kd-loc",JSON.stringify(next));setLocation(next);setShowLocation(false);setLocationMessage("");}
+  return <main className="app-preview"><div className="app-screen" key={active}>{active==="today"&&<TodayScreen location={location} panchang={panchang} retry={()=>setRefresh(x=>x+1)} openLocation={()=>setShowLocation(true)} />}{active==="sky"&&<SkyScreen/>}{active==="cal"&&<CalendarScreen/>}{active==="grahas"&&<GrahasScreen/>}{active==="eras"&&<ErasScreen/>}{active==="learn"&&<LearnScreen/>}</div><nav className="react-navigation" aria-label="Main navigation">{sections.map(([id,icon,label])=><button key={id} type="button" className={active===id?"active":""} aria-current={active===id?"page":undefined} onClick={()=>setActive(id)}><span aria-hidden="true">{icon}</span>{label}</button>)}</nav>{showLocation&&<><LocationDialog value={location} onClose={()=>setShowLocation(false)} onSave={saveLocation} onLocate={requestDeviceLocation}/>{locationMessage&&<div className="location-permission-message" role="status">{locationMessage}</div>}</>}</main>;
 }

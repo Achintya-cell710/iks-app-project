@@ -1,4 +1,4 @@
-const API_BASE_URL = (import.meta.env?.VITE_API_BASE_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+const API_BASE_URL = (import.meta.env?.VITE_API_BASE_URL || (import.meta.env?.DEV ? "http://127.0.0.1:8000" : "")).replace(/\/$/, "");
 
 export function mapPanchangResponse(payload) {
   return { date: payload?.date ?? null, current: payload?.current ?? null, udaya: payload?.udaya ?? null, warnings: payload?.warnings ?? [] };
@@ -32,7 +32,7 @@ function timestampForZone(instant, parts) {
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}.${milliseconds}${formatOffset(offsetMinutes)}`;
 }
 
-export async function getPanchangForNow({ location, timezone, signal, now = new Date(), fetchImpl = fetch }) {
+export async function getPanchangForNow({ location, timezone, signal, now = new Date(), fetchImpl = fetch, apiBaseUrl = API_BASE_URL }) {
   if (!location || !Number.isNaN(Number(location.lat)) && !Number.isFinite(Number(location.lat)) || !Number.isNaN(Number(location.lon)) && !Number.isFinite(Number(location.lon)) || location?.lat === "" || location?.lon === "") {
     throw new PanchangApiError({ code: "LOCATION_REQUIRED", message: "Choose a location with valid coordinates to request Panchang." });
   }
@@ -44,13 +44,15 @@ export async function getPanchangForNow({ location, timezone, signal, now = new 
   try { new Intl.DateTimeFormat("en", { timeZone: timezone }).format(now); }
   catch { throw new PanchangApiError({ code: "INVALID_TIMEZONE", message: "The selected location has an invalid IANA time zone. Choose a location with a valid time zone." }); }
 
+  if (!apiBaseUrl) throw new PanchangApiError({ code: "API_BASE_URL_REQUIRED", message: "The Panchang service is not connected in this build. A production HTTPS API endpoint must be configured." });
+
   const local = zonedParts(now, timezone);
   const params = new URLSearchParams({ latitude: String(latitude), longitude: String(longitude), timezone, at: timestampForZone(now, local) });
   let response;
-  try { response = await fetchImpl(`${API_BASE_URL}/api/v1/panchang/current?${params}`, { headers: { Accept: "application/json" }, signal }); }
+  try { response = await fetchImpl(`${apiBaseUrl}/api/v1/panchang/current?${params}`, { headers: { Accept: "application/json" }, signal }); }
   catch (error) {
     if (error.name === "AbortError") throw error;
-    throw new PanchangApiError({ code: "API_UNAVAILABLE", message: `Could not reach the Panchang API at ${API_BASE_URL}.` });
+    throw new PanchangApiError({ code: "API_UNAVAILABLE", message: `Could not reach the Panchang API at ${apiBaseUrl}.` });
   }
   let payload;
   try { payload = await response.json(); }
