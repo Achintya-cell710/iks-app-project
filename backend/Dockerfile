@@ -16,7 +16,8 @@ RUN apt-get update \
     && mkdir -p /data \
     && curl --fail --location --retry 3 --output /data/de440s.bsp \
        https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp \
-    && printf '%s  %s\n' 'c1c7feab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2' '/data/de440s.bsp' | sha256sum --check -
+    && echo 'c1c7feab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2  /data/de440s.bsp' > /tmp/de440s.sha256 \
+    && sha256sum --check /tmp/de440s.sha256
 
 COPY requirements.txt ./requirements.txt
 RUN python -m pip install --no-cache-dir --upgrade pip \
