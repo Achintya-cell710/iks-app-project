@@ -5,6 +5,7 @@ on:
     branches:
       - feature/backend-astronomy-provider-foundation
       - feature/astronomy-provider-hardening
+      - feature/current-panchang-api-refresh
       - feature/sunrise-day-resolver-refresh
   pull_request:
     branches:
@@ -38,3 +39,5 @@ jobs:
 
       - name: Run backend tests
         run: python -m pytest -q
+      - name: Build backend container image
+        run: docker build --tag kaladrishti-api:test --file Dockerfile .

@@ -16,6 +16,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=app_settings.app_version,
         description="Backend API for Indian astronomy, Panchang, calendrical systems, and IKS knowledge.",
     )
+    application.state.settings = app_settings
     if app_settings.cors_origins:
         application.add_middleware(
             CORSMiddleware,
