@@ -94,6 +94,8 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 #splash.off{opacity:0;visibility:hidden}
 #splash .eye{position:relative;z-index:1;width:min(48vw,190px);height:auto;overflow:visible;animation:eye-arrive 1.7s cubic-bezier(.2,.8,.2,1) both}
 #splash .eye circle:first-of-type{transform-origin:95px 65px;animation:orbit-arrive 2.8s linear infinite}
+@media(prefers-reduced-motion:no-preference){#splash .eye,.eye,.moonw .ring{will-change:transform,opacity}}
+@media(prefers-reduced-motion:reduce){#splash:before,#splash:after,#splash .eye circle:first-of-type,.moonw .ring{animation:none!important}}
 #splash .dv,#splash h1,#splash p{position:relative;z-index:1;animation:word-arrive .8s .45s both}
 #splash h1{animation-delay:.62s}
 #splash p{animation-delay:.78s}
@@ -699,25 +701,33 @@ const splashTimer=setTimeout(go,reducedMotion?900:2600);
   const c=$('#st'),x=c&&c.getContext('2d',{alpha:true});
   if(!c||!x)return;
   let W=0,H=0,S=[],raf=0,last=0,visible=!document.hidden;
-  const motionOff=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motionQuery=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motionOff=!!(motionQuery&&motionQuery.matches);
+  const smallScreen=window.matchMedia&&window.matchMedia('(max-width: 480px)').matches;
+  function drawStars(t){
+    x.clearRect(0,0,W,H);
+    for(const q of S){x.globalAlpha=.2+.48*Math.abs(Math.sin(t/1200*q.s+q.p));x.fillStyle=q.r>.95?'#FFC93C':'#CFE8FF';x.beginPath();x.arc(q.x,q.y,q.r,0,6.3);x.fill()}
+    x.globalAlpha=1;
+  }
   function rs(){
-    const dpr=Math.min(window.devicePixelRatio||1,1.25);
+    const dpr=Math.min(window.devicePixelRatio||1,smallScreen?1:1.25);
     W=innerWidth;H=innerHeight;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
     c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0);
-    const count=Math.max(28,Math.min(92,Math.round(W*H/10500)));
+    const count=Math.max(24,Math.min(smallScreen?56:92,Math.round(W*H/12500)));
     S=Array.from({length:count},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.15+.2,p:Math.random()*6,s:.4+Math.random()*.8}));
+    if(!motionOff)drawStars(performance.now());
   }
   function draw(t){
     raf=0;if(!visible||motionOff)return;
-    if(t-last<32){raf=requestAnimationFrame(draw);return}last=t;
-    x.clearRect(0,0,W,H);
-    for(const q of S){x.globalAlpha=.2+.48*Math.abs(Math.sin(t/1200*q.s+q.p));x.fillStyle=q.r>.95?'#FFC93C':'#CFE8FF';x.beginPath();x.arc(q.x,q.y,q.r,0,6.3);x.fill()}
-    x.globalAlpha=1;raf=requestAnimationFrame(draw);
+    // requestAnimationFrame follows the display cadence, including 90/120 Hz panels.
+    if(t-last<8){raf=requestAnimationFrame(draw);return}last=t;
+    drawStars(t);raf=requestAnimationFrame(draw);
   }
   function start(){if(visible&&!motionOff&&!raf)raf=requestAnimationFrame(draw)}
   function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
   rs();addEventListener('resize',rs,{passive:true});
   document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)start();else stop()});
+  if(motionQuery&&motionQuery.addEventListener)motionQuery.addEventListener('change',e=>{if(e.matches){stop();x.clearRect(0,0,W,H)}else start()});
   start();
 })();
 
