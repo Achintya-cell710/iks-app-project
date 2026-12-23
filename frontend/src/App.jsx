@@ -51,7 +51,11 @@ function localDateLabel(date) {
   return new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(value);
 }
 function readSavedLocation() {
-  try { return JSON.parse(localStorage.getItem("kd-loc") || "null"); } catch { return null; }
+  try {
+    const value = JSON.parse(localStorage.getItem("kd-loc") || "null");
+    if (!value || !Number.isFinite(Number(value.lat)) || !Number.isFinite(Number(value.lon)) || !value.timezone) return null;
+    return { ...value, lat:Number(value.lat), lon:Number(value.lon) };
+  } catch { return null; }
 }
 function limbLabel(limb) {
   return limb ? [limb.paksha, limb.name].filter(Boolean).join(" ") : "Pending validation";
@@ -106,10 +110,10 @@ function LearnScreen() {
 }
 
 function LocationDialog({ value, onClose, onSave, onLocate }) {
-  const [label,setLabel]=useState(value?.label||"Pune");
-  const [lat,setLat]=useState(value?.lat??"18.5204");
-  const [lon,setLon]=useState(value?.lon??"73.8567");
-  const [timezone,setTimezone]=useState(value?.timezone||"Asia/Kolkata");
+  const [label,setLabel]=useState(value?.label||"Current location");
+  const [lat,setLat]=useState(value?.lat??"");
+  const [lon,setLon]=useState(value?.lon??"");
+  const [timezone,setTimezone]=useState(value?.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone||"");
   const [error,setError]=useState("");
   function submit(event){event.preventDefault();const latitude=Number(lat),longitude=Number(lon);if(!Number.isFinite(latitude)||latitude < -90||latitude>90||!Number.isFinite(longitude)||longitude < -180||longitude>180){setError("Enter valid latitude and longitude.");return;}try{new Intl.DateTimeFormat("en",{timeZone:timezone});}catch{setError("Enter a valid IANA timezone, such as Asia/Kolkata.");return;}onSave({label:label.trim()||"Selected location",lat:latitude,lon:longitude,timezone});}
   return <div className="location-dialog-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><form className="location-dialog" onSubmit={submit} aria-labelledby="location-title"><button type="button" className="dialog-close" onClick={onClose} aria-label="Close location settings">×</button><h2 id="location-title">Your location</h2><p>Allow location access to calculate your local Panchang. Your coordinates are used to request sunrise and current sky calculations.</p><button type="button" className="use-current-location" onClick={onLocate}>◎ Use my current location</button><label>Location name<input value={label} onChange={e=>setLabel(e.target.value)} /></label><div className="location-coordinate-grid"><label>Latitude<input type="number" step="any" value={lat} onChange={e=>setLat(e.target.value)} required/></label><label>Longitude<input type="number" step="any" value={lon} onChange={e=>setLon(e.target.value)} required/></label></div><label>IANA timezone<input value={timezone} onChange={e=>setTimezone(e.target.value)} placeholder="Asia/Kolkata" required/></label>{error&&<p role="alert" className="panchang-error-code">{error}</p>}<div className="location-dialog-actions"><button type="button" onClick={onClose}>Cancel</button><button type="submit">Save location</button></div></form></div>;
@@ -122,6 +126,9 @@ export default function App() {
   const [locationMessage,setLocationMessage]=useState("");
   const [panchang,setPanchang]=useState(initialPanchang);
   const [refresh,setRefresh]=useState(0);
+  useEffect(()=>{
+    if(!location) setShowLocation(true);
+  },[location]);
   useEffect(()=>{
     const splash=document.getElementById("kd-boot-welcome");
     const dismiss=()=>{ if(splash){ splash.style.opacity="0"; splash.style.transition="opacity 180ms ease"; window.setTimeout(()=>splash.remove(),190); } };
