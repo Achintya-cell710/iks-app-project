@@ -7,7 +7,7 @@ const now = new Date("2026-12-19T12:30:00.000Z");
 
 test("requests the server-resolved current sunrise day with an explicit local offset", async () => {
   let requestedUrl;
-  await getPanchangForNow({ location, timezone: location.timezone, now, fetchImpl: async url => {
+  await getPanchangForNow({ location, timezone: location.timezone, now, apiBaseUrl: "https://panchang.example.test", fetchImpl: async url => {
     requestedUrl = new URL(url);
     return { ok: true, status: 200, json: async () => ({ contract_version: "v1" }) };
   }});
@@ -28,7 +28,7 @@ test("rejects missing location without making a request", async () => {
 });
 
 test("preserves the API error envelope", async () => {
-  await assert.rejects(getPanchangForNow({ location, timezone: location.timezone, now, fetchImpl: async () => ({ ok: false, status: 503, json: async () => ({ error: { code: "ASTRONOMY_PROVIDER_UNAVAILABLE", message: "No local kernel" } }) }) }), error => error instanceof PanchangApiError && error.status === 503 && error.code === "ASTRONOMY_PROVIDER_UNAVAILABLE");
+  await assert.rejects(getPanchangForNow({ location, timezone: location.timezone, now, apiBaseUrl: "https://panchang.example.test", fetchImpl: async () => ({ ok: false, status: 503, json: async () => ({ error: { code: "ASTRONOMY_PROVIDER_UNAVAILABLE", message: "No local kernel" } }) }) }), error => error instanceof PanchangApiError && error.status === 503 && error.code === "ASTRONOMY_PROVIDER_UNAVAILABLE");
 });
 
 test("maps Current and Udaya response values independently", () => {
@@ -36,4 +36,9 @@ test("maps Current and Udaya response values independently", () => {
   assert.equal(mapped.current.tithi.name, "Ekadashi");
   assert.equal(mapped.udaya.tithi.name, "Dashami");
   assert.equal(mapped.warnings[0].code, "PARTIAL_DATA");
+});
+
+
+test("fails clearly when a production API endpoint is not configured", async () => {
+  await assert.rejects(getPanchangForNow({ location, timezone: location.timezone, now, apiBaseUrl: "", fetchImpl: () => assert.fail("must not call localhost or make a request") }), error => error instanceof PanchangApiError && error.code === "API_BASE_URL_REQUIRED");
 });
