@@ -1014,37 +1014,24 @@ body { background: var(--kd-bg); color: var(--kd-text); }
   .welcome-intro,.welcome-stars i,.welcome-eye-outline,.welcome-iris,.welcome-pupil,.welcome-glint,.welcome-eye-ray,.welcome-wordmark,.welcome-caption,.welcome-skip { animation-duration: 1ms !important; animation-delay: 0ms !important; }
 }
 
-/* Android/Web tab transitions. The keyed app-screen remounts on every tab change. */
+/* Android/Web tab transitions: compositor-friendly opacity and transform only. */
 .app-screen {
-  animation: kd-screen-enter 360ms cubic-bezier(.18,.72,.22,1) both;
+  animation: kd-screen-enter 280ms cubic-bezier(.2,.7,.25,1) both;
   transform-origin: 50% 20%;
 }
-.react-navigation button span {
-  display: inline-block;
-}
+.react-navigation button span { display: inline-block; }
 .react-navigation button.active span {
-  animation: kd-tab-icon-pop 360ms cubic-bezier(.18,.72,.22,1) both;
-}
-.react-navigation button.active {
-  animation: kd-tab-active-glow 360ms ease-out both;
+  animation: kd-tab-icon-pop 280ms cubic-bezier(.2,.7,.25,1) both;
 }
 @keyframes kd-screen-enter {
-  0% { opacity: 0; transform: translate3d(0,18px,0) scale(.985); filter: blur(2px); }
-  65% { opacity: 1; filter: blur(0); }
-  100% { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); }
+  from { opacity: 0; transform: translate3d(0,12px,0) scale(.992); }
+  to { opacity: 1; transform: translate3d(0,0,0) scale(1); }
 }
 @keyframes kd-tab-icon-pop {
-  0% { transform: translateY(5px) scale(.78) rotate(-10deg); }
-  65% { transform: translateY(-3px) scale(1.2) rotate(4deg); }
-  100% { transform: translateY(-1px) scale(1.08) rotate(0); }
-}
-@keyframes kd-tab-active-glow {
-  0% { box-shadow: 0 0 0 rgb(111 227 255 / 0%); }
-  45% { box-shadow: 0 0 22px rgb(111 227 255 / 13%); }
-  100% { box-shadow: 0 0 0 rgb(111 227 255 / 0%); }
+  0% { transform: translate3d(0,3px,0) scale(.88); }
+  65% { transform: translate3d(0,-2px,0) scale(1.12); }
+  100% { transform: translate3d(0,0,0) scale(1.06); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .app-screen { animation: none; }
-  .react-navigation button.active span,
-  .react-navigation button.active { animation: none; }
+  .app-screen, .react-navigation button.active span { animation: none; }
 }
