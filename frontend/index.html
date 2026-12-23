@@ -199,7 +199,8 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 </nav>
 </div>
 
-<script>
+<script type="module">
+import { Geolocation } from '@capacitor/geolocation';
 const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
 const YOG=['Vishkambha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma','Dhriti','Shula','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyana','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
 const TIT=['Pratipada','Dwitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dwadashi','Trayodashi','Chaturdashi'];
@@ -316,26 +317,24 @@ $('#mnd').innerHTML=m;
 $('#era').innerHTML=[['Gregorian',y],['Vikram Samvat',y+(late?57:56)],['Shaka Samvat',y-(late?78:79)]].map(a=>`<div class="card"><small>${a[0]}</small><b>${a[1]}</b></div>`).join('');}
 
 async function chooseLocation(){
-  const nativeGeo=window.Capacitor?.Plugins?.Geolocation;
-  if(nativeGeo){
-    try {
-      const permission=await nativeGeo.requestPermissions();
-      if(permission.location==='granted'||permission.coarseLocation==='granted'){
-        const pos=await nativeGeo.getCurrentPosition({enableHighAccuracy:false,timeout:15000});
-        const location={latitude:pos.coords.latitude,longitude:pos.coords.longitude,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kolkata'};
-        localStorage.setItem('kd-location',JSON.stringify(location)); today(); return;
-      }
-    } catch(error) { $('#api-note').textContent='Location permission unavailable: '+(error.message||'Please use manual coordinates.'); }
+  const note=$('#api-note');
+  try {
+    note.textContent='Requesting Android location permission…';
+    const permission=await Geolocation.requestPermissions({ permissions:['location'] });
+    if(permission.location!=='granted' && permission.coarseLocation!=='granted'){
+      note.textContent='Location permission was denied. Enable location access for KalaDrishti in Android Settings, then tap Set location.';
+      return;
+    }
+    const pos=await Geolocation.getCurrentPosition({enableHighAccuracy:false,timeout:20000,maximumAge:300000});
+    const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if(!timezone) throw new Error('The device timezone could not be detected.');
+    const location={latitude:pos.coords.latitude,longitude:pos.coords.longitude,timezone};
+    localStorage.setItem('kd-location',JSON.stringify(location));
+    note.textContent='Location detected. Loading your local Panchang…';
+    today();
+  } catch(error) {
+    note.textContent='Could not access device location: '+(error.message||'Check Android location permission and device location settings.');
   }
-  const lat=prompt('Enter your latitude (Pune: 18.5204):','18.5204');
-  if(lat===null)return;
-  const lon=prompt('Enter your longitude (Pune: 73.8567):','73.8567');
-  if(lon===null)return;
-  const tz=prompt('Enter your IANA timezone:','Asia/Kolkata');
-  if(tz===null)return;
-  const latitude=Number(lat),longitude=Number(lon);
-  if(!Number.isFinite(latitude)||latitude < -90||latitude>90||!Number.isFinite(longitude)||longitude < -180||longitude>180){alert('Please enter valid coordinates.');return;}
-  localStorage.setItem('kd-location',JSON.stringify({latitude,longitude,timezone:tz}));today();
 }
 $('#setloc').onclick=chooseLocation;
 if(!localStorage.getItem('kd-location')) setTimeout(chooseLocation,900);
