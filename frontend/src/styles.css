@@ -1013,3 +1013,38 @@ body { background: var(--kd-bg); color: var(--kd-text); }
 @media (prefers-reduced-motion: reduce) {
   .welcome-intro,.welcome-stars i,.welcome-eye-outline,.welcome-iris,.welcome-pupil,.welcome-glint,.welcome-eye-ray,.welcome-wordmark,.welcome-caption,.welcome-skip { animation-duration: 1ms !important; animation-delay: 0ms !important; }
 }
+
+/* Lightweight tab transitions: animate only the incoming screen and active icon. */
+.app-screen > .react-today,
+.app-screen > .react-sky,
+.app-screen > .react-calendar,
+.app-screen > .react-grahas,
+.app-screen > .react-eras,
+.app-screen > .react-learn {
+  animation: kd-tab-enter 240ms cubic-bezier(.2,.75,.25,1) both;
+  will-change: opacity, transform;
+}
+.react-navigation button span {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(.2,.75,.25,1), color 180ms ease;
+}
+.react-navigation button.active span {
+  transform: translateY(-2px) scale(1.12);
+}
+@keyframes kd-tab-enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-screen > .react-today,
+  .app-screen > .react-sky,
+  .app-screen > .react-calendar,
+  .app-screen > .react-grahas,
+  .app-screen > .react-eras,
+  .app-screen > .react-learn,
+  .react-navigation button span {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
