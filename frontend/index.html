@@ -248,10 +248,10 @@ async function today(){
     $('#tn').textContent=cur?[cur.paksha,cur.name].filter(Boolean).join(' '):'Pending validation';
     $('#ts').textContent='Current Tithi · live astronomy calculation';
     $('#te').textContent=ud?[ud.paksha,ud.name].filter(Boolean).join(' ')+' at sunrise':'Udaya Tithi pending';
-    $('#nk').textContent='Pending validation'; $('#yg').textContent='Pending validation'; $('#kr').textContent='Pending validation';
+    $('#nk').textContent=data.current?.nakshatra?.name||'Pending validation'; $('#yg').textContent=data.current?.yoga?.name||'Pending validation'; $('#kr').textContent='Pending validation';
     $('#vr').textContent=data.current?.vara?.name||'Pending validation';
-    $('#wn').textContent='Reference explorer';
-    $('#wd').textContent='The 27 Nakshatras are shown as a traditional reference sequence. Live Moon-based identification is pending approval of the sidereal convention.';
+    $('#wn').textContent=data.current?.nakshatra?.name||'Reference explorer';
+    $('#wd').textContent='The 27 Nakshatras are shown as a traditional reference sequence. Live Moon-based identification uses the approved Lahiri (Chitrapaksha) convention; independent reference validation is ongoing.';
     $('#il').textContent='Live Tithi data · '+(data.convention?.status||'validation pending');
     drawMoon(0);
     if(data.warnings?.length){$('#ts').textContent=data.warnings.map(w=>w.message||w.code).join(' · ');}
