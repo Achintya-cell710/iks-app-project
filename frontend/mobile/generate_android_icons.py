@@ -29,19 +29,19 @@ adaptive = ANDROID_RES / "mipmap-anydpi-v26"
 adaptive.mkdir(parents=True, exist_ok=True)
 for name in ("ic_launcher.xml", "ic_launcher_round.xml"):
     (adaptive / name).write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\\n'
-        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\\n'
-        '    <background android:drawable="@color/kd_launcher_background" />\\n'
-        '    <foreground android:drawable="@drawable/ic_launcher_foreground" />\\n'
-        '</adaptive-icon>\\n',
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+        '    <background android:drawable="@color/kd_launcher_background" />\n'
+        '    <foreground android:drawable="@drawable/ic_launcher_foreground" />\n'
+        '</adaptive-icon>\n',
         encoding="utf-8",
     )
 
 values = ANDROID_RES / "values"
 values.mkdir(parents=True, exist_ok=True)
 (values / "kaladrishti_icon_colors.xml").write_text(
-    '<?xml version="1.0" encoding="utf-8"?>\\n'
-    '<resources><color name="kd_launcher_background">#080B1B</color></resources>\\n',
+    '<?xml version="1.0" encoding="utf-8"?>\n'
+    '<resources><color name="kd_launcher_background">#080B1B</color></resources>\n',
     encoding="utf-8",
 )
 print("Installed KalaDrishti golden-eye launcher icons.")
