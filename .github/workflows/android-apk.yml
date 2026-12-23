@@ -72,6 +72,24 @@ jobs:
         working-directory: frontend
         run: npx cap sync android
 
+      - name: Declare Android location permissions
+        working-directory: frontend
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          source = manifest.read_text()
+          permissions = [
+              '    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />',
+              '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />',
+          ]
+          for permission in permissions:
+              if permission not in source:
+                  source = source.replace("    <application", permission + "\\n    <application", 1)
+          manifest.write_text(source)
+          print("Verified location permissions in generated Android manifest")
+          PY
+
       - name: Generate KalaDrishti Android launcher icon
         working-directory: frontend
         run: |
