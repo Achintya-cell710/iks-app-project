@@ -926,3 +926,90 @@ body { background: var(--kd-bg); color: var(--kd-text); }
   .location-dialog { padding: 22px 18px; }
   .location-coordinate-grid { grid-template-columns: 1fr; }
 }
+
+
+/* KalaDrishti first-entry welcome — CSS-only, GPU-friendly, and skippable. */
+.welcome-intro {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 46%, rgb(227 176 75 / 13%), transparent 34%), #060918;
+  color: var(--kd-text, #eef1ff);
+  animation: welcome-screen-in 420ms ease-out both;
+  cursor: pointer;
+}
+.welcome-stars { position: absolute; inset: 0; pointer-events: none; }
+.welcome-stars i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e3b04b;
+  box-shadow: 0 0 12px 3px rgb(227 176 75 / 38%);
+  opacity: 0;
+  animation: welcome-star-appear 1.2s ease-out forwards;
+}
+.welcome-stars i:nth-child(1) { left: 18%; top: 30%; animation-delay: 180ms; }
+.welcome-stars i:nth-child(2) { left: 78%; top: 24%; animation-delay: 320ms; }
+.welcome-stars i:nth-child(3) { left: 26%; top: 67%; animation-delay: 450ms; }
+.welcome-stars i:nth-child(4) { left: 72%; top: 72%; animation-delay: 260ms; }
+.welcome-stars i:nth-child(5) { left: 50%; top: 18%; animation-delay: 520ms; }
+.welcome-stars i:nth-child(6) { left: 84%; top: 52%; animation-delay: 390ms; }
+.welcome-eye-wrap { position: relative; width: min(64vw, 270px); filter: drop-shadow(0 0 24px rgb(227 176 75 / 16%)); }
+.welcome-eye { display: block; width: 100%; overflow: visible; }
+.welcome-eye-outline {
+  fill: rgb(227 176 75 / 4%);
+  stroke: #e3b04b;
+  stroke-width: 2.2;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: welcome-eye-draw 1050ms cubic-bezier(.2,.8,.2,1) 180ms forwards;
+}
+.welcome-iris {
+  fill: rgb(227 176 75 / 13%);
+  stroke: #f4d28a;
+  stroke-width: 2;
+  transform-origin: 120px 70px;
+  animation: welcome-iris-open 900ms cubic-bezier(.2,.8,.2,1) 780ms both, welcome-iris-breathe 1700ms ease-in-out 1500ms infinite;
+}
+.welcome-pupil { fill: #e3b04b; filter: drop-shadow(0 0 8px rgb(227 176 75 / 85%)); transform-origin: 120px 70px; animation: welcome-pupil-appear 650ms ease-out 920ms both; }
+.welcome-glint { fill: none; stroke: #fff4d4; stroke-width: 3; stroke-linecap: round; opacity: 0; animation: welcome-glint 800ms ease 1250ms forwards; }
+.welcome-eye-ray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 120%;
+  background: linear-gradient(transparent, rgb(255 239 194 / 0), #fff2c8, transparent);
+  opacity: 0;
+  transform: translate(-50%,-50%) rotate(22deg);
+  animation: welcome-ray 900ms ease 1050ms both;
+}
+.welcome-wordmark {
+  margin-top: 24px;
+  color: #e3b04b;
+  font: 700 clamp(30px, 8vw, 42px)/1.2 "Noto Sans Devanagari", "Sora", sans-serif;
+  letter-spacing: .01em;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: welcome-wordmark-in 650ms ease 1050ms forwards;
+}
+.welcome-caption { margin-top: 9px; color: #aab3d0; font: 500 11px/1.4 "Sora", system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; opacity: 0; animation: welcome-wordmark-in 650ms ease 1320ms forwards; }
+.welcome-skip { position: absolute; bottom: max(30px, env(safe-area-inset-bottom)); color: rgb(170 179 208 / 60%); font: 500 10px "Sora", system-ui, sans-serif; letter-spacing: .08em; opacity: 0; animation: welcome-wordmark-in 500ms ease 1800ms forwards; }
+@keyframes welcome-screen-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes welcome-eye-draw { to { stroke-dashoffset: 0; } }
+@keyframes welcome-iris-open { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+@keyframes welcome-iris-breathe { 0%,100% { filter: drop-shadow(0 0 5px rgb(227 176 75 / 22%)); } 50% { filter: drop-shadow(0 0 16px rgb(227 176 75 / 65%)); } }
+@keyframes welcome-pupil-appear { from { opacity: 0; transform: scale(.1); } to { opacity: 1; transform: scale(1); } }
+@keyframes welcome-glint { 0% { opacity: 0; transform: translateX(-8px); } 100% { opacity: .9; transform: translateX(0); } }
+@keyframes welcome-ray { 0% { opacity: 0; transform: translate(-50%,-50%) rotate(22deg) scaleY(.2); } 35% { opacity: .75; } 100% { opacity: 0; transform: translate(-50%,-50%) rotate(22deg) scaleY(1); } }
+@keyframes welcome-star-appear { 0% { opacity: 0; transform: scale(.2); } 55% { opacity: .9; transform: scale(1.5); } 100% { opacity: .45; transform: scale(1); } }
+@keyframes welcome-wordmark-in { to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .welcome-intro,.welcome-stars i,.welcome-eye-outline,.welcome-iris,.welcome-pupil,.welcome-glint,.welcome-eye-ray,.welcome-wordmark,.welcome-caption,.welcome-skip { animation-duration: 1ms !important; animation-delay: 0ms !important; }
+}
