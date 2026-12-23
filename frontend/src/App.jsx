@@ -54,7 +54,7 @@ function readSavedLocation() {
   try { return JSON.parse(localStorage.getItem("kd-loc") || "null"); } catch { return null; }
 }
 function limbLabel(limb) {
-  return limb ? [limb.paksha, limb.name].filter(Boolean).join(" ") : "Unavailable";
+  return limb ? [limb.paksha, limb.name].filter(Boolean).join(" ") : "Pending validation";
 }
 
 function TodayScreen({ location, panchang, retry, openLocation }) {
