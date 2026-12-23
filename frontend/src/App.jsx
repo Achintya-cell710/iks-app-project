@@ -106,13 +106,48 @@ function LearnScreen() {
 }
 
 function LocationDialog({ value, onClose, onSave, onLocate }) {
-  const [label,setLabel]=useState(value?.label||"Pune");
-  const [lat,setLat]=useState(value?.lat??"18.5204");
-  const [lon,setLon]=useState(value?.lon??"73.8567");
-  const [timezone,setTimezone]=useState(value?.timezone||"Asia/Kolkata");
+  const [mode,setMode]=useState("city");
+  const [label,setLabel]=useState(value?.label||"");
+  const [city,setCity]=useState(value?.label||"");
+  const [lat,setLat]=useState(value?.lat??"");
+  const [lon,setLon]=useState(value?.lon??"");
+  const [timezone,setTimezone]=useState(value?.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Kolkata");
+  const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
-  function submit(event){event.preventDefault();const latitude=Number(lat),longitude=Number(lon);if(!Number.isFinite(latitude)||latitude < -90||latitude>90||!Number.isFinite(longitude)||longitude < -180||longitude>180){setError("Enter valid latitude and longitude.");return;}try{new Intl.DateTimeFormat("en",{timeZone:timezone});}catch{setError("Enter a valid IANA timezone, such as Asia/Kolkata.");return;}onSave({label:label.trim()||"Selected location",lat:latitude,lon:longitude,timezone});}
-  return <div className="location-dialog-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}><form className="location-dialog" onSubmit={submit} aria-labelledby="location-title"><button type="button" className="dialog-close" onClick={onClose} aria-label="Close location settings">×</button><h2 id="location-title">Your location</h2><p>Allow location access to calculate your local Panchang. Your coordinates are used to request sunrise and current sky calculations.</p><button type="button" className="use-current-location" onClick={onLocate}>◎ Use my current location</button><label>Location name<input value={label} onChange={e=>setLabel(e.target.value)} /></label><div className="location-coordinate-grid"><label>Latitude<input type="number" step="any" value={lat} onChange={e=>setLat(e.target.value)} required/></label><label>Longitude<input type="number" step="any" value={lon} onChange={e=>setLon(e.target.value)} required/></label></div><label>IANA timezone<input value={timezone} onChange={e=>setTimezone(e.target.value)} placeholder="Asia/Kolkata" required/></label>{error&&<p role="alert" className="panchang-error-code">{error}</p>}<div className="location-dialog-actions"><button type="button" onClick={onClose}>Cancel</button><button type="submit">Save location</button></div></form></div>;
+  async function findCity(event){
+    event.preventDefault();setError("");setBusy(true);
+    try {
+      const response=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city.trim())}&count=1&language=en&format=json`);
+      if(!response.ok) throw new Error("City search is temporarily unavailable.");
+      const result=await response.json();const place=result.results?.[0];
+      if(!place) throw new Error("City not found. Try a nearby larger city or enter coordinates.");
+      onSave({label:[place.name,place.admin1,place.country].filter(Boolean).join(", "),lat:place.latitude,lon:place.longitude,timezone:place.timezone||timezone});
+    } catch(e){setError(e.message||"Could not find that city.");}
+    finally{setBusy(false);}
+  }
+  function saveCoordinates(event){
+    event.preventDefault();const latitude=Number(lat),longitude=Number(lon);
+    if(!Number.isFinite(latitude)||latitude < -90||latitude>90||!Number.isFinite(longitude)||longitude < -180||longitude>180){setError("Enter valid latitude and longitude.");return;}
+    try{new Intl.DateTimeFormat("en",{timeZone:timezone});}catch{setError("Enter a valid IANA timezone, such as Asia/Kolkata.");return;}
+    onSave({label:label.trim()||"Custom coordinates",lat:latitude,lon:longitude,timezone});
+  }
+  return <div className="location-dialog-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>
+    <section className="location-dialog" aria-labelledby="location-title">
+      <button type="button" className="dialog-close" onClick={onClose} aria-label="Close location settings">×</button>
+      <h2 id="location-title">Choose your location</h2>
+      <p>Use your device location, search for a city, or enter coordinates yourself. Location is only used for local sunrise and Panchang calculations.</p>
+      <div className="location-mode-tabs" role="group" aria-label="Location method">
+        <button type="button" aria-pressed={mode==="device"} onClick={()=>{setMode("device");setError("");}}>Use device</button>
+        <button type="button" aria-pressed={mode==="city"} onClick={()=>{setMode("city");setError("");}}>Search city</button>
+        <button type="button" aria-pressed={mode==="coordinates"} onClick={()=>{setMode("coordinates");setError("");}}>Coordinates</button>
+      </div>
+      {mode==="device"&&<div className="location-mode-panel"><p>Allow KalaDrishti to access your device location. You can also choose either of the manual options without granting permission.</p><button type="button" className="use-current-location" onClick={onLocate}>◎ Detect my location</button></div>}
+      {mode==="city"&&<form className="location-mode-panel" onSubmit={findCity}><label>City or town<input value={city} onChange={e=>setCity(e.target.value)} placeholder="e.g. Pune, Maharashtra" required/></label><button type="submit" disabled={busy}>{busy?"Searching…":"Find city"}</button></form>}
+      {mode==="coordinates"&&<form className="location-mode-panel" onSubmit={saveCoordinates}><label>Location name (optional)<input value={label} onChange={e=>setLabel(e.target.value)} placeholder="My location"/></label><div className="location-coordinate-grid"><label>Latitude<input type="number" step="any" value={lat} onChange={e=>setLat(e.target.value)} placeholder="18.5204" required/></label><label>Longitude<input type="number" step="any" value={lon} onChange={e=>setLon(e.target.value)} placeholder="73.8567" required/></label></div><label>IANA timezone<input value={timezone} onChange={e=>setTimezone(e.target.value)} placeholder="Asia/Kolkata" required/></label><button type="submit">Save coordinates</button></form>}
+      {error&&<p role="alert" className="panchang-error-code">{error}</p>}
+      <div className="location-dialog-actions"><button type="button" onClick={onClose}>Cancel</button></div>
+    </section>
+  </div>;
 }
 
 export default function App() {
@@ -145,8 +180,7 @@ export default function App() {
       setLocationMessage(error?.message || "Could not get your location. Please enter it manually.");
     }
   }
-  useEffect(()=>{ if(!location) { setShowLocation(true); requestDeviceLocation(); } },[]);
-  useEffect(()=>{if(!location){setShowLocation(true);requestDeviceLocation();}},[]);
+  useEffect(()=>{ if(!location) setShowLocation(true); },[]);
   function saveLocation(next){localStorage.setItem("kd-loc",JSON.stringify(next));setLocation(next);setShowLocation(false);setLocationMessage("");}
   return <main className="app-preview"><div className="app-screen" key={active}>{active==="today"&&<TodayScreen location={location} panchang={panchang} retry={()=>setRefresh(x=>x+1)} openLocation={()=>setShowLocation(true)} />}{active==="sky"&&<SkyScreen/>}{active==="cal"&&<CalendarScreen/>}{active==="grahas"&&<GrahasScreen/>}{active==="eras"&&<ErasScreen/>}{active==="learn"&&<LearnScreen/>}</div><nav className="react-navigation" aria-label="Main navigation">{sections.map(([id,icon,label])=><button key={id} type="button" className={active===id?"active":""} aria-current={active===id?"page":undefined} onClick={()=>setActive(id)}><span aria-hidden="true">{icon}</span>{label}</button>)}</nav>{showLocation&&<><LocationDialog value={location} onClose={()=>setShowLocation(false)} onSave={saveLocation} onLocate={requestDeviceLocation}/>{locationMessage&&<div className="location-permission-message" role="status">{locationMessage}</div>}</>}</main>;
 }
