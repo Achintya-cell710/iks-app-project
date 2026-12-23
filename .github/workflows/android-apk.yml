@@ -44,7 +44,7 @@ jobs:
 
       - name: Install frontend dependencies
         working-directory: frontend
-        run: pnpm install --frozen-lockfile
+        run: |\n          pnpm install --frozen-lockfile\n          pnpm add --no-save @capacitor/geolocation@^8
 
       - name: Run frontend tests
         working-directory: frontend
