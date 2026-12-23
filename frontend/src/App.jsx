@@ -42,7 +42,7 @@ const nakshatras = [
 
 const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const weekdayLords = [["Ravi","Sun"],["Soma","Moon"],["Mangala","Mars"],["Budha","Mercury"],["Guru","Jupiter"],["Shukra","Venus"],["Shani","Saturn"]];
-const initialPanchang = { status: "configuration", data: null, error: null, message: "Panchang values are unavailable until the sunrise-day resolver and convention profile are approved." };
+const initialPanchang = { status: "configuration", data: null, error: null, message: "Panchang values are unavailable until the app connects to its configured service." };
 
 function localDateLabel(date) {
   // Treat the API's date-only sunrise-day label as a calendar date, not an instant.
