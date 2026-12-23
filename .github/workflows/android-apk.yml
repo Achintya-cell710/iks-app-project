@@ -71,6 +71,12 @@ jobs:
         working-directory: frontend
         run: npx cap sync android
 
+      - name: Generate KalaDrishti Android launcher icon
+        working-directory: frontend
+        run: |
+          python -m pip install --disable-pip-version-check cairosvg
+          python mobile/generate_android_icons.py
+
       - name: Assemble debug APK
         working-directory: frontend/android
         run: ./gradlew --no-daemon assembleDebug
