@@ -58,7 +58,9 @@ jobs:
 
       - name: Install Capacitor 8 toolchain
         working-directory: frontend
-        run: npm install --no-save --package-lock=false @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8
+        run: |
+          rm -rf node_modules
+          npm install --no-save --package-lock=false @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8
 
       - name: Generate Android project
         working-directory: frontend
