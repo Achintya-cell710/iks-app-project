@@ -5,6 +5,7 @@ on:
     branches:
       - feature/frontend-foundation
       - feature/frontend-react-owned
+      - fix/android-react-entry-api
     paths:
       - "frontend/**"
       - ".github/workflows/frontend-ci.yml"
