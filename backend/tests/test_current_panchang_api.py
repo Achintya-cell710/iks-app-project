@@ -47,8 +47,10 @@ def test_current_endpoint_returns_sunrise_day_and_supported_values(monkeypatch):
     assert payload["current"]["tithi"]["index"] == 3
     assert payload["udaya"]["tithi"]["index"] == 2
     assert payload["current"]["vara"] == {"index": 6, "name": "Saturday"}
-    assert payload["current"]["nakshatra"] is None
-    assert payload["current"]["yoga"] is None
+    assert payload["current"]["nakshatra"]["index"] == 8
+    assert payload["current"]["nakshatra"]["name"] == "Pushya"
+    assert payload["current"]["yoga"]["index"] == 8
+    assert payload["current"]["yoga"]["name"] == "Siddhi"
     assert payload["current"]["karana"] is None
     assert payload["convention"]["status"] == "unapproved"
     assert len(payload["warnings"]) == 3
