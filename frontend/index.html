@@ -120,7 +120,7 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
   <section class="screen on" id="s-today">
     <div class="top">
       <div><div class="brand dv">कालदृष्टि</div><div class="sub" id="dt"></div></div>
-      <div class="chip">Set location</div>
+      <button class="chip" id="setloc" type="button">Set location</button>
     </div>
     <div class="hero">
       <div class="moonw"><div class="ring"></div><div class="ring ring2"></div><svg id="moon" width="176" height="176" viewBox="0 0 176 176" aria-label="Current Moon phase"></svg></div>
@@ -136,7 +136,7 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
       <div class="card"><small>Vara</small><b id="vr"></b></div>
       <div class="card wide"><small>Moon lit tonight</small><b id="il"></b></div>
     </div>
-    <p class="note">Prototype values are computed in your browser with simplified formulas. The real app will use a proper ephemeris and your exact location.</p>
+    <p class="note" id="api-note">Live Panchang values are loaded from the KalaDrishti astronomy service for your selected location.</p>
   </section>
 
   <section class="screen" id="s-sky">
@@ -239,7 +239,7 @@ async function today(){
     const saved=JSON.parse(localStorage.getItem('kd-location')||'null');
     const coords=saved||{latitude:18.5204,longitude:73.8567,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kolkata'};
     const at=new Date().toISOString().replace('Z','+00:00');
-    const q=new URLSearchParams({latitude:String(coords.latitude),longitude:String(coords.longitude),timezone:coords.timezone,at});
+    const q=new URLSearchParams({latitude:String(coords.latitude??coords.lat),longitude:String(coords.longitude??coords.lon),timezone:coords.timezone,at});
     const response=await fetch('https://kaladrishti-panchang-api.onrender.com/api/v1/panchang/current?'+q.toString());
     if(!response.ok) throw new Error('Panchang API returned HTTP '+response.status);
     const data=await response.json();
@@ -314,6 +314,32 @@ m+='<circle r="30" style="fill:rgba(20,9,31,.9);stroke:var(--gold)"/><text y="6"
 $('#mnd').innerHTML=m;
 {const y=now.getFullYear(),late=now.getMonth()>2||(now.getMonth()==2&&now.getDate()>=22);
 $('#era').innerHTML=[['Gregorian',y],['Vikram Samvat',y+(late?57:56)],['Shaka Samvat',y-(late?78:79)]].map(a=>`<div class="card"><small>${a[0]}</small><b>${a[1]}</b></div>`).join('');}
+
+async function chooseLocation(){
+  const nativeGeo=window.Capacitor?.Plugins?.Geolocation;
+  if(nativeGeo){
+    try {
+      const permission=await nativeGeo.requestPermissions();
+      if(permission.location==='granted'||permission.coarseLocation==='granted'){
+        const pos=await nativeGeo.getCurrentPosition({enableHighAccuracy:false,timeout:15000});
+        const location={latitude:pos.coords.latitude,longitude:pos.coords.longitude,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Kolkata'};
+        localStorage.setItem('kd-location',JSON.stringify(location)); today(); return;
+      }
+    } catch(error) { $('#api-note').textContent='Location permission unavailable: '+(error.message||'Please use manual coordinates.'); }
+  }
+  const lat=prompt('Enter your latitude (Pune: 18.5204):','18.5204');
+  if(lat===null)return;
+  const lon=prompt('Enter your longitude (Pune: 73.8567):','73.8567');
+  if(lon===null)return;
+  const tz=prompt('Enter your IANA timezone:','Asia/Kolkata');
+  if(tz===null)return;
+  const latitude=Number(lat),longitude=Number(lon);
+  if(!Number.isFinite(latitude)||latitude < -90||latitude>90||!Number.isFinite(longitude)||longitude < -180||longitude>180){alert('Please enter valid coordinates.');return;}
+  localStorage.setItem('kd-location',JSON.stringify({latitude,longitude,timezone:tz}));today();
+}
+$('#setloc').onclick=chooseLocation;
+if(!localStorage.getItem('kd-location')) setTimeout(chooseLocation,900);
+
 today();cal();lab();
 </script>
 </body>
