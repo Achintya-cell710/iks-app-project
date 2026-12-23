@@ -44,10 +44,10 @@ const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 const weekdayLords = [["Ravi","Sun"],["Soma","Moon"],["Mangala","Mars"],["Budha","Mercury"],["Guru","Jupiter"],["Shukra","Venus"],["Shani","Saturn"]];
 const initialPanchang = { status: "configuration", data: null, error: null, message: "Panchang values are unavailable until the sunrise-day resolver and convention profile are approved." };
 
-function localDateLabel(date, timezone) {
-  // The API date is the sunrise-day label, not necessarily today's civil date.
-  const value = typeof date === "string" ? new Date(`${date}T12:00:00`) : date;
-  return new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: timezone || "Asia/Kolkata" }).format(value);
+function localDateLabel(date) {
+  // Treat the API's date-only sunrise-day label as a calendar date, not an instant.
+  const value = new Date(`${date}T12:00:00Z`);
+  return new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(value);
 }
 function readSavedLocation() {
   try { return JSON.parse(localStorage.getItem("kd-loc") || "null"); } catch { return null; }
@@ -60,7 +60,7 @@ function TodayScreen({ location, panchang, retry, openLocation }) {
   const ready = panchang.status === "success";
   const payload = ready ? mapPanchangResponse(panchang.data) : null;
   const timezone = location?.timezone || "Asia/Kolkata";
-  const date = payload?.date ? localDateLabel(payload.date, timezone) : "Panchang date unavailable";
+  const date = payload?.date ? localDateLabel(payload.date) : "Panchang date unavailable";
   const facts = [["Nakshatra", payload?.current?.nakshatra], ["Yoga", payload?.current?.yoga], ["Karana", payload?.current?.karana], ["Vara", payload?.current?.vara]];
   return <section className="react-today">
     <header className="today-header"><div><div className="today-brand">कालदृष्टि</div><div className="today-date">{date}</div><div className="regional-date-block"><span className="regional-date-label">INDIAN NATIONAL CALENDAR · SHAKA</span><div className="regional-date">Shaka date unavailable</div><span className="demo-data-badge">Reference validation pending</span></div></div><button className="location-button" onClick={openLocation}>{location?.label || "Set location"} <span aria-hidden="true">▾</span></button></header>
