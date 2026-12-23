@@ -1,4 +1,4 @@
-# Kāla Dṛṣṭi Android APK
+# KalaDrishti Android APK
 
 This folder documents the Android packaging workflow for the existing React frontend.
 
@@ -36,4 +36,4 @@ The `Android APK` GitHub Actions workflow builds the web assets with a root-rela
 - Set `VITE_API_BASE_URL` to the HTTPS production API URL when a production backend is available. The current development default points to localhost and will not work on a user's phone.
 - The current UI deliberately marks unsupported or unapproved Panchang data unavailable. Packaging does not approve calculation conventions or make the app authoritative.
 - This workflow creates a debug APK for device testing, not a signed production APK. A release signing key must be generated and stored securely as CI secrets before a distributable release build.
-- Replace the generated Capacitor launcher icon and splash assets with approved Kāla Dṛṣṭi brand assets before public release.
+- Replace the generated Capacitor launcher icon and splash assets with approved KalaDrishti brand assets before public release.
