@@ -738,10 +738,13 @@ const splashTimer=setTimeout(go,reducedMotion?900:2600);
   if(!svgs.length)return;
   const pause=()=>svgs.forEach(s=>s.pauseAnimations());
   const resume=()=>svgs.forEach(s=>s.unpauseAnimations());
-  let inView=false;
-  const sync=()=>{if(document.hidden||!inView)pause();else resume()};
+  const visibleSvgs=new Set();
+  const sync=()=>{if(document.hidden||visibleSvgs.size===0)pause();else resume()};
   const observer=new IntersectionObserver(entries=>{
-    inView=entries.some(entry=>entry.isIntersecting);
+    entries.forEach(entry=>{
+      if(entry.isIntersecting)visibleSvgs.add(entry.target);
+      else visibleSvgs.delete(entry.target);
+    });
     sync();
   },{root:document.querySelector('main'),threshold:0.05});
   svgs.forEach(s=>observer.observe(s));
