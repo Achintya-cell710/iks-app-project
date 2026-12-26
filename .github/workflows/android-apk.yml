@@ -107,7 +107,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v6
         with:
-          name: kaladrishti-90
+          name: kaladrishti-90-logo
           path: frontend/android/KalaDrishti-90.apk
           if-no-files-found: error
           retention-days: 14
