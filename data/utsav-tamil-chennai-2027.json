@@ -61,6 +61,36 @@
       "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
     },
     {
+      "id": "thai-amavasai",
+      "date": "2027-02-06",
+      "name": "Thai Amavasai",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "ratha-sapthami",
+      "date": "2027-02-13",
+      "name": "Ratha Sapthami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "masi-magam",
+      "date": "2027-02-20",
+      "name": "Masi Magam",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
       "id": "maha-shivaratri",
       "date": "2027-03-06",
       "name": "Shivaratri",
@@ -94,6 +124,16 @@
       "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
     },
     {
+      "id": "agni-nakshatram-begins",
+      "date": "2027-05-04",
+      "name": "Agni Nakshatram Begins",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
       "id": "akshaya-tritiya",
       "date": "2027-05-09",
       "name": "Akshaya Thiruthiyai",
@@ -103,6 +143,293 @@
       "description": "Regional observance; local custom and ritual timing may vary.",
       "sourceStatus": "preliminary",
       "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "sankara-jayanthi",
+      "date": "2027-05-10",
+      "name": "Sankara Jayanthi",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "vaikasi-visakam",
+      "date": "2027-05-20",
+      "name": "Vaikasi Visakam",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "agni-nakshatram-ends",
+      "date": "2027-05-29",
+      "name": "Agni Nakshatram Ends",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "aadi-amavasai",
+      "date": "2027-08-02",
+      "name": "Aadi Amavasai",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "aadi-perukku",
+      "date": "2027-08-03",
+      "name": "Aadi Perukku",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "andal-jayanthi",
+      "date": "2027-08-05",
+      "name": "Andal Jayanthi",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "avani-avittam",
+      "date": "2027-08-06",
+      "name": "Avani Avittam",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "gayathri-japam",
+      "date": "2027-08-07",
+      "name": "Gayathri Japam",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "varalakshmi-vratam",
+      "date": "2027-08-13",
+      "name": "Varalakshmi Vratam",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "maha-sangada-hara-chathurti",
+      "date": "2027-08-20",
+      "name": "Maha Sangada Hara Chathurti",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "astami-rohini",
+      "date": "2027-08-24",
+      "name": "Astami Rohini",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "gokulastami",
+      "date": "2027-08-25",
+      "name": "Gokulastami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "avani-avittam",
+      "date": "2027-09-03",
+      "name": "Avani Avittam",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "vinayagar-chathurthi",
+      "date": "2027-09-04",
+      "name": "Vinayagar Chathurthi",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "onam",
+      "date": "2027-09-12",
+      "name": "Onam",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "maha-bharani",
+      "date": "2027-09-20",
+      "name": "Maha Bharani",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "mahalaya-amavasai",
+      "date": "2027-09-29",
+      "name": "Mahalaya Amavasai",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "navarathiri",
+      "date": "2027-09-30",
+      "name": "Navarathiri",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "ayutha-poojai",
+      "date": "2027-10-09",
+      "name": "Ayutha Poojai",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "vijaya-dashami",
+      "date": "2027-10-09",
+      "name": "Vijaya Dashami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "vidyarambham",
+      "date": "2027-10-10",
+      "name": "Vidyarambham",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "deepavali",
+      "date": "2027-10-28",
+      "name": "Deepavali",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "lakshmi-puja",
+      "date": "2027-10-29",
+      "name": "Lakshmi Puja",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "soora-samharam",
+      "date": "2027-11-04",
+      "name": "Soora Samharam",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "subrahmanya-sashti",
+      "date": "2027-12-03",
+      "name": "Subrahmanya Sashti",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "karthigai-deepam",
+      "date": "2027-12-11",
+      "name": "Karthigai Deepam",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "hanumath-jayanthi",
+      "date": "2027-12-27",
+      "name": "Hanumath Jayanthi",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
     }
-  ]
+  ],
+  "coverage": {
+    "firstDate": "2027-01-14",
+    "lastDate": "2027-12-27",
+    "monthsWithEvents": [
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05",
+      "2027-08",
+      "2027-09",
+      "2027-10",
+      "2027-11",
+      "2027-12"
+    ],
+    "note": "Major observance sample from the linked city-specific 2027 calendar; not a complete daily Panchang."
+  }
 }

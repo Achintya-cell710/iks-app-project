@@ -94,6 +94,96 @@
       "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
     },
     {
+      "id": "hanuman-jayanti",
+      "date": "2027-04-20",
+      "name": "Hanuman Jayanti",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "varuthini-ekadashi",
+      "date": "2027-05-02",
+      "name": "Varuthini Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "akshaya-tritiya",
+      "date": "2027-05-09",
+      "name": "Akshaya Tritiya",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "mohini-ekadashi",
+      "date": "2027-05-16",
+      "name": "Mohini Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "narasimha-jayanti",
+      "date": "2027-05-18",
+      "name": "Narasimha Jayanti",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "jagannath-rath-yatra",
+      "date": "2027-07-05",
+      "name": "Jagannath Rath Yatra",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "devshayani-ekadashi",
+      "date": "2027-07-14",
+      "name": "Devshayani Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "guru-purnima",
+      "date": "2027-07-18",
+      "name": "Guru Purnima",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "nag-panchami",
+      "date": "2027-08-06",
+      "name": "Nag Panchami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
       "id": "varalakshmi-vratam",
       "date": "2027-08-13",
       "name": "Varalakshmi Vratam",
@@ -103,6 +193,36 @@
       "description": "Regional observance; local custom and ritual timing may vary.",
       "sourceStatus": "preliminary",
       "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "raksha-bandhan",
+      "date": "2027-08-17",
+      "name": "Raksha Bandhan",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "krishna-janmashtami",
+      "date": "2027-08-25",
+      "name": "Krishna Janmashtami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "hartalika-teej",
+      "date": "2027-09-03",
+      "name": "Hartalika Teej",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
     },
     {
       "id": "vinayaka-chavithi",
@@ -116,6 +236,86 @@
       "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
     },
     {
+      "id": "pitru-paksha-begins",
+      "date": "2027-09-16",
+      "name": "Pitru Paksha Begins",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "sharad-navratri-begins",
+      "date": "2027-09-30",
+      "name": "Sharad Navratri Begins",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "durga-ashtami",
+      "date": "2027-10-07",
+      "name": "Durga Ashtami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "vijayadashami",
+      "date": "2027-10-09",
+      "name": "Vijayadashami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "sharad-purnima",
+      "date": "2027-10-14",
+      "name": "Sharad Purnima",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "karwa-chauth",
+      "date": "2027-10-18",
+      "name": "Karwa Chauth",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "dhanteras",
+      "date": "2027-10-27",
+      "name": "Dhanteras",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "narak-chaturdashi",
+      "date": "2027-10-28",
+      "name": "Narak Chaturdashi",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
       "id": "deepavali",
       "date": "2027-10-29",
       "name": "Deepavali",
@@ -125,6 +325,104 @@
       "description": "Regional observance; local custom and ritual timing may vary.",
       "sourceStatus": "preliminary",
       "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "diwali",
+      "date": "2027-10-29",
+      "name": "Diwali",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "govardhan-puja",
+      "date": "2027-10-30",
+      "name": "Govardhan Puja",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "bhai-dooj",
+      "date": "2027-10-31",
+      "name": "Bhai Dooj",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "chhath-puja",
+      "date": "2027-11-04",
+      "name": "Chhath Puja",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "dev-uthani-ekadashi",
+      "date": "2027-11-10",
+      "name": "Dev Uthani Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "kartik-purnima",
+      "date": "2027-11-14",
+      "name": "Kartik Purnima",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "vivah-panchami",
+      "date": "2027-12-03",
+      "name": "Vivah Panchami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
+    },
+    {
+      "id": "subrahmanya-shashti",
+      "date": "2027-12-04",
+      "name": "Subrahmanya Shashti",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.kalpanchang.in/festivals/vijayawada/2027"
     }
-  ]
+  ],
+  "coverage": {
+    "firstDate": "2027-01-14",
+    "lastDate": "2027-12-04",
+    "monthsWithEvents": [
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05",
+      "2027-07",
+      "2027-08",
+      "2027-09",
+      "2027-10",
+      "2027-11",
+      "2027-12"
+    ],
+    "note": "Major observance sample from the linked city-specific 2027 calendar; not a complete daily Panchang."
+  }
 }
