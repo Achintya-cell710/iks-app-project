@@ -366,7 +366,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--cy);out
       <button class="tname or term-link" id="tn" type="button" aria-label="Current Tithi" aria-haspopup="dialog" aria-controls="nk-modal"></button>
       <div class="tsub" id="ts"></div>
       <div class="bar" title="Progress through the current Tithi"><i id="tp"></i></div>
-      <div class="tsub" id="te" style="margin-top:8px" aria-live="polite"></div>
+      
     </div>
     <div class="card wide solar-card" id="solar-card" aria-live="polite">
       <small>SUNRISE & SUNSET</small>
@@ -729,7 +729,7 @@ function today(){
   $('#tn').textContent=pak(current.t)+' '+tName(current.t);
   $('#ts').textContent=(el<180?'Waxing Moon':'Waning Moon')+' · Sun–Moon angle '+el.toFixed(1)+'° · live prototype estimate';
   $('#tp').style.width=(into*100).toFixed(0)+'%';
-  $('#te').textContent='Udaya Tithi (06:00 prototype reference): '+pak(udaya.t)+' '+tName(udaya.t);
+
   $('#nk').textContent=NAK[current.nak];$('#yg').textContent=YOG[current.yog];$('#kr').textContent=current.kn;$('#vr').textContent=VAR[now.getDay()];
   $('#il').textContent=Math.round(current.ill*100)+'% of the Moon’s face';
   // wheel
@@ -797,6 +797,7 @@ function activateScreen(id){
   const target=$('#s-'+id);if(target)target.classList.add('on');
   setActiveNav(id);
   $('main').scrollTop=0;
+  if(id==='grahas')requestAnimationFrame(()=>requestAnimationFrame(scrollToCurrentHora));
 }
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>activateScreen(b.dataset.s));
 // Lightweight welcome sequence: tap/click to skip; replayed on each fresh app entry.
@@ -984,10 +985,15 @@ function horaUI(){
     const color=HC[p.planet],on=p===active;
     return `<div class="${on?'now':''}" style="${on?`background:${color};box-shadow:0 0 24px ${color}`:''}"><i style="background:${color}"></i>${p.kind} · ${p.index%12+1}<b>${p.planet}</b><small>${fmt(p.start)} – ${fmt(p.end)}</small></div>`;
   }).join('');
-  scrollToCurrentHora();
+  requestAnimationFrame(scrollToCurrentHora);
 }
 horaUI();setInterval(horaUI,60000);
-function scrollToCurrentHora(){const n=$('#hora .now');if(n)$('#hora').scrollLeft=n.offsetLeft-90}
+function scrollToCurrentHora(){
+  const rail=$('#hora'),active=rail&&rail.querySelector('.now');
+  if(!rail||!active)return;
+  const left=active.offsetLeft-rail.offsetLeft-(rail.clientWidth-active.offsetWidth)/2;
+  rail.scrollTo({left:Math.max(0,left),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
 window.addEventListener('resize',scrollToCurrentHora);
 
 
