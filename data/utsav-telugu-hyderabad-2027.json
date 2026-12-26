@@ -94,6 +94,146 @@
       "sourceUrl": "https://www.telugudesam.com/en/panchangam/festivals/"
     },
     {
+      "id": "varuthini-ekadashi",
+      "date": "2027-05-02",
+      "name": "Varuthini Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "akshaya-trutiya",
+      "date": "2027-05-09",
+      "name": "Akshaya Trutiya",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "mohini-ekadashi",
+      "date": "2027-05-16",
+      "name": "Mohini Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "hanuman-jayanthi",
+      "date": "2027-05-31",
+      "name": "Hanuman Jayanthi",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "apara-ekadashi",
+      "date": "2027-06-01",
+      "name": "Apara Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "nirjala-ekadashi",
+      "date": "2027-06-14",
+      "name": "Nirjala Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "krishnapingala-sankashtahara",
+      "date": "2027-06-22",
+      "name": "Krishnapingala Sankashtahara",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "yogini-ekadashi",
+      "date": "2027-06-30",
+      "name": "Yogini Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "devshayani-ekadashi",
+      "date": "2027-07-14",
+      "name": "Devshayani Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "vasudeva-dwadashi",
+      "date": "2027-07-14",
+      "name": "Vasudeva Dwadashi",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "gajanana-sankashtahara",
+      "date": "2027-07-22",
+      "name": "Gajanana Sankashtahara",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "kamika-ekadashi",
+      "date": "2027-07-29",
+      "name": "Kamika Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "jandhyala-purnima",
+      "date": "2027-08-06",
+      "name": "Jandhyala Purnima",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "shravana-putrada-ekadashi",
+      "date": "2027-08-12",
+      "name": "Shravana Putrada Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
       "id": "varalakshmi-vratam",
       "date": "2027-08-13",
       "name": "Varalakshmi Vratam",
@@ -103,6 +243,56 @@
       "description": "Regional observance; local custom and ritual timing may vary.",
       "sourceStatus": "preliminary",
       "sourceUrl": "https://www.telugudesam.com/en/panchangam/festivals/"
+    },
+    {
+      "id": "raksha-bandhan",
+      "date": "2027-08-17",
+      "name": "Raksha Bandhan",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "heramba-sankashtahara",
+      "date": "2027-08-20",
+      "name": "Heramba Sankashtahara",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "krishna-janmashtami",
+      "date": "2027-08-25",
+      "name": "Krishna Janmashtami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "aja-ekadashi",
+      "date": "2027-08-28",
+      "name": "Aja Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "ganesh-chaturthi",
+      "date": "2027-09-04",
+      "name": "Ganesh Chaturthi",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
     },
     {
       "id": "vinayaka-chavithi",
@@ -116,6 +306,106 @@
       "sourceUrl": "https://www.telugudesam.com/en/panchangam/festivals/"
     },
     {
+      "id": "parivartani-ekadashi",
+      "date": "2027-09-11",
+      "name": "Parivartani Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "ganesh-visarjan",
+      "date": "2027-09-14",
+      "name": "Ganesh Visarjan",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "vighnaraja-sankashtahara",
+      "date": "2027-09-19",
+      "name": "Vighnaraja Sankashtahara",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "indira-ekadashi",
+      "date": "2027-09-26",
+      "name": "Indira Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "navratri-begins",
+      "date": "2027-09-30",
+      "name": "Navratri Begins",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "durga-ashtami",
+      "date": "2027-10-07",
+      "name": "Durga Ashtami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "maha-navami",
+      "date": "2027-10-08",
+      "name": "Maha Navami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "dussehra",
+      "date": "2027-10-09",
+      "name": "Dussehra",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "atla-tadde",
+      "date": "2027-10-18",
+      "name": "Atla Tadde",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "rama-ekadashi",
+      "date": "2027-10-25",
+      "name": "Rama Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
       "id": "deepavali",
       "date": "2027-10-29",
       "name": "Deepavali",
@@ -125,6 +415,115 @@
       "description": "Regional observance; local custom and ritual timing may vary.",
       "sourceStatus": "preliminary",
       "sourceUrl": "https://www.telugudesam.com/en/panchangam/festivals/"
+    },
+    {
+      "id": "lakshmi-puja-diwali",
+      "date": "2027-10-29",
+      "name": "Lakshmi Puja / Diwali",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "nagula-chavithi",
+      "date": "2027-11-02",
+      "name": "Nagula Chavithi",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "devutthana-ekadashi",
+      "date": "2027-11-10",
+      "name": "Devutthana Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "ganadhipa-sankashtahara",
+      "date": "2027-11-17",
+      "name": "Ganadhipa Sankashtahara",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "utpanna-ekadashi",
+      "date": "2027-11-24",
+      "name": "Utpanna Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "naga-panchami",
+      "date": "2027-12-03",
+      "name": "Naga Panchami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "mokshada-ekadashi",
+      "date": "2027-12-09",
+      "name": "Mokshada Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "akhuratha-sankashtahara",
+      "date": "2027-12-16",
+      "name": "Akhuratha Sankashtahara",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
+    },
+    {
+      "id": "saphala-ekadashi",
+      "date": "2027-12-23",
+      "name": "Saphala Ekadashi",
+      "category": "vrat",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited source for calendar context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/telugu/calendar/telugu-calendar.html?geoname-id=1269843&year=2027"
     }
-  ]
+  ],
+  "coverage": {
+    "firstDate": "2027-01-14",
+    "lastDate": "2027-12-23",
+    "monthsWithEvents": [
+      "2027-01",
+      "2027-02",
+      "2027-03",
+      "2027-04",
+      "2027-05",
+      "2027-06",
+      "2027-07",
+      "2027-08",
+      "2027-09",
+      "2027-10",
+      "2027-11",
+      "2027-12"
+    ],
+    "note": "Month-wise major festival sample transcribed from the linked 2027 city calendar; not a complete daily Panchang."
+  }
 }
