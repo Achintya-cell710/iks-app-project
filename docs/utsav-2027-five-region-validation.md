@@ -1,0 +1,79 @@
+# Utsav Darshan — 2027 Five-Region Validation Pilot
+
+Review date: 2026-12-26
+Scope: preliminary date cross-check for five representative cities. This is a research report, not production certification.
+
+## Method and status vocabulary
+- **Cross-checked (single primary web reference):** city-specific regional calendar page found and relevant date read. Requires a second independent reference or a printed/official almanac before production.
+- **Corroborated:** two independent sources or an official notification plus a Panchang source agree on the civil date. A public-holiday notification is corroboration of the declared holiday, not proof of the full ritual rule.
+- **Needs rule review:** date depends on tithi overlap, sunrise, sunset, Pradosh, Bhadra, midnight, solar ingress, or regional practice; do not use date-only data for ritual timing.
+
+## Pilot city matrix
+
+| Region/profile | Reference city | Primary regional reference | Cross-check / official evidence | Current status |
+|---|---|---|---|---|
+| Marathi | Pune, Maharashtra | Drik Marathi 2027 calendar: https://www.drikpanchang.com/marathi/calendar/marathi-calendar.html?geoname-id=1259229&year=2027 | KalPanchang Pune 2027: https://www.kalpanchang.in/festivals/pune/2027 ; Shiv Panchang Pune: https://shivpanchang.com/festivals/2027/pune | Preliminary; regional printed edition review pending |
+| Kannada | Bengaluru, Karnataka | Drik Kannada 2027 calendar: https://www.drikpanchang.com/kannada/calendar/kannada-calendar.html?geoname-id=1277333&year=2027 | Karnataka Govt 2027 holiday notification (Ugadi Apr 7, Varasiddhi Vinayaka Vrata Sep 4, Deepavali Oct 30): https://ifxng3igsmvptlcs.public.blob.vercel-storage.com/doc/event/474f5044-9924-438b-b0d0-6dc1e1e4aaf5-NMWBeAvKollYkhm47B8nyd9Pf78LQ1.pdf ; Kannada calendar Deepavali reference: https://festivals.kannadacalendar.org/deepavali/2027 | Preliminary; note Deepavali date convention conflict to resolve |
+| Tamil | Chennai, Tamil Nadu | Drik Tamil 2027 calendar: https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027 | Puthandu rule and Sankranti moment: https://www.drikpanchang.com/festivals/puthandu/tamil-newyear-date-time.html?geoname-id=1264527&year=2027 | Preliminary; Vakya vs Thirukanitha review required |
+| Gujarati | Ahmedabad, Gujarat | Drik Gujarati 2027 calendar: https://www.drikpanchang.com/gujarati/calendar/gujarati-calendar.html?geoname-id=1279233&year=2027 | Shiv Panchang Gujarati calendar: https://shivpanchang.com/gujarati-calendar/2027 ; Gujarati New Year tithi and date: https://www.drikpanchang.com/festivals/gujarati-newyear/gujarati-newyear-date-time.html?geoname-id=1279233&year=2027 | Preliminary; Gujarati month boundary/Bestu Varas cross-check found |
+| Hindi / Purnimanta | Varanasi, Uttar Pradesh | Drik Hindu calendar 2027: https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?geoname-id=1253405&year=2027 | KalPanchang Varanasi 2027: https://www.kalpanchang.in/festivals/varanasi/2027 ; Holika Dahan muhurta: https://www.drikpanchang.com/festivals/holi/festivals-holika-dahan-timings.html?geoname-id=1253405&year=2027 | Preliminary; Purnimanta month labels and Bhadra/Pradosh rule review required |
+
+## Representative dates observed
+
+### Pune — Marathi
+- Makara Sankranti: 15 Jan 2027.
+- Shakambhari Purnima: 22 Jan 2027.
+- Ganesha Jayanti: 10 Feb 2027.
+- Magha Purnima: 20 Feb 2027.
+- Maha Shivaratri: 6 Mar 2027.
+- Holika Dahan: 21 Mar 2027; Dhulivandan/Rangwali Holi: 22 Mar 2027.
+- Gudi Padwa: 7 Apr 2027.
+- Ganesh Chaturthi: 4 Sep 2027.
+- Lakshmi Pujan / Diwali: 29 Oct 2027.
+Sources: Drik Marathi calendar and Pune cross-check pages above.
+
+### Bengaluru — Kannada
+- Makara Sankranti: 15 Jan 2027.
+- Maha Shivaratri: 6 Mar 2027.
+- Yugadi: 7 Apr 2027; Drik gives Padya tithi 5:20 AM Apr 7 to 4:28 AM Apr 8.
+- Varasiddhi Vinayaka Vrata: 4 Sep 2027.
+- Deepavali requires review: Karnataka Govt holiday notification lists Deepavali on 30 Oct and Naraka Chaturdashi on 28 Oct; a local Kannada calendar page lists Lakshmi Puja/Amavasya on 29 Oct and describes the regional three-day sequence. Preserve each observance separately rather than flattening to one Diwali date.
+Sources: Drik Kannada calendar and Yugadi page; Karnataka Government notification; Kannada Calendar Deepavali page.
+
+### Chennai — Tamil
+- Bhogi: 14 Jan 2027; Pongal: 15 Jan; Mattu Pongal: 16 Jan; Thai Pusam: 22 Jan.
+- Shivaratri: 6 Mar.
+- Puthandu: 14 Apr 2027; Sankranti moment 3:33 PM Chennai local time.
+- Akshaya Thiruthiyai: 9 May.
+- Vinayagar Chathurthi: 4 Sep.
+- Tamil Deepavali: 28 Oct; Lakshmi Puja: 29 Oct.
+- Tamil observances also use solar-month and nakshatra rules; do not derive every event from the generic lunar tithi engine.
+Sources: Drik Tamil 2027 calendar and Puthandu detail page.
+
+### Ahmedabad — Gujarati
+- Gujarati month sequence is shown using Magshar, Posh, Maha, Fagan, Chaitra, etc.; new month boundaries are not interchangeable with a North Indian Purnimanta display.
+- Navratri/Dussehra sequence: Durga Ashtami 7 Oct, Maha Navami 8 Oct, Vijayadashami 9 Oct 2027 in the Drik regional listing.
+- Dhanteras 27 Oct, Diwali/Lakshmi Puja 29 Oct, Govardhan Puja and Bestu Varas (Gujarati New Year) 30 Oct, Bhai Beej 31 Oct.
+- Bestu Varas tithi: Kartik Shukla Pratipada; Drik lists tithi beginning 7:05 PM on Oct 29 and ending 5:51 PM Oct 30.
+Sources: Drik Gujarati 2027 calendar and Gujarati New Year detail; Shiv Panchang Gujarati calendar.
+
+### Varanasi — Hindi / Purnimanta
+- Holika Dahan: 21 Mar 2027; Drik gives local muhurta 6:21 PM–8:32 PM, with Purnima tithi 6:21 PM Mar 21–4:13 PM Mar 22.
+- Rangwali Holi: 22 Mar 2027.
+- KalPanchang lists Holika Dahan on 21 Mar and Holi on 22 Mar; its display explicitly uses Purnimanta month names and shows Amanta equivalents.
+- Diwali: 29 Oct; Raksha Bandhan: 17 Aug; Maha Shivaratri: 6 Mar; Janmashtami: 25 Aug; Ganesh Chaturthi: 4 Sep.
+Sources: Drik Varanasi Hindu calendar, Drik Holika Dahan detail and KalPanchang Varanasi.
+
+## Issues found and corrections applied to the Pune preview dataset
+1. Magha Purnima was incorrectly stored as 21 Feb; changed to 20 Feb 2027 based on the Pune Marathi calendar reference.
+2. The previous single event "Holi / Holika Dahan" on 21 Mar conflated two observances. It is now Holika Dahan on 21 Mar; Rangwali Holi is separately listed on 22 Mar.
+3. Phalguna Purnima was moved from 21 Mar to 22 Mar in the event dataset to represent the tithi date shown by the calendar listing. Ritual observance date and tithi civil date must remain distinct fields in the final schema.
+4. No other region's events have been imported into the app from this pilot. The five regional profiles remain "research/validation only" until source authority, methodology and data rights pass review.
+
+## Production gate — not yet passed
+- The city-specific online references are useful, but most pilot comparisons still need a second genuinely independent regional almanac or a printed/official edition.
+- Obtain and record the 2027 editions for Kalnirnay Middle Maharashtra/Pune; a Karnataka Kannada Panchanga; a Tamil Panchangam with its Vakya/Thirukanitha method explicitly selected; a Gujarati Ahmedabad almanac; and a Varanasi/North Indian Purnimanta Panchang.
+- Validate tithi start/end instants, sunrise/sunset, timezone and the actual observance rule for each festival.
+- Resolve Karnataka Deepavali public-holiday vs local-calendar sequence before displaying a single "Deepavali" badge.
+- Review source terms and secure permission before reproducing publisher calendar data.
+- Do not label a regional dataset production-ready until regional reviewer sign-off is recorded.
