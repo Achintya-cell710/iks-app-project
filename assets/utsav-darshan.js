@@ -23,7 +23,7 @@
   function location(){ return typeof currentLocation!=='undefined'&&currentLocation?currentLocation:null; }
   function autoProfile(){
     const loc=location(); if(!loc||!loc.state) return null;
-    return profiles.find(p=>p.states.includes(loc.state)) || profiles[0];
+    return profiles.find(p=>p.states.includes(loc.state)) || null;
   }
   function activeProfile(){
     return calendarMode==='manual' ? profiles.find(p=>p.id===manualCalendar) : autoProfile();
@@ -101,7 +101,7 @@
       cell.title=matches.map(e=>e.name+' — '+e.mr).join('\n');
     });
   }
-  function refresh(){renderLists();renderCalendar();}
+  function clearSelectedDetails(){\n    const target=$('utsav-detail');\n    if(target) target.textContent='Choose an observance from the currently selected calendar to see its details.';\n  }\n  function refresh(){clearSelectedDetails();renderLists();renderCalendar();}
   function bind(){
     const filters=$('utsav-filters');
     if(filters)filters.addEventListener('click',e=>{
