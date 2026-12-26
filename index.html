@@ -45,6 +45,20 @@ h1,h2,.or{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:.04em}
 .bar{width:100%;height:6px;border-radius:9px;background:var(--glass);margin-top:12px;overflow:hidden;border:1px solid var(--line)}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--saf),var(--gold),var(--cy));box-shadow:0 0 14px var(--saf)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.today-section-title{font-size:14px;letter-spacing:.04em;color:var(--gold);margin:16px 2px 9px}
+.today-primary .card{min-height:66px;display:flex;flex-direction:column;justify-content:center}
+.today-primary .term-link{font-size:15px;text-align:left}
+.today-more{margin-top:12px;padding:11px 13px}
+.today-more .grid{margin-top:12px}
+.today-festivals{margin-top:14px}
+.today-festivals .card{margin:0}
+#s-today .hero{margin:6px 0 10px}
+#s-today .moonw{width:min(210px,58vw);height:min(210px,58vw)}
+#s-today .solar-card{padding:11px 14px}
+#s-today .solar-times{margin:5px 0 0}
+#s-today .solar-times b{font-size:18px!important}
+@media(min-width:900px){#s-today .hero{max-width:620px;margin:8px auto 14px}#s-today .today-primary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 .card{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);border-radius:18px;padding:13px 14px}
 .card small{display:block;color:var(--mut);font-size:11.5px;margin-bottom:3px}
 .card b{font-weight:600;font-size:15px}
@@ -320,21 +334,30 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
       <div class="bar" title="Progress through the current Tithi"><i id="tp"></i></div>
       <div class="tsub" id="te" style="margin-top:8px" aria-live="polite"></div>
     </div>
-    <div class="grid">
+    <div class="card wide solar-card" id="solar-card" aria-live="polite">
+      <small>SUNRISE & SUNSET</small>
+      <div class="solar-times"><div><span>☀ Sunrise</span><b id="solar-rise">—</b></div><div><span>☾ Sunset</span><b id="solar-set">—</b></div></div>
+    </div>
+    <h2 class="today-section-title">Today's Panchang</h2>
+    <div class="grid today-primary">
       <div class="card"><small>Nakshatra</small><button class="term-link" id="nk" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
       <div class="card"><small>Yoga</small><button class="term-link" id="yg" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
       <div class="card"><small>Karana</small><button class="term-link" id="kr" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
       <div class="card"><small>Vara</small><button class="term-link" id="vr" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
-      <div class="card wide"><small>UPCOMING IN MAHARASHTRA · पुढील सण</small><div id="today-utsav-list" class="utsav-list"></div></div>
-      <div class="card wide"><small>Moon lit tonight</small><b id="il"></b></div>
-      <div class="card"><small>Nakshatra pada</small><b id="pd"></b></div>
-      <div class="card"><small>Nakshatra lord</small><b id="nl"></b></div>
-      <div class="card"><small>Sub-lord</small><b id="sb"></b></div>
-      <div class="card"><small>Hora now</small><b id="hr"></b></div>
     </div>
-    <div class="card wide solar-card" id="solar-card" aria-live="polite">
-      <small>SUNRISE & SUNSET</small>
-      <div class="solar-times"><div><span>☀ Sunrise</span><b id="solar-rise">—</b></div><div><span>☾ Sunset</span><b id="solar-set">—</b></div></div>
+    <details class="today-more">
+      <summary>More details</summary>
+      <div class="grid today-secondary">
+        <div class="card"><small>Moon lit tonight</small><b id="il"></b></div>
+        <div class="card"><small>Nakshatra pada</small><b id="pd"></b></div>
+        <div class="card"><small>Nakshatra lord</small><b id="nl"></b></div>
+        <div class="card"><small>Sub-lord</small><b id="sb"></b></div>
+        <div class="card wide"><small>Hora now</small><b id="hr"></b></div>
+      </div>
+    </details>
+    <div class="today-festivals">
+      <h2 class="today-section-title">Upcoming festivals</h2>
+      <div class="card wide"><small>UPCOMING IN MAHARASHTRA · पुढील सण</small><div id="today-utsav-list" class="utsav-list"></div></div>
     </div>
     <a class="web" href="https://mohamadziyanchaudhari.github.io/IKS-Project/#panchang" target="_blank" rel="noopener noreferrer"><span>Visit our website for more info</span><b>↗</b></a>
   </section>
