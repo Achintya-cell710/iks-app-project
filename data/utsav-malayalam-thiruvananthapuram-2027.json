@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0",
+  "region": "Kerala",
+  "profileId": "malayalam",
+  "referenceLocation": {
+    "city": "Thiruvananthapuram",
+    "state": "Kerala",
+    "country": "India"
+  },
+  "year": 2027,
+  "calendarBasis": "City-specific festival reference list. Dates are preliminary and require regional Panchang cross-check; this is not a complete daily Panchang.",
+  "source": {
+    "name": "Drik Panchang — 2027 Malayalam Festivals Calendar for Thiruvananthapuram",
+    "url": "https://www.drikpanchang.com/malayalam/calendar/malayalam-calendar.html?geoname-id=1254163&year=2027",
+    "accessed": "2026-12-26"
+  },
+  "status": "preliminary",
+  "events": [
+    {
+      "id": "makara-sankramam",
+      "date": "2027-01-15",
+      "name": "Makaram Sankramam",
+      "native": "മകരസംക്രമം",
+      "category": "festival",
+      "tithi": "Dhanu to Makaram solar transit",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/malayalam/calendar/malayalam-calendar.html?geoname-id=1254163&year=2027"
+    },
+    {
+      "id": "makaravilakku",
+      "date": "2027-01-15",
+      "name": "Makaravilakku",
+      "native": "മകരവിളക്ക്",
+      "category": "festival",
+      "tithi": "Malayalam solar calendar",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/malayalam/calendar/malayalam-calendar.html?geoname-id=1254163&year=2027"
+    },
+    {
+      "id": "attukal-pongala",
+      "date": "2027-02-22",
+      "name": "Attukal Pongala",
+      "native": "ആറ്റുകാൽ പൊങ്കാല",
+      "category": "festival",
+      "tithi": "Malayalam calendar",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/malayalam/calendar/malayalam-calendar.html?geoname-id=1254163&year=2027"
+    },
+    {
+      "id": "shivarathri",
+      "date": "2027-03-06",
+      "name": "Shivarathri",
+      "native": "ശിവരാത്രി",
+      "category": "festival",
+      "tithi": "Magha Krishna Chaturdashi",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/malayalam/calendar/malayalam-calendar.html?geoname-id=1254163&year=2027"
+    },
+    {
+      "id": "vishu",
+      "date": "2027-04-15",
+      "name": "Vishu",
+      "native": "വിഷു",
+      "category": "festival",
+      "tithi": "Malayalam solar calendar",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/malayalam/calendar/malayalam-calendar.html?geoname-id=1254163&year=2027"
+    },
+    {
+      "id": "thrissur-pooram",
+      "date": "2027-04-17",
+      "name": "Thrissur Pooram",
+      "native": "തൃശ്ശൂർ പൂരം",
+      "category": "festival",
+      "tithi": "Malayalam calendar",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/malayalam/calendar/malayalam-calendar.html?geoname-id=1254163&year=2027"
+    },
+    {
+      "id": "onam",
+      "date": "2027-09-12",
+      "name": "Thiruvonam / Onam",
+      "native": "തിരുവോണം / ഓണം",
+      "category": "festival",
+      "tithi": "Chingam month, Thiruvonam Nakshatra",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/malayalam/calendar/malayalam-calendar.html?geoname-id=1254163&year=2027"
+    },
+    {
+      "id": "navarathri",
+      "date": "2027-09-30",
+      "name": "Navarathri",
+      "native": "നവരാത്രി",
+      "category": "festival",
+      "tithi": "Ashwina Shukla Pradhama",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/malayalam/calendar/malayalam-calendar.html?geoname-id=1254163&year=2027"
+    }
+  ]
+}
