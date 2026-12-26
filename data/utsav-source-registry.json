@@ -1,0 +1,448 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-26",
+  "policy": {
+    "use": "Research and independent validation only until written permission/licensing is reviewed. Do not scrape or republish publisher calendar content.",
+    "date_authority": "Use astronomical computation plus a regionally appropriate observance rule. Treat printed almanacs, temple calendars and online Panchangs as comparison references, not interchangeable authorities.",
+    "status_definitions": {
+      "primary_candidate": "Relevant official or established regional publisher; candidate for primary comparison after methodology and rights review.",
+      "cross_check": "Useful independent comparison source; not the sole authority for a regional tradition.",
+      "official_reference": "Official institutional publication/reference for the named tradition or astronomical baseline.",
+      "needs_validation": "Potential source identified; authority, calculation method, current edition or coverage needs further review.",
+      "not_connected": "No validated regional event dataset or calculation profile is integrated in the webpage preview."
+    }
+  },
+  "sources": [
+    {
+      "id": "imd-rashtriya-panchang",
+      "name": "Rashtriya Panchang",
+      "publisher": "India Meteorological Department — Positional Astronomy Centre",
+      "url": "https://mausam.imd.gov.in/responsive/rashtriyPanchang.php",
+      "kind": "official_reference",
+      "languages": [
+        "Hindi",
+        "English",
+        "Assamese",
+        "Bengali",
+        "Gujarati",
+        "Kannada",
+        "Malayalam",
+        "Marathi",
+        "Odia",
+        "Punjabi",
+        "Sanskrit",
+        "Tamil",
+        "Telugu",
+        "Urdu"
+      ],
+      "coverage": "National astronomical/calendar baseline; published language editions; four-city sunrise/sunset tables noted in publication description.",
+      "use": "Astronomical cross-check for tithi, nakshatra, yoga, karana, solar/lunar data and principal festivals.",
+      "limitations": "Standardised national reference; does not replace all local/regional observance conventions. Check edition year and geographic table scope.",
+      "rights": "Publication reuse/licensing terms must be checked before extracting or republishing."
+    },
+    {
+      "id": "drik-panchang",
+      "name": "Drik Panchang",
+      "publisher": "Drik Panchang",
+      "url": "https://www.drikpanchang.com/",
+      "kind": "cross_check",
+      "languages": [
+        "Hindi",
+        "Marathi",
+        "Kannada",
+        "Gujarati",
+        "Tamil",
+        "Telugu",
+        "Malayalam",
+        "Bengali",
+        "Odia",
+        "Assamese",
+        "Punjabi",
+        "English"
+      ],
+      "coverage": "Location-based online Panchang and regional calendar pages.",
+      "use": "Independent location-specific comparison of tithi, sunrise and festival dates; supports regional calendar views.",
+      "limitations": "Not a universal authority for every sampradaya or local temple practice. Record calculation options and city for each comparison.",
+      "rights": "Terms and permissions must be reviewed; do not scrape or republish calendar content without permission."
+    },
+    {
+      "id": "kalnirnay",
+      "name": "Kalnirnay",
+      "publisher": "Sumangal Press Pvt. Ltd.",
+      "url": "https://www.kalnirnay.com/about-us",
+      "kind": "primary_candidate",
+      "languages": [
+        "Marathi",
+        "Hindi",
+        "Gujarati",
+        "Tamil",
+        "Telugu",
+        "Kannada",
+        "English"
+      ],
+      "coverage": "Regional language almanacs; Marathi variants include Mumbai, Kolhapur/Konkan, Upper Maharashtra and Middle Maharashtra/Pune.",
+      "use": "Strong regional almanac candidate for Marathi and its supported language editions.",
+      "limitations": "Edition-specific customs and geographic variants need to be recorded. Validate exact observance method with publisher/subject reviewer.",
+      "rights": "Commercial publication. Written permission/licence required before digitising or reproducing its data."
+    },
+    {
+      "id": "ttd-panchangam",
+      "name": "TTD Calendars and Panchangam",
+      "publisher": "Tirumala Tirupati Devasthanams",
+      "url": "https://ttdevasthanams.ap.gov.in/",
+      "kind": "primary_candidate",
+      "languages": [
+        "Telugu"
+      ],
+      "coverage": "Temple-associated calendar and publications; 2027 calendar availability announced by TTD.",
+      "use": "Regional/temple cross-check for Telugu observances and Tirumala-specific festival practice.",
+      "limitations": "Temple-specific schedule may not represent every Telugu community or all Andhra/Telangana locations.",
+      "rights": "Official publication; confirm reuse permission before digitisation."
+    },
+    {
+      "id": "sgpc-nanakshahi",
+      "name": "Nanakshahi Calendar and Jantri",
+      "publisher": "Shiromani Gurdwara Parbandhak Committee",
+      "url": "https://sgpc.net/nanakshahi-calendar/",
+      "kind": "official_reference",
+      "languages": [
+        "Punjabi",
+        "English"
+      ],
+      "coverage": "Sikh Nanakshahi calendar; annual official calendar and Jantri.",
+      "use": "Primary official institutional reference for Sikh calendar events in the SGPC context.",
+      "limitations": "Document differences in community acceptance or revisions where applicable.",
+      "rights": "Review SGPC terms before reproducing content."
+    },
+    {
+      "id": "sgpc-live-calendar",
+      "name": "SGPC Nanakshahi upcoming calendar",
+      "publisher": "SGPC",
+      "url": "https://hs.sgpc.net/upcoming/calendar.php",
+      "kind": "official_reference",
+      "languages": [
+        "Punjabi",
+        "English"
+      ],
+      "coverage": "Dated upcoming Nanakshahi events and observances.",
+      "use": "Cross-check dates and event naming against the annual SGPC calendar.",
+      "limitations": "Use the relevant annual calendar as the governing reference; verify update date.",
+      "rights": "Review reuse terms."
+    },
+    {
+      "id": "sjta-approved-panjikas",
+      "name": "SJTA-approved Odia Panjikas",
+      "publisher": "Shree Jagannath Temple Administration and approved Panjika publishers",
+      "url": "https://ommcomnews.com/odisha-news/sjta-approves-five-panjikas-for-2026-27-warns-of-strict-action-against-errors/",
+      "kind": "primary_candidate",
+      "languages": [
+        "Odia"
+      ],
+      "coverage": "Odia Panjikas approved for Shree Jagannath Temple ritual and festival scheduling for 2026–27; named publishers include Kohinoor, Radharaman, Bhagyadeep, Arunodaya and G.N. Tripathi.",
+      "use": "Important temple-authority reconciliation reference for Jagannath temple observances.",
+      "limitations": "News report documents approval; obtain direct SJTA notice and publisher editions before production use. Temple ritual dates may differ from general household observance.",
+      "rights": "Publisher and SJTA permissions required."
+    },
+    {
+      "id": "gupta-press-panjika",
+      "name": "Gupta Press Panjika",
+      "publisher": "Gupta Press",
+      "url": "https://www.guptapress.com/",
+      "kind": "primary_candidate",
+      "languages": [
+        "Bengali"
+      ],
+      "coverage": "Traditional Bengali almanac publishing.",
+      "use": "Candidate for Bengali calendar conventions and regional observance comparison.",
+      "limitations": "Confirm current edition, calculation tradition and exact publisher source before adopting.",
+      "rights": "Commercial publication; obtain permission."
+    },
+    {
+      "id": "mathrubhumi-panchangam",
+      "name": "Mathrubhumi Panchangam",
+      "publisher": "Mathrubhumi Books",
+      "url": "https://www.mbibooks.com/",
+      "kind": "primary_candidate",
+      "languages": [
+        "Malayalam"
+      ],
+      "coverage": "Malayalam annual Panchangam publications.",
+      "use": "Candidate for Kerala/Malayalam regional observance review.",
+      "limitations": "Confirm edition methodology and whether the calendar reflects the intended regional tradition.",
+      "rights": "Commercial publication; obtain permission."
+    },
+    {
+      "id": "kannan-panchangam",
+      "name": "Kannan Panchangam",
+      "publisher": "Kannan Panchangam publisher",
+      "url": "https://www.kannanspanchangam.com/",
+      "kind": "needs_validation",
+      "languages": [
+        "Tamil"
+      ],
+      "coverage": "Tamil Panchangam candidate.",
+      "use": "Potential comparison source for Tamil calendar calculations.",
+      "limitations": "Verify publisher identity, current edition and Vakya/Drik method before use.",
+      "rights": "Permission required."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "hindi",
+      "label": "Hindi Panchang",
+      "languages": [
+        "Hindi"
+      ],
+      "suggested_regions": [
+        "Delhi",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "Madhya Pradesh",
+        "Bihar",
+        "Chhattisgarh",
+        "Jharkhand",
+        "Haryana",
+        "Rajasthan",
+        "Himachal Pradesh"
+      ],
+      "primary_source_ids": [
+        "imd-rashtriya-panchang"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang",
+        "kalnirnay"
+      ],
+      "status": "not_connected"
+    },
+    {
+      "id": "marathi",
+      "label": "Marathi Panchang",
+      "languages": [
+        "Marathi"
+      ],
+      "suggested_regions": [
+        "Maharashtra"
+      ],
+      "primary_source_ids": [
+        "kalnirnay",
+        "imd-rashtriya-panchang"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang"
+      ],
+      "status": "partial_preview_data"
+    },
+    {
+      "id": "kannada",
+      "label": "Kannada Panchanga",
+      "languages": [
+        "Kannada"
+      ],
+      "suggested_regions": [
+        "Karnataka"
+      ],
+      "primary_source_ids": [
+        "imd-rashtriya-panchang",
+        "kalnirnay"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang"
+      ],
+      "status": "not_connected"
+    },
+    {
+      "id": "gujarati",
+      "label": "Gujarati Panchang",
+      "languages": [
+        "Gujarati"
+      ],
+      "suggested_regions": [
+        "Gujarat"
+      ],
+      "primary_source_ids": [
+        "imd-rashtriya-panchang",
+        "kalnirnay"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang"
+      ],
+      "status": "not_connected"
+    },
+    {
+      "id": "tamil",
+      "label": "Tamil Panchangam",
+      "languages": [
+        "Tamil"
+      ],
+      "suggested_regions": [
+        "Tamil Nadu"
+      ],
+      "primary_source_ids": [
+        "imd-rashtriya-panchang"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang",
+        "kannan-panchangam"
+      ],
+      "methodology_note": "Explicitly distinguish Vakya and Drik/Thirukanitha traditions.",
+      "status": "not_connected"
+    },
+    {
+      "id": "telugu",
+      "label": "Telugu Panchangam",
+      "languages": [
+        "Telugu"
+      ],
+      "suggested_regions": [
+        "Andhra Pradesh",
+        "Telangana"
+      ],
+      "primary_source_ids": [
+        "ttd-panchangam",
+        "imd-rashtriya-panchang"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang"
+      ],
+      "status": "not_connected"
+    },
+    {
+      "id": "malayalam",
+      "label": "Malayalam Panchangam",
+      "languages": [
+        "Malayalam"
+      ],
+      "suggested_regions": [
+        "Kerala"
+      ],
+      "primary_source_ids": [
+        "mathrubhumi-panchangam",
+        "imd-rashtriya-panchang"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang"
+      ],
+      "status": "not_connected"
+    },
+    {
+      "id": "bengali",
+      "label": "Bengali Panjika",
+      "languages": [
+        "Bengali"
+      ],
+      "suggested_regions": [
+        "West Bengal",
+        "Tripura"
+      ],
+      "primary_source_ids": [
+        "gupta-press-panjika",
+        "imd-rashtriya-panchang"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang"
+      ],
+      "status": "not_connected"
+    },
+    {
+      "id": "odia",
+      "label": "Odia Panji",
+      "languages": [
+        "Odia"
+      ],
+      "suggested_regions": [
+        "Odisha"
+      ],
+      "primary_source_ids": [
+        "sjta-approved-panjikas",
+        "imd-rashtriya-panchang"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang"
+      ],
+      "status": "not_connected"
+    },
+    {
+      "id": "assamese",
+      "label": "Assamese Panjika",
+      "languages": [
+        "Assamese"
+      ],
+      "suggested_regions": [
+        "Assam"
+      ],
+      "primary_source_ids": [
+        "imd-rashtriya-panchang"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang"
+      ],
+      "status": "not_connected"
+    },
+    {
+      "id": "punjabi",
+      "label": "Punjabi Calendar",
+      "languages": [
+        "Punjabi"
+      ],
+      "suggested_regions": [
+        "Punjab"
+      ],
+      "primary_source_ids": [
+        "sgpc-nanakshahi",
+        "imd-rashtriya-panchang"
+      ],
+      "secondary_source_ids": [
+        "sgpc-live-calendar"
+      ],
+      "status": "not_connected"
+    },
+    {
+      "id": "kashmiri",
+      "label": "Kashmiri Calendar",
+      "languages": [
+        "Kashmiri"
+      ],
+      "suggested_regions": [
+        "Jammu and Kashmir"
+      ],
+      "primary_source_ids": [
+        "imd-rashtriya-panchang"
+      ],
+      "secondary_source_ids": [
+        "drik-panchang"
+      ],
+      "status": "needs_source_research"
+    },
+    {
+      "id": "jain",
+      "label": "Jain Panchang",
+      "languages": [
+        "Hindi",
+        "Gujarati"
+      ],
+      "suggested_regions": [
+        "India"
+      ],
+      "primary_source_ids": [],
+      "secondary_source_ids": [],
+      "status": "needs_source_research",
+      "methodology_note": "Identify Digambara and Shvetambara authorities separately; do not collapse sect-specific observance differences."
+    },
+    {
+      "id": "buddhist",
+      "label": "Buddhist Calendars",
+      "languages": [
+        "Pali",
+        "Sanskrit",
+        "regional languages"
+      ],
+      "suggested_regions": [
+        "India"
+      ],
+      "primary_source_ids": [],
+      "secondary_source_ids": [],
+      "status": "needs_source_research",
+      "methodology_note": "Identify tradition and monastery/community authority; lunar calendars differ across Buddhist traditions."
+    }
+  ]
+}
