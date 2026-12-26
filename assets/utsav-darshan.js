@@ -16,6 +16,41 @@
     '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
   }[c]));
 
+  function selectedLocation() {
+    return typeof currentLocation !== 'undefined' && currentLocation ? currentLocation : null;
+  }
+  function isMaharashtraSelected() {
+    const location = selectedLocation();
+    return !!location && location.state === 'Maharashtra' &&
+      (!location.country || location.country === 'India' || location.country === 'IN');
+  }
+  function locationLabel() {
+    const location = selectedLocation();
+    if (!location) return 'No location selected';
+    return [location.name, location.state].filter(Boolean).join(', ');
+  }
+  function updateScopeLabels() {
+    const location = selectedLocation();
+    const homeHeading = document.querySelector('#s-today .card.wide small');
+    const intro = document.querySelector('.utsav-intro .note');
+    if (homeHeading) homeHeading.textContent = isMaharashtraSelected()
+      ? 'UPCOMING IN MAHARASHTRA · पुढील सण'
+      : 'UTSAV DARSHAN · LOCATION COVERAGE';
+    const scopeMessage = isMaharashtraSelected()
+      ? 'Maharashtra observances · dates are referenced to Pune, 2027. Tithi-based dates may differ by city, sunrise convention or sampradaya. Selected location: ' + locationLabel() + '.'
+      : 'This preview currently contains Maharashtra observances only. Selected location: ' +
+        locationLabel() + '. Choose a Maharashtra city to see this regional festival list. We will add matching festival calendars for other states separately.';
+    if (intro) intro.textContent = scopeMessage;
+    const home = $('today-utsav-list');
+    if (home && !isMaharashtraSelected()) {
+      home.innerHTML = '<div class="utsav-empty">' + esc(scopeMessage) + '</div>';
+    }
+    const list = $('utsav-list');
+    if (list && !isMaharashtraSelected()) {
+      list.innerHTML = '<div class="utsav-empty">' + esc(scopeMessage) + '</div>';
+    }
+  }
+
   function eventCard(event, index) {
     const date = localDate(event.date);
     return '<button type="button" class="utsav-item" data-utsav-index="' + index + '">' +
@@ -37,6 +72,7 @@
 
   function renderLists() {
     if (!calendarData) return;
+    if (!isMaharashtraSelected()) { updateScopeLabels(); return; }
     const events = calendarData.events;
     const list = $('utsav-list');
     if (list) {
@@ -55,59 +91,29 @@
         ? upcoming.map(x => eventCard(x.event, x.index)).join('')
         : '<div class="utsav-empty">No upcoming observances in this sample calendar.</div>';
     }
+    updateScopeLabels();
   }
 
   function renderCalendarAnnotations() {
     if (!calendarData || !$('cal')) return;
     const cells = $('cal').querySelectorAll('.cell');
     cells.forEach(cell => {
+      cell.querySelectorAll('.festival-dot').forEach(dot => dot.remove());
+      cell.classList.remove('has-utsav');
+      if (!isMaharashtraSelected()) return;
       const day = String(Number(cell.dataset.d)).padStart(2, '0');
-      const year = cur.getFullYear();
-      const month = String(cur.getMonth() + 1).padStart(2, '0');
-      const iso = year + '-' + month + '-' + day;
+      const iso = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0') + '-' + day;
       const matches = calendarData.events.filter(event => event.date === iso);
       if (!matches.length) return;
       cell.classList.add('has-utsav');
-      if (!cell.querySelector('.festival-dot')) {
-        const marker = document.createElement('span');
-        marker.className = 'festival-dot';
-        marker.textContent = matches[0].mr;
-        cell.appendChild(marker);
-      }
+      const marker = document.createElement('span');
+      marker.className = 'festival-dot';
+      marker.textContent = matches[0].mr;
+      cell.appendChild(marker);
       cell.title = matches.map(event => event.name + ' — ' + event.mr).join('\n');
       cell.setAttribute('aria-label', 'Day ' + Number(day) + ': ' +
         matches.map(event => event.name).join(', '));
     });
-
-    const selectedIso = cur.getFullYear() === sel.getFullYear() &&
-      cur.getMonth() === sel.getMonth()
-      ? cur.getFullYear() + '-' + String(cur.getMonth()+1).padStart(2,'0') + '-' +
-        String(sel.getDate()).padStart(2,'0')
-      : sel.getFullYear() + '-' + String(sel.getMonth()+1).padStart(2,'0') + '-' +
-        String(sel.getDate()).padStart(2,'0');
-    const selectedEvents = calendarData.events.filter(event => event.date === selectedIso);
-    const dayCard = $('cd');
-    if (dayCard && selectedEvents.length) {
-      const detail = document.createElement('div');
-      detail.className = 'utsav-detail';
-      detail.innerHTML = '<b>उत्सव दर्शन</b>' + selectedEvents.map(event =>
-        '<div style="margin-top:8px"><strong>' + esc(event.name) +
-        '</strong><span class="mr-name">' + esc(event.mr) +
-        '</span><small>' + esc(event.tithi) + '</small></div>'
-      ).join('');
-      dayCard.appendChild(detail);
-    }
-  }
-
-  function updateLocationNote() {
-    const note = document.querySelector('.utsav-intro .note');
-    if (!note) return;
-    const location = typeof currentLocation !== 'undefined' ? currentLocation : null;
-    if (location && location.state === 'Maharashtra') {
-      note.textContent = 'Maharashtra observances · dates referenced to Pune, 2027. Tithi-based dates may differ by city, sunrise convention or sampradaya.';
-    } else {
-      note.textContent = 'Maharashtra observances · sample dates referenced to Pune, 2027. Choose a Maharashtra city for regional context; this preview does not yet recalculate festival dates for each city.';
-    }
   }
 
   function bindUI() {
@@ -123,7 +129,7 @@
 
     document.addEventListener('click', event => {
       const button = event.target.closest('[data-utsav-index]');
-      if (!button || !calendarData) return;
+      if (!button || !calendarData || !isMaharashtraSelected()) return;
       const item = calendarData.events[Number(button.dataset.utsavIndex)];
       if (!item) return;
       showDetails(item);
@@ -134,7 +140,7 @@
     const calendar = $('cal');
     if (calendar) calendar.addEventListener('click', event => {
       const cell = event.target.closest('.cell');
-      if (!cell || !calendarData) return;
+      if (!cell || !calendarData || !isMaharashtraSelected()) return;
       const iso = cur.getFullYear() + '-' + String(cur.getMonth()+1).padStart(2,'0') +
         '-' + String(Number(cell.dataset.d)).padStart(2,'0');
       const item = calendarData.events.find(entry => entry.date === iso);
@@ -145,7 +151,7 @@
       button.addEventListener('click', renderLists));
     const locationButton = $('locb');
     if (locationButton) locationButton.addEventListener('click', () =>
-      setTimeout(updateLocationNote, 0));
+      setTimeout(() => { updateScopeLabels(); renderLists(); renderCalendarAnnotations(); }, 0));
   }
 
   async function init() {
@@ -155,7 +161,6 @@
       if (!response.ok) throw new Error('HTTP ' + response.status);
       calendarData = await response.json();
       if (!calendarData || !Array.isArray(calendarData.events)) throw new Error('Invalid event data');
-
       const originalCalendar = window.cal;
       if (typeof originalCalendar === 'function') {
         window.cal = function () {
@@ -165,7 +170,20 @@
       }
       renderLists();
       renderCalendarAnnotations();
-      updateLocationNote();
+      updateScopeLabels();
+      // The location picker calls setLoc for GPS and manual selection.
+      const originalSetLoc = window.setLoc;
+      if (typeof originalSetLoc === 'function') {
+        window.setLoc = function () {
+          const result = originalSetLoc.apply(this, arguments);
+          renderLists();
+          renderCalendarAnnotations();
+          return result;
+        };
+      }
+      const locationPicker = $('sw');
+      if (locationPicker) locationPicker.addEventListener('click', () =>
+        setTimeout(() => { renderLists(); renderCalendarAnnotations(); }, 0));
     } catch (error) {
       const message = 'Utsav Darshan data could not be loaded. Refresh the page to try again.';
       if ($('utsav-list')) $('utsav-list').innerHTML = '<div class="utsav-empty">' + message + '</div>';
