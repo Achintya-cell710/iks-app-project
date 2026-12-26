@@ -1,0 +1,634 @@
+{
+  "schemaVersion": "1.0",
+  "region": "Maharashtra",
+  "referenceLocation": {
+    "city": "Pune",
+    "state": "Maharashtra",
+    "country": "India"
+  },
+  "year": 2027,
+  "calendarBasis": "Curated Marathi festival calendar reference for Pune; tithi observance may vary by locality, sunrise convention and sampradaya.",
+  "source": {
+    "name": "Drik Panchang — 2027 Marathi Festivals Calendar for Pune",
+    "url": "https://www.drikpanchang.com/marathi/calendar/marathi-calendar.html?geoname-id=1259229&year=2027",
+    "accessed": "2026-12-26"
+  },
+  "events": [
+    {
+      "id": "makara-sankranti",
+      "date": "2027-01-15",
+      "name": "Makara Sankranti",
+      "mr": "मकर संक्रांत",
+      "category": "festival",
+      "tithi": "Solar transition: Dhanu → Makara",
+      "description": "Marks the Sun’s transition into Makara. In Maharashtra it is associated with the exchange of tilgul and wishes for goodwill.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "shakambhari-purnima",
+      "date": "2027-01-22",
+      "name": "Shakambhari Purnima",
+      "mr": "शाकंभरी पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Pausha Shukla Purnima",
+      "description": "A full-moon observance associated with Goddess Shakambhari. Local observance customs can differ.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "magha-amavasya",
+      "date": "2027-02-06",
+      "name": "Magha Amavasya",
+      "mr": "माघ अमावस्या",
+      "category": "amavasya",
+      "tithi": "Magha Krishna Amavasya",
+      "description": "New-moon tithi in the month of Magha; ritual observances vary by tradition.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "ganesha-jayanti",
+      "date": "2027-02-10",
+      "name": "Ganesha Jayanti",
+      "mr": "गणेश जयंती",
+      "category": "jayanti",
+      "tithi": "Magha Shukla Chaturthi",
+      "description": "The Magha Shukla Chaturthi observance marking the birth of Ganesha; also known in Maharashtra as Maghi Ganesh Jayanti.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "vasant-panchami",
+      "date": "2027-02-11",
+      "name": "Vasant Panchami",
+      "mr": "वसंत पंचमी",
+      "category": "festival",
+      "tithi": "Magha Shukla Panchami",
+      "description": "Welcomes the spring season and is associated with Saraswati worship and learning.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "shivaji-jayanti",
+      "date": "2027-02-19",
+      "name": "Chhatrapati Shivaji Maharaj Jayanti",
+      "mr": "छत्रपती शिवाजी महाराज जयंती",
+      "category": "jayanti",
+      "tithi": "Maharashtra public observance date",
+      "description": "Commemorates Chhatrapati Shivaji Maharaj. The Maharashtra government lists this as the state observance date.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "magha-purnima",
+      "date": "2027-02-20",
+      "name": "Magha Purnima",
+      "mr": "माघ पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Magha Shukla Purnima",
+      "description": "The full-moon observance of the Magha month.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "maha-shivaratri",
+      "date": "2027-03-06",
+      "name": "Maha Shivaratri",
+      "mr": "महाशिवरात्री",
+      "category": "festival",
+      "tithi": "Magha Krishna Chaturdashi",
+      "description": "A major night-long observance dedicated to Shiva, associated with prayer, fasting and vigil.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "somavati-amavasya-mar",
+      "date": "2027-03-08",
+      "name": "Somavati Amavasya",
+      "mr": "सोमवती अमावस्या",
+      "category": "amavasya",
+      "tithi": "Magha Krishna Amavasya",
+      "description": "Amavasya falling on a Monday; traditionally observed with prayers and ancestor-related rites in some traditions.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "holi",
+      "date": "2027-03-21",
+      "name": "Holika Dahan",
+      "mr": "होलिका दहन",
+      "category": "festival",
+      "tithi": "Phalguna Shukla Purnima",
+      "description": "The ritual bonfire observance on Phalguna Purnima. The precise muhurta depends on local Pradosh and Bhadra rules; see the location-specific timing before planning the ritual.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "dhulivandan",
+      "date": "2027-03-22",
+      "name": "Dhulivandan / Rangwali Holi",
+      "mr": "धुळवड / रंगपंचमीपूर्व होळी",
+      "category": "festival",
+      "tithi": "Phalguna Krishna Pratipada",
+      "description": "The Maharashtra colour celebration observed after Holika Dahan. Some general calendars label this day Holi; the Marathi calendar commonly calls it Dhulivandan.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "phalguna-purnima",
+      "date": "2027-03-21",
+      "name": "Phalguna Purnima",
+      "mr": "फाल्गुन पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Phalguna Shukla Purnima",
+      "description": "Phalguna Shukla Purnima tithi associated with Holika Dahan; the tithi continues into March 22 in the Pune reference. The observance date is March 21.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "ranga-panchami",
+      "date": "2027-03-27",
+      "name": "Rang Panchami",
+      "mr": "रंगपंचमी",
+      "category": "festival",
+      "tithi": "Phalguna Krishna Panchami",
+      "description": "A colour celebration observed in parts of Maharashtra and central India.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "gudi-padwa",
+      "date": "2027-04-07",
+      "name": "Gudi Padwa",
+      "mr": "गुढी पाडवा",
+      "category": "festival",
+      "tithi": "Chaitra Shukla Pratipada",
+      "description": "The Marathi New Year and the first day of Chaitra Shukla Paksha, marked by raising a gudi.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "ram-navami",
+      "date": "2027-04-15",
+      "name": "Rama Navami",
+      "mr": "राम नवमी",
+      "category": "festival",
+      "tithi": "Chaitra Shukla Navami",
+      "description": "Celebrates the birth of Rama on Chaitra Shukla Navami.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "chaitra-purnima",
+      "date": "2027-04-20",
+      "name": "Chaitra Purnima",
+      "mr": "चैत्र पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Chaitra Shukla Purnima",
+      "description": "The full-moon tithi of Chaitra; Hanuman Jayanti is also observed on this date in the Pune calendar reference.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "hanuman-jayanti",
+      "date": "2027-04-20",
+      "name": "Hanuman Jayanti",
+      "mr": "हनुमान जयंती",
+      "category": "jayanti",
+      "tithi": "Chaitra Shukla Purnima",
+      "description": "The Chaitra full-moon observance of Hanuman’s birth in the Marathi calendar tradition.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "akshaya-tritiya",
+      "date": "2027-05-09",
+      "name": "Akshaya Tritiya",
+      "mr": "अक्षय्य तृतीया",
+      "category": "festival",
+      "tithi": "Vaishakha Shukla Tritiya",
+      "description": "A widely observed auspicious day associated with lasting prosperity, charity and new beginnings.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "buddha-purnima",
+      "date": "2027-05-20",
+      "name": "Buddha Purnima",
+      "mr": "बुद्ध पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Vaishakha Shukla Purnima",
+      "description": "Commemorates key events in the life of Gautama Buddha and is observed by Buddhist communities.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "shani-jayanti",
+      "date": "2027-06-04",
+      "name": "Shani Jayanti",
+      "mr": "शनी जयंती",
+      "category": "jayanti",
+      "tithi": "Vaishakha Krishna Amavasya",
+      "description": "An Amavasya observance associated with the birth of Shani.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "vat-purnima",
+      "date": "2027-06-18",
+      "name": "Vat Purnima Vrat",
+      "mr": "वटपौर्णिमा व्रत",
+      "category": "vrat",
+      "tithi": "Jyeshtha Shukla Purnima",
+      "description": "A Maharashtra observance in which many married women worship the banyan tree and pray for the well-being of their spouses.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "ashadhi-ekadashi",
+      "date": "2027-07-14",
+      "name": "Ashadhi Ekadashi (Devshayani)",
+      "mr": "आषाढी एकादशी",
+      "category": "vrat",
+      "tithi": "Ashadha Shukla Ekadashi",
+      "description": "A major Varkari observance associated with Pandharpur wari and worship of Vitthal.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "guru-purnima",
+      "date": "2027-07-18",
+      "name": "Guru Purnima",
+      "mr": "गुरु पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Ashadha Shukla Purnima",
+      "description": "A full-moon day dedicated to honouring teachers and spiritual guides.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "ashadha-amavasya",
+      "date": "2027-08-02",
+      "name": "Ashadha Amavasya",
+      "mr": "आषाढ अमावस्या",
+      "category": "amavasya",
+      "tithi": "Ashadha Krishna Amavasya",
+      "description": "New-moon tithi in Ashadha; the Pune reference also lists Somavati Amavasya.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "nag-panchami",
+      "date": "2027-08-06",
+      "name": "Nag Panchami",
+      "mr": "नागपंचमी",
+      "category": "festival",
+      "tithi": "Shravana Shukla Panchami",
+      "description": "A traditional observance honouring serpent deities, with strong regional customs across Maharashtra.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "narali-purnima",
+      "date": "2027-08-17",
+      "name": "Narali Purnima",
+      "mr": "नारळी पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Shravana Shukla Purnima",
+      "description": "A coastal Maharashtra full-moon festival in which coconut offerings are made to the sea; it coincides with Raksha Bandhan in this calendar reference.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "janmashtami",
+      "date": "2027-08-25",
+      "name": "Krishna Janmashtami",
+      "mr": "श्रीकृष्ण जन्माष्टमी",
+      "category": "festival",
+      "tithi": "Shravana Krishna Ashtami",
+      "description": "Celebrates the birth of Krishna; local observance can follow different midnight and tithi conventions.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "pola",
+      "date": "2027-08-31",
+      "name": "Bail Pola",
+      "mr": "बैलपोळा",
+      "category": "festival",
+      "tithi": "Shravana Krishna Amavasya",
+      "description": "A Maharashtra agrarian festival honouring working bullocks and the role of cattle in farming.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "shravana-amavasya",
+      "date": "2027-08-31",
+      "name": "Shravana Amavasya",
+      "mr": "श्रावण अमावस्या",
+      "category": "amavasya",
+      "tithi": "Shravana Krishna Amavasya",
+      "description": "New-moon tithi of Shravana, coinciding with Pola in the Pune Marathi calendar.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "hartalika-teej",
+      "date": "2027-09-03",
+      "name": "Hartalika Teej",
+      "mr": "हरितालिका तृतीया",
+      "category": "vrat",
+      "tithi": "Bhadrapada Shukla Tritiya",
+      "description": "A vrat observed especially by women, associated with Parvati and Shiva.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "ganesh-chaturthi",
+      "date": "2027-09-04",
+      "name": "Ganesh Chaturthi",
+      "mr": "गणेश चतुर्थी",
+      "category": "festival",
+      "tithi": "Bhadrapada Shukla Chaturthi",
+      "description": "The beginning of Maharashtra’s major Ganeshotsav celebration, centred on Ganesha worship.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "anant-chaturdashi",
+      "date": "2027-09-14",
+      "name": "Anant Chaturdashi / Ganesh Visarjan",
+      "mr": "अनंत चतुर्दशी / गणेश विसर्जन",
+      "category": "festival",
+      "tithi": "Bhadrapada Shukla Chaturdashi",
+      "description": "The traditional culmination of the public Ganeshotsav period, with visarjan processions.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "bhadrapada-purnima",
+      "date": "2027-09-15",
+      "name": "Bhadrapada Purnima",
+      "mr": "भाद्रपद पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Bhadrapada Shukla Purnima",
+      "description": "Full-moon tithi following Anant Chaturdashi.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "navratri",
+      "date": "2027-09-30",
+      "name": "Navratri Begins",
+      "mr": "नवरात्रारंभ",
+      "category": "festival",
+      "tithi": "Ashwina Shukla Pratipada",
+      "description": "Begins the nine-night festival dedicated to the Goddess; regional forms and observances vary.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "dussehra",
+      "date": "2027-10-09",
+      "name": "Vijayadashami / Dussehra",
+      "mr": "विजयादशमी / दसरा",
+      "category": "festival",
+      "tithi": "Ashwina Shukla Dashami",
+      "description": "Celebrates the victory of good over evil and is an important festival in Maharashtra.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "kojagiri-purnima",
+      "date": "2027-10-14",
+      "name": "Kojagiri Purnima",
+      "mr": "कोजागिरी पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Ashwina Shukla Purnima",
+      "description": "A full-moon night associated with Lakshmi worship and traditional gatherings.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "ashwina-amavasya",
+      "date": "2027-10-29",
+      "name": "Ashwina Amavasya",
+      "mr": "आश्विन अमावस्या",
+      "category": "amavasya",
+      "tithi": "Ashwina Krishna Amavasya",
+      "description": "New-moon tithi observed as Diwali Amavasya and Lakshmi Pujan in this calendar reference.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "diwali-lakshmi-pujan",
+      "date": "2027-10-29",
+      "name": "Diwali / Lakshmi Pujan",
+      "mr": "दिवाळी / लक्ष्मीपूजन",
+      "category": "festival",
+      "tithi": "Ashwina Krishna Amavasya",
+      "description": "The Lakshmi Pujan night of the Diwali period. Puja timing depends on local Panchang and muhurta.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "bali-pratipada",
+      "date": "2027-10-30",
+      "name": "Balipratipada",
+      "mr": "बलिप्रतिपदा / दिवाळी पाडवा",
+      "category": "festival",
+      "tithi": "Kartika Shukla Pratipada",
+      "description": "Also known in Maharashtra as Diwali Padwa; associated with King Bali and the bond between spouses.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "bhau-beej",
+      "date": "2027-10-31",
+      "name": "Bhau Beej",
+      "mr": "भाऊबीज",
+      "category": "festival",
+      "tithi": "Kartika Shukla Dwitiya",
+      "description": "Celebrates the bond between brothers and sisters.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "tulasi-vivah",
+      "date": "2027-11-11",
+      "name": "Tulasi Vivah",
+      "mr": "तुळशी विवाह",
+      "category": "festival",
+      "tithi": "Kartika Shukla Dwadashi",
+      "description": "A symbolic ceremonial marriage of Tulasi and Vishnu, marking the beginning of the traditional wedding season in many regions.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "kartika-purnima",
+      "date": "2027-11-14",
+      "name": "Kartika Purnima",
+      "mr": "कार्तिक पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Kartika Shukla Purnima",
+      "description": "A sacred full-moon observance associated with lamps, worship and pilgrimage.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "dattatreya-jayanti",
+      "date": "2027-12-13",
+      "name": "Dattatreya Jayanti",
+      "mr": "दत्त जयंती",
+      "category": "jayanti",
+      "tithi": "Margashirsha Shukla Purnima",
+      "description": "Marks the traditional birth observance of Dattatreya on Margashirsha Purnima.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "margashirsha-purnima",
+      "date": "2027-12-13",
+      "name": "Margashirsha Purnima",
+      "mr": "मार्गशीर्ष पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Margashirsha Shukla Purnima",
+      "description": "Full-moon tithi coinciding with Dattatreya Jayanti.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    },
+    {
+      "id": "margashirsha-amavasya",
+      "date": "2027-12-27",
+      "name": "Margashirsha Amavasya",
+      "mr": "मार्गशीर्ष अमावस्या",
+      "category": "amavasya",
+      "tithi": "Margashirsha Krishna Amavasya",
+      "description": "New-moon tithi at the end of the Margashirsha month.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-marathi-pune-2027"
+      ]
+    }
+  ],
+  "validation": {
+    "status": "preliminary_cross_checked_not_production_certified",
+    "primaryReference": {
+      "name": "Drik Panchang Marathi Festivals Calendar for Pune 2027",
+      "url": "https://www.drikpanchang.com/marathi/calendar/marathi-calendar.html?geoname-id=1259229&year=2027",
+      "checked": "2026-12-26"
+    },
+    "independentComparisons": [
+      {
+        "name": "KalPanchang Pune 2027",
+        "url": "https://www.kalpanchang.in/festivals/pune/2027",
+        "scope": "Major festival dates and local muhurta; its month display is Purnimanta with Amanta equivalents."
+      },
+      {
+        "name": "Global Panchang Pune 2027",
+        "url": "https://globalpanchang.com/yearbook/2027/pune-en.pdf",
+        "scope": "Drik Ganita, amanta months, city sunrise/sunset and tithi timing; draft for review."
+      },
+      {
+        "name": "Maharashtra State holiday list 2027",
+        "url": "https://fimmda.org/UploadPopupPageFiles/Maharashtra_State_List_Of_Holidays_2027.pdf",
+        "scope": "Public-holiday corroboration only; not a ritual Panchang authority."
+      }
+    ],
+    "caveats": [
+      "KalPanchang and Global Panchang are independent online comparisons but are not printed regional almanac sign-offs.",
+      "Akshaya Tritiya is listed on 9 May by Drik and KalPanchang, while Global Panchang's festival index lists 8 May. Keep the occurrence flagged for regional expert review.",
+      "Holika Dahan is March 21; Dhulivandan/Holi is March 22 in the Maharashtra-facing representation. General calendars may label the two-day sequence differently.",
+      "Purnima and Amavasya tithi dates must not be conflated with the civil date of the associated festival observance."
+    ]
+  }
+}
