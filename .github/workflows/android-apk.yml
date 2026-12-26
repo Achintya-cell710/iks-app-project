@@ -43,7 +43,20 @@ jobs:
         run: |
           mkdir -p frontend/dist frontend/mobile
           cat > frontend/package.json <<'EOF'
-          {"name":"kaladrishti-android-shell","private":true,"version":"1.0.0"}
+          {
+            "name": "kaladrishti-android-shell",
+            "private": true,
+            "version": "1.0.0",
+            "dependencies": {
+              "@capacitor/core": "^8.0.0",
+              "@capacitor/android": "^8.0.0",
+              "@capacitor/geolocation": "^8.0.0"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^8.0.0",
+              "esbuild": "^0.28.0"
+            }
+          }
           EOF
           cat > frontend/capacitor.config.json <<'EOF'
           {"appId":"in.kaladrishti.app","appName":"KalaDrishti","webDir":"dist","server":{"androidScheme":"https"}}
@@ -67,7 +80,7 @@ jobs:
 
       - name: Install Capacitor 8 toolchain
         working-directory: frontend
-        run: npm install --no-save --package-lock=false @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/geolocation@^8 esbuild
+        run: npm install
 
       - name: Bundle native geolocation bridge into Android web assets
         run: |
