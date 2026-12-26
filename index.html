@@ -118,7 +118,16 @@ h2{font-size:17px;color:var(--gold);margin:6px 0 12px}
 .nav button{flex:1 0 0;min-width:0;font-size:clamp(8px,2.4vw,11px);white-space:nowrap;padding-left:1px;padding-right:1px}
 .nav button b{font-size:clamp(16px,4.8vw,20px)}
 .dow{font-size:11px;color:var(--mut);text-align:center;margin-bottom:5px}
-.cell{border:1px solid var(--line);background:var(--glass);border-radius:12px;aspect-ratio:1/1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:14px;position:relative;padding:0}
+/* Calendar grid: lock seven equal columns to the available mobile width. */
+#s-cal{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#s-cal .mm{width:100%;min-width:0;gap:8px}
+#s-cal .mm h2{flex:1;min-width:0;text-align:center;font-size:clamp(13px,4.2vw,17px)}
+#s-cal .dow,#s-cal .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,1.1vw,5px);width:100%;min-width:0;box-sizing:border-box}
+#s-cal .dow>*{min-width:0;text-align:center}
+#s-cal .cell{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);background:var(--glass);border-radius:clamp(8px,2.5vw,12px);aspect-ratio:1/1.08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:clamp(11px,3.2vw,14px);position:relative;padding:0;overflow:hidden}
+#s-cal .leg{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;line-height:1.5;margin:10px 2px}
+#s-cal #cd{margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:380px){#s-cal .cell{aspect-ratio:1/1.02}#s-cal .leg{font-size:10.5px}}
 .cell span{font-size:9px;color:var(--mut)}
 .cell.today{border-color:var(--cy);box-shadow:0 0 12px rgba(61,245,160,.45)}
 .cell.sel{background:rgba(179,136,255,.28);border-color:var(--saf)}
@@ -742,16 +751,20 @@ function calendarPurnimaAtSunset(year,month,day){
   return pj(new Date(year,month,day,18,0,0,0).getTime());
 }
 function cal(){
+  const y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate();
   $('#mt').textContent=cur.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
-  const y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate();let h='';
-  for(let i=0;i<cur.getDay();i++)h+='<div></div>';
+  // Use one grid offset on the first date instead of empty placeholder cells.
+  // This keeps all seven columns aligned on narrow Android WebViews.
+  let h='';
   for(let d=1;d<=n;d++){
     const dt=new Date(y,m,d,6),base=pj(dt.getTime()),sunsetP=calendarPurnimaAtSunset(y,m,d),p=sunsetP.t===14?sunsetP:base,r=p.t%15;
     const c=(p.t==14?'p':p.t==29?'a':r==10?'e':'')+(dt.toDateString()==now.toDateString()?' today':'')+(dt.toDateString()==sel.toDateString()?' sel':'');
-    h+=`<button class="cell ${c}" data-d="${d}">${d}<span>${p.t==14?'Pur':p.t==29?'Ama':(r+1)}</span></button>`;
+    const offset=d===1?cur.getDay()+1:undefined;
+    h+=`<button class="cell ${c}" data-d="${d}" ${offset?'style="grid-column-start:'+offset+'"':''}>${d}<span>${p.t==14?'Pur':p.t==29?'Ama':(r+1)}</span></button>`;
   }
   $('#cal').innerHTML=h;
-  const base=pj(new Date(sel.getFullYear(),sel.getMonth(),sel.getDate(),6).getTime());
+  const selected=new Date(sel.getFullYear(),sel.getMonth(),sel.getDate(),6);
+  const base=pj(selected.getTime());
   const sunsetP=calendarPurnimaAtSunset(sel.getFullYear(),sel.getMonth(),sel.getDate());
   const p=sunsetP.t===14?sunsetP:base;
   const context=sunsetP.t===14?'Purnima marker estimated at local sunset':'Indicative calendar preview only';
