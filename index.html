@@ -58,17 +58,35 @@ h1,h2,.or{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:.04em}
 #s-today .solar-times{margin:5px 0 0}
 #s-today .solar-times b{font-size:18px!important}
 @media(min-width:900px){#s-today .hero{max-width:620px;margin:8px auto 14px}#s-today .today-primary{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* Keep the Today dashboard in one vertical flow at every viewport width. */
-#s-today{display:none;flex-direction:column;align-items:stretch;gap:0;width:100%;min-width:0}
-#s-today.on{display:flex}
-#s-today>.top,#s-today>.hero,#s-today>#solar-card,#s-today>.today-section-title,#s-today>.today-primary,#s-today>.today-more,#s-today>.today-festivals,#s-today>.web{width:100%;min-width:0;box-sizing:border-box}
-#s-today>.today-section-title{display:block;align-self:stretch}
-#s-today>.today-primary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-#s-today>.today-more{display:block}
-#s-today>.today-festivals{display:block}
-#s-today .today-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Today dashboard: explicit single-column page grid with responsive inner cards. */
+#s-today{display:none;width:100%;max-width:980px;min-width:0;margin:0 auto;grid-template-columns:minmax(0,1fr);align-content:start;gap:0}
+#s-today.on{display:grid}
+#s-today>.top,#s-today>.hero,#s-today>#solar-card,#s-today>.today-section-title,#s-today>.today-primary,#s-today>.today-more,#s-today>.today-festivals,#s-today>.web{grid-column:1;min-width:0;width:100%}
+#s-today>.top{margin-bottom:12px}
+#s-today>.hero{margin:4px auto 12px;max-width:560px}
+#s-today .moonw{width:min(184px,48vw);height:min(184px,48vw)}
+#s-today>.solar-card{margin:0;padding:10px 14px}
+#s-today>.today-section-title{margin:14px 2px 8px}
+#s-today>.today-primary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#s-today .today-primary .card{min-width:0;min-height:72px;padding:11px 12px}
+#s-today .today-primary .term-link{font-size:14px;text-align:left;overflow-wrap:anywhere}
+#s-today>.today-more{margin-top:10px;width:100%}
+#s-today .today-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 #s-today .today-secondary .wide{grid-column:1/-1}
-@media(min-width:900px){#s-today>.hero{max-width:620px;margin:8px auto 14px}#s-today>.today-primary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#s-today>.today-festivals{margin-top:14px;width:100%}
+#s-today .today-festivals>.card{width:100%;padding:12px}
+#s-today .today-festivals .utsav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#s-today>.web{margin-top:14px}
+@media(min-width:760px){
+  #s-today{max-width:900px}
+  #s-today>.today-primary{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #s-today .today-festivals .utsav-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  #s-today{padding-left:0;padding-right:0}
+  #s-today .today-festivals .utsav-list{grid-template-columns:1fr}
+  #s-today .today-primary .card{padding:10px}
+}
 
 
 .card{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);border-radius:18px;padding:13px 14px}
