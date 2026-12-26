@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0",
+  "region": "Andhra Pradesh",
+  "profileId": "telugu",
+  "referenceLocation": {
+    "city": "Vijayawada",
+    "state": "Andhra Pradesh",
+    "country": "India"
+  },
+  "year": 2027,
+  "calendarBasis": "City-specific festival reference list. Dates are preliminary and require regional Panchang cross-check; this is not a complete daily Panchang.",
+  "source": {
+    "name": "Telugu Homeland — Vijayawada 2027 festival calendar",
+    "url": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/",
+    "accessed": "2026-12-26"
+  },
+  "status": "preliminary",
+  "events": [
+    {
+      "id": "bhogi",
+      "date": "2027-01-14",
+      "name": "Bhogi",
+      "native": "భోగి",
+      "category": "festival",
+      "tithi": "Telugu solar calendar",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "makara-sankranti",
+      "date": "2027-01-15",
+      "name": "Makara Sankranti",
+      "native": "మకర సంక్రాంతి",
+      "category": "festival",
+      "tithi": "Solar transition",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "kanuma",
+      "date": "2027-01-16",
+      "name": "Kanuma",
+      "native": "కనుమ",
+      "category": "festival",
+      "tithi": "Telugu harvest observance",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "vasanta-panchami",
+      "date": "2027-02-11",
+      "name": "Vasanta Panchami",
+      "native": "వసంత పంచమి",
+      "category": "festival",
+      "tithi": "Magha Shukla Panchami",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "maha-shivaratri",
+      "date": "2027-03-06",
+      "name": "Maha Shivaratri",
+      "native": "మహా శివరాత్రి",
+      "category": "festival",
+      "tithi": "Krishna Chaturdashi",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "ugadi",
+      "date": "2027-04-07",
+      "name": "Ugadi",
+      "native": "ఉగాది",
+      "category": "festival",
+      "tithi": "Chaitra Shukla Pratipada",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "rama-navami",
+      "date": "2027-04-15",
+      "name": "Sri Rama Navami",
+      "native": "శ్రీరామ నవమి",
+      "category": "festival",
+      "tithi": "Chaitra Shukla Navami",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "varalakshmi-vratam",
+      "date": "2027-08-13",
+      "name": "Varalakshmi Vratam",
+      "native": "వరలక్ష్మీ వ్రతం",
+      "category": "vrat",
+      "tithi": "Shravana Friday observance",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "vinayaka-chavithi",
+      "date": "2027-09-04",
+      "name": "Vinayaka Chavithi",
+      "native": "వినాయక చవితి",
+      "category": "festival",
+      "tithi": "Bhadrapada Shukla Chaturthi",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    },
+    {
+      "id": "deepavali",
+      "date": "2027-10-29",
+      "name": "Deepavali",
+      "native": "దీపావళి",
+      "category": "festival",
+      "tithi": "Amavasya observance",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.telugudesam.com/en/panchangam/vijayawada/festivals/"
+    }
+  ]
+}
