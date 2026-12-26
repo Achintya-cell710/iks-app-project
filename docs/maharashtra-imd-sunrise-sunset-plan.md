@@ -52,6 +52,42 @@ The currently indexed station PDFs cover 15 Dec 2025–31 Dec 2026. This is not 
 
 No 2027 timings should be fabricated by extrapolating the 2025–26 PDF or by silently relabelling the current prototype's approximate solar algorithm as IMD data.
 
+
+## First verified multi-city reference fixture — 23–24 Dec 2026
+
+The following values were transcribed from official IMD/PAC station PDFs. All times are IST and the PDFs publish to minute precision. This is a regression/reference fixture, not a full-year production dataset.
+
+| IMD station | 23 Dec sunrise | 23 Dec sunset | 24 Dec sunrise | 24 Dec sunset |
+|---|---:|---:|---:|---:|
+| Akola | 06:54 | 17:47 | 06:55 | 17:48 |
+| Aurangabad | 07:00 | 17:56 | 07:00 | 17:56 |
+| Kolhapur | 06:58 | 18:06 | 06:59 | 18:07 |
+| Mumbai | 07:08 | 18:07 | 07:08 | 18:08 |
+| Nagpur | 06:47 | 17:38 | 06:48 | 17:39 |
+| Nashik (IMD station label: Nasik) | 07:06 | 18:02 | 07:07 | 18:02 |
+
+Sources:
+- Akola: https://packolkata.imd.gov.in/download/smrs/Akola.pdf
+- Aurangabad: https://packolkata.imd.gov.in/download/smrs/Aurangabad.pdf
+- Kolhapur: https://packolkata.imd.gov.in/download/smrs/Kolhapur.pdf
+- Mumbai: https://packolkata.imd.gov.in/download/smrs/Mumbai.pdf
+- Nagpur: https://packolkata.imd.gov.in/download/smrs/Nagpur.pdf
+- Nasik: https://packolkata.imd.gov.in/download/smrs/Nasik.pdf
+
+Pune is listed in the IMD station index, but its PDF row was not independently extracted in this first fixture; do not fill Pune by copying a nearby city's values. Add Pune only after its station PDF row is manually verified.
+
+### What this fixture demonstrates
+
+For the same civil date, official sunrise/sunset differ by city (for example, sunrise on 23 Dec ranges from 06:47 at Nagpur to 07:08 at Mumbai). This supports using the selected city's local solar events when resolving sunrise-day Tithi context. It does not change the underlying Tithi transition instant, which remains geocentric and is expressed in IST.
+
+### Required follow-up before runtime integration
+
+- Complete extraction and review for Pune and any additional Maharashtra stations desired.
+- Build a versioned machine-readable dataset from the complete source tables, with station coordinates and date coverage.
+- Add automated tests for exact source fixtures and missing/out-of-range dates.
+- Compare the app's calculated provider against all station fixtures before labelling computed values as cross-checked.
+- Obtain expert approval for observance-specific rules; solar-time validation alone does not certify ritual date selection.
+
 ## Architecture
 
 Keep these data layers separate:
