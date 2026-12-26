@@ -70,7 +70,7 @@
     },
     {
       "id": "magha-purnima",
-      "date": "2027-02-21",
+      "date": "2027-02-20",
       "name": "Magha Purnima",
       "mr": "माघ पौर्णिमा",
       "category": "purnima",
@@ -98,20 +98,11 @@
     {
       "id": "holi",
       "date": "2027-03-21",
-      "name": "Holi / Holika Dahan",
-      "mr": "होळी / होलिका दहन",
+      "name": "Holika Dahan",
+      "mr": "होलिका दहन",
       "category": "festival",
       "tithi": "Phalguna Shukla Purnima",
-      "description": "The full-moon festival associated with Holika Dahan and the beginning of Holi celebrations. Follow local timings for the ritual fire."
-    },
-    {
-      "id": "phalguna-purnima",
-      "date": "2027-03-21",
-      "name": "Phalguna Purnima",
-      "mr": "फाल्गुन पौर्णिमा",
-      "category": "purnima",
-      "tithi": "Phalguna Shukla Purnima",
-      "description": "The full-moon tithi associated with Holika Dahan and Holi observances."
+      "description": "The ritual bonfire observance on Phalguna Purnima. The precise muhurta depends on local Pradosh and Bhadra rules; see the location-specific timing before planning the ritual."
     },
     {
       "id": "dhulivandan",
@@ -121,6 +112,24 @@
       "category": "festival",
       "tithi": "Phalguna Krishna Pratipada",
       "description": "The day after Holi, widely observed in Maharashtra with colour and community celebration."
+    },
+    {
+      "id": "phalguna-purnima",
+      "date": "2027-03-22",
+      "name": "Phalguna Purnima",
+      "mr": "फाल्गुन पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Phalguna Shukla Purnima",
+      "description": "The full-moon tithi associated with Holika Dahan and Holi observances."
+    },
+    {
+      "id": "rangwali-holi",
+      "date": "2027-03-22",
+      "name": "Rangwali Holi",
+      "mr": "रंगवाली होली",
+      "category": "festival",
+      "tithi": "Phalguna Shukla Purnima / regional observance day",
+      "description": "The colour festival following Holika Dahan. North Indian calendar references commonly list Rangwali Holi on this date."
     },
     {
       "id": "ranga-panchami",
