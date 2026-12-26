@@ -263,6 +263,12 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
 #s-today .top,#s-today .note,#s-today .web{grid-column:1/-1}
 #s-today .hero{margin-top:0}
 }
+
+/* Utsav Darshan */
+.utsav-intro{padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(179,136,255,.13),rgba(255,201,60,.07))}.utsav-kicker{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}.utsav-filters{display:flex;gap:7px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}.utsav-filters button{flex:none;border:1px solid var(--line);border-radius:99px;padding:8px 12px;background:var(--glass);color:var(--mut);font:inherit;font-size:11px}.utsav-filters button[aria-pressed="true"]{border-color:var(--gold);background:rgba(255,201,60,.13);color:var(--gold)}.utsav-list{display:grid;gap:9px}.utsav-item{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--glass);text-align:left;color:var(--txt);width:100%;font:inherit;cursor:pointer}.utsav-date{border-right:1px solid var(--line);padding-right:10px;text-align:center}.utsav-date b{display:block;color:var(--gold);font-size:22px;line-height:1.1}.utsav-date small{font-size:10px;color:var(--mut)}.utsav-item strong{display:block;font-size:13px;line-height:1.35}.mr-name{display:block;color:var(--gold);font-size:11px;margin-top:3px}.utsav-meta{display:block;color:var(--mut);font-size:10px;margin-top:5px}.utsav-detail{padding:14px;border:1px solid rgba(255,201,60,.32);border-radius:15px;background:rgba(255,201,60,.06);margin-top:12px}.utsav-detail b{color:var(--gold)}.utsav-empty{padding:18px;text-align:center;color:var(--mut);font-size:12px}.cell .festival-dot{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gold);font-size:8px;line-height:1.1;margin-top:2px}.cell.has-utsav{border-color:rgba(255,201,60,.42)}@media(min-width:768px){.utsav-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Regional calendar selector */
+.utsav-calendar-settings{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:10px}.utsav-setting-row{display:grid;gap:5px}.utsav-setting-row label{font-size:11px;color:var(--mut)}.utsav-setting-row select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#21182d;color:var(--txt);font:inherit;font-size:12px}.utsav-coverage-status{font-size:10px;line-height:1.5;color:var(--cy)}
 </style>
 </head>
 <body>
@@ -302,6 +308,7 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
       <div class="card"><small>Yoga</small><button class="term-link" id="yg" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
       <div class="card"><small>Karana</small><button class="term-link" id="kr" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
       <div class="card"><small>Vara</small><button class="term-link" id="vr" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
+      <div class="card wide"><small>UPCOMING IN MAHARASHTRA · पुढील सण</small><div id="today-utsav-list" class="utsav-list"></div></div>
       <div class="card wide"><small>Moon lit tonight</small><b id="il"></b></div>
       <div class="card"><small>Nakshatra pada</small><b id="pd"></b></div>
       <div class="card"><small>Nakshatra lord</small><b id="nl"></b></div>
@@ -345,6 +352,12 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
     <div class="card" id="cd"></div>
   </section>
 
+  <section class="screen" id="s-utsav">
+    <div class="utsav-intro"><div class="utsav-kicker">MAHARASHTRA · २०२७</div><h2 style="margin:5px 0 4px">उत्सव दर्शन</h2><p class="note" style="margin:0">Festivals, vrat, Purnima and Jayanti — rooted in the Marathi calendar for Pune. Dates are curated for 2027 and may vary by location or tradition.</p></div>
+    <div class="utsav-filters" id="utsav-filters" aria-label="Filter observances"><button type="button" data-utsav-filter="all" aria-pressed="true">All</button><button type="button" data-utsav-filter="festival" aria-pressed="false">Festivals · सण</button><button type="button" data-utsav-filter="purnima" aria-pressed="false">Purnima · पौर्णिमा</button><button type="button" data-utsav-filter="amavasya" aria-pressed="false">Amavasya · अमावस्या</button><button type="button" data-utsav-filter="jayanti" aria-pressed="false">Jayanti · जयंती</button><button type="button" data-utsav-filter="vrat" aria-pressed="false">Vrat · व्रत</button></div>
+    <div class="card" style="margin-bottom:12px"><small>SELECTED OBSERVANCE · निवडलेला सण</small><div id="utsav-detail" class="utsav-detail">Choose an observance to see its date and Panchang context.</div></div><div class="utsav-list" id="utsav-list"></div><p class="note" style="margin-top:14px">Calendar reference: Drik Panchang Marathi Calendar for Pune, 2027. This is a curated reference list, not a live Panchang calculation. Verify local tithi, sunrise and muhurta before planning rituals.</p>
+  </section>
+
   <section class="screen" id="s-eras">
     <h2>Wheel of time</h2>
     <svg class="art" id="mnd" viewBox="-150 -150 300 300" aria-label="Twelve months and six seasons"></svg>
@@ -379,6 +392,7 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
   <button class="on" data-s="today"><b>◐</b>Today</button>
   <button data-s="sky"><b>✦</b>Sky</button>
   <button data-s="cal"><b>▦</b>Calendar</button>
+  <button data-s="utsav"><b>✺</b>Utsav</button>
   <button data-s="grahas"><b>☉</b>Grahas</button>
   <button data-s="eras"><b>◷</b>Eras</button>
   <button data-s="learn"><b>❂</b>Learn</button>
@@ -950,5 +964,6 @@ today();cal();lab();
 setInterval(()=>{now=new Date();today();cal();},60000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
+<script src="assets/utsav-darshan.js"></script>
 </body>
 </html>
