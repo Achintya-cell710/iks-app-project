@@ -33,6 +33,15 @@
       "description": "A full-moon observance associated with Goddess Shakambhari. Local observance customs can differ."
     },
     {
+      "id": "magha-amavasya",
+      "date": "2027-02-06",
+      "name": "Magha Amavasya",
+      "mr": "माघ अमावस्या",
+      "category": "amavasya",
+      "tithi": "Magha Krishna Amavasya",
+      "description": "New-moon tithi in the month of Magha; ritual observances vary by tradition."
+    },
+    {
       "id": "ganesha-jayanti",
       "date": "2027-02-10",
       "name": "Ganesha Jayanti",
@@ -60,6 +69,15 @@
       "description": "Commemorates Chhatrapati Shivaji Maharaj. The Maharashtra government lists this as the state observance date."
     },
     {
+      "id": "magha-purnima",
+      "date": "2027-02-21",
+      "name": "Magha Purnima",
+      "mr": "माघ पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Magha Shukla Purnima",
+      "description": "The full-moon observance of the Magha month."
+    },
+    {
       "id": "maha-shivaratri",
       "date": "2027-03-06",
       "name": "Maha Shivaratri",
@@ -85,6 +103,15 @@
       "category": "festival",
       "tithi": "Phalguna Shukla Purnima",
       "description": "The full-moon festival associated with Holika Dahan and the beginning of Holi celebrations. Follow local timings for the ritual fire."
+    },
+    {
+      "id": "phalguna-purnima",
+      "date": "2027-03-21",
+      "name": "Phalguna Purnima",
+      "mr": "फाल्गुन पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Phalguna Shukla Purnima",
+      "description": "The full-moon tithi associated with Holika Dahan and Holi observances."
     },
     {
       "id": "dhulivandan",
@@ -121,6 +148,15 @@
       "category": "festival",
       "tithi": "Chaitra Shukla Navami",
       "description": "Celebrates the birth of Rama on Chaitra Shukla Navami."
+    },
+    {
+      "id": "chaitra-purnima",
+      "date": "2027-04-20",
+      "name": "Chaitra Purnima",
+      "mr": "चैत्र पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Chaitra Shukla Purnima",
+      "description": "The full-moon tithi of Chaitra; Hanuman Jayanti is also observed on this date in the Pune calendar reference."
     },
     {
       "id": "hanuman-jayanti",
@@ -186,6 +222,15 @@
       "description": "A full-moon day dedicated to honouring teachers and spiritual guides."
     },
     {
+      "id": "ashadha-amavasya",
+      "date": "2027-08-02",
+      "name": "Ashadha Amavasya",
+      "mr": "आषाढ अमावस्या",
+      "category": "amavasya",
+      "tithi": "Ashadha Krishna Amavasya",
+      "description": "New-moon tithi in Ashadha; the Pune reference also lists Somavati Amavasya."
+    },
+    {
       "id": "nag-panchami",
       "date": "2027-08-06",
       "name": "Nag Panchami",
@@ -222,6 +267,15 @@
       "description": "A Maharashtra agrarian festival honouring working bullocks and the role of cattle in farming."
     },
     {
+      "id": "shravana-amavasya",
+      "date": "2027-08-31",
+      "name": "Shravana Amavasya",
+      "mr": "श्रावण अमावस्या",
+      "category": "amavasya",
+      "tithi": "Shravana Krishna Amavasya",
+      "description": "New-moon tithi of Shravana, coinciding with Pola in the Pune Marathi calendar."
+    },
+    {
       "id": "hartalika-teej",
       "date": "2027-09-03",
       "name": "Hartalika Teej",
@@ -249,6 +303,15 @@
       "description": "The traditional culmination of the public Ganeshotsav period, with visarjan processions."
     },
     {
+      "id": "bhadrapada-purnima",
+      "date": "2027-09-15",
+      "name": "Bhadrapada Purnima",
+      "mr": "भाद्रपद पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Bhadrapada Shukla Purnima",
+      "description": "Full-moon tithi following Anant Chaturdashi."
+    },
+    {
       "id": "navratri",
       "date": "2027-09-30",
       "name": "Navratri Begins",
@@ -274,6 +337,15 @@
       "category": "purnima",
       "tithi": "Ashwina Shukla Purnima",
       "description": "A full-moon night associated with Lakshmi worship and traditional gatherings."
+    },
+    {
+      "id": "ashwina-amavasya",
+      "date": "2027-10-29",
+      "name": "Ashwina Amavasya",
+      "mr": "आश्विन अमावस्या",
+      "category": "amavasya",
+      "tithi": "Ashwina Krishna Amavasya",
+      "description": "New-moon tithi observed as Diwali Amavasya and Lakshmi Pujan in this calendar reference."
     },
     {
       "id": "diwali-lakshmi-pujan",
@@ -328,6 +400,24 @@
       "category": "jayanti",
       "tithi": "Margashirsha Shukla Purnima",
       "description": "Marks the traditional birth observance of Dattatreya on Margashirsha Purnima."
+    },
+    {
+      "id": "margashirsha-purnima",
+      "date": "2027-12-13",
+      "name": "Margashirsha Purnima",
+      "mr": "मार्गशीर्ष पौर्णिमा",
+      "category": "purnima",
+      "tithi": "Margashirsha Shukla Purnima",
+      "description": "Full-moon tithi coinciding with Dattatreya Jayanti."
+    },
+    {
+      "id": "margashirsha-amavasya",
+      "date": "2027-12-27",
+      "name": "Margashirsha Amavasya",
+      "mr": "मार्गशीर्ष अमावस्या",
+      "category": "amavasya",
+      "tithi": "Margashirsha Krishna Amavasya",
+      "description": "New-moon tithi at the end of the Margashirsha month."
     }
   ]
 }
