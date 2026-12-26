@@ -124,6 +124,7 @@
       if($('s-utsav')&&!$('s-utsav').classList.contains('on')&&typeof activateScreen==='function')activateScreen('utsav');
     });
     const nav=document.querySelector('.nav button[data-s="utsav"]');if(nav)nav.addEventListener('click',refresh);
+    const todayNav=document.querySelector('.nav button[data-s="today"]');if(todayNav)todayNav.addEventListener('click',refresh);
     const cal=$('cal');if(cal)cal.addEventListener('click',e=>{
       const cell=e.target.closest('.cell');if(!cell||!profileHasData(activeProfile()))return;
       const iso=cur.getFullYear()+'-'+String(cur.getMonth()+1).padStart(2,'0')+'-'+String(Number(cell.dataset.d)).padStart(2,'0');
@@ -131,7 +132,7 @@
     });
     // Location can be resolved asynchronously after GPS permission is granted.
     // Re-render regional calendar selection only after the canonical location state is saved.
-    window.addEventListener('kaladrishti:locationchange',refresh);
+    window.addEventListener('kaladrishti:locationchange',()=>{setTimeout(refresh,0);});
     const locationButton=$('locb');if(locationButton)locationButton.addEventListener('click',()=>setTimeout(refresh,0));
     const sheet=$('sw');if(sheet)sheet.addEventListener('click',()=>setTimeout(refresh,0));
   }
