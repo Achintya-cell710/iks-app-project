@@ -1,6 +1,7 @@
 (function () {
   'use strict';
-  const DATA_URL = 'data/utsav-maharashtra-2027.json';
+  const DATA_FILES = {hindi:'data/utsav-hindi-delhi-2027.json',marathi:'data/utsav-maharashtra-2027.json',kannada:'data/utsav-kannada-bengaluru-2027.json',tamil:'data/utsav-tamil-chennai-2027.json',malayalam:'data/utsav-malayalam-thiruvananthapuram-2027.json'};
+  let dataCache = {}, loadingKey = null;
   const $ = id => document.getElementById(id);
   let calendarData = null, activeFilter = 'all', calendarMode = 'auto', manualCalendar = '';
   const profiles = [
@@ -28,15 +29,17 @@
   function activeProfile(){
     return calendarMode==='manual' ? profiles.find(p=>p.id===manualCalendar) : autoProfile();
   }
-  function profileHasData(profile){ return !!profile&&profile.id==='marathi'&&!!calendarData; }
+  function dataKey(profile){if(!profile)return null;if(profile.id==='telugu'){const loc=location();return loc&&loc.state==='Andhra Pradesh'?'telugu-ap':'telugu-ts';}return profile.id;}
+  function dataPath(profile){const key=dataKey(profile);return key==='telugu-ap'?'data/utsav-telugu-vijayawada-2027.json':key==='telugu-ts'?'data/utsav-telugu-hyderabad-2027.json':DATA_FILES[key]||null;}
+  function profileHasData(profile){const key=dataKey(profile);return !!key&&!!dataCache[key]&&Array.isArray(dataCache[key].events);}
   function scopeText(){
     const loc=location(), profile=activeProfile();
     if(!loc) return 'Choose a city or use GPS to suggest the right regional calendar. You can always change the tradition manually.';
     const place=[loc.name,loc.state].filter(Boolean).join(', ');
     if(!profile) return 'We could not confidently suggest a regional calendar for '+place+'. Choose one manually.';
-    if(profileHasData(profile)) return profile.name+' selected for '+place+'. This preview uses a curated 2027 Pune reference; local tithi and sunrise variations are not yet calculated.';
+    if(profileHasData(profile)) return profile.name+' selected for '+place+'. Showing the '+dataCache[dataKey(profile)].referenceLocation.city+' 2027 reference. Dates are preliminary; local ritual timing may vary.';
     const rollout=['hindi','kannada','tamil','telugu','malayalam'];
-    if(rollout.includes(profile.id)) return profile.name+' selected for '+place+'. The 2027 regional source framework is connected; festival dates are being added and cross-checked. No dates from another region are substituted.';
+    if(rollout.includes(profile.id)) return profile.name+' selected for '+place+'. No regional dataset is available for this selected location yet. No dates from another region are substituted.';
     return profile.name+' suggested for '+place+'. Its regional festival dataset is not connected yet. We will not substitute dates from another region.';
   }
   function updateScope(){
@@ -45,11 +48,9 @@
     const homeHeading=document.querySelector('#s-today .today-festivals .card.wide > small');
     if(intro) intro.textContent=scopeText();
     if(kicker) kicker.textContent=(profile?profile.name.toUpperCase():'INDIAN REGIONAL CALENDARS')+' · '+(calendarMode==='auto'?'AUTO':'MANUAL');
-    if(homeHeading) homeHeading.textContent=profileHasData(profile)?'UPCOMING IN MAHARASHTRA · पुढील सण':profile?'UPCOMING · '+profile.name.toUpperCase():'UPCOMING OBSERVANCES · आगामी पर्व';
+    if(homeHeading) homeHeading.textContent=profile?'UPCOMING · '+profile.name.toUpperCase():'UPCOMING OBSERVANCES · आगामी पर्व';
     const status=$('utsav-coverage-status');
-    if(status) status.textContent=profileHasData(profile)
-      ? 'Festival data available · Maharashtra · Pune reference · 2027'
-      : profile ? (['hindi','kannada','tamil','telugu','malayalam'].includes(profile.id) ? '2027 source framework connected · festival dates in preparation' : 'Regional profile recognised · festival data not connected') : 'Select a location or calendar tradition';
+    if(status) status.textContent=profileHasData(profile) ? '2027 festival reference · '+dataCache[dataKey(profile)].referenceLocation.city+' · preliminary' : profile ? 'No dataset connected for this profile/location' : 'Select a location or calendar tradition';
   }
   function installCalendarPicker(){
     const intro=document.querySelector('.utsav-intro'); if(!intro||$('utsav-calendar-settings')) return;
@@ -64,18 +65,18 @@
   }
   function card(event,index){
     const d=localDate(event.date);
-    return '<button type="button" class="utsav-item" data-utsav-index="'+index+'"><span class="utsav-date"><b>'+d.getDate()+'</b><small>'+d.toLocaleDateString('en-IN',{month:'short'})+'</small></span><span><strong>'+esc(event.name)+'</strong><span class="mr-name">'+esc(event.mr)+'</span><span class="utsav-meta">'+esc(event.tithi)+' · '+esc(event.category.toUpperCase())+'</span></span></button>';
+    return '<button type="button" class="utsav-item" data-utsav-index="'+index+'"><span class="utsav-date"><b>'+d.getDate()+'</b><small>'+d.toLocaleDateString('en-IN',{month:'short'})+'</small></span><span><strong>'+esc(event.name)+'</strong><span class="mr-name">'+esc(event.native||event.mr||'')+'</span><span class="utsav-meta">'+esc(event.tithi)+' · '+esc(event.category.toUpperCase())+'</span></span></button>';
   }
   function details(event){
     const target=$('utsav-detail'); if(!target)return;
     target.innerHTML='<b>'+esc(event.name)+'</b><div class="mr-name">'+esc(event.mr)+'</div><div class="utsav-meta">'+dateText(event.date)+' · '+esc(event.tithi)+'</div><p class="note" style="margin:10px 0 0">'+esc(event.description)+'</p>';
   }
   function renderLists(){
-    if(!calendarData)return;
     const profile=activeProfile(), available=profileHasData(profile);
+    calendarData=available?dataCache[dataKey(profile)]:null;
     const list=$('utsav-list'), home=$('today-utsav-list');
     if(!available){
-      const message=profile?profile.name+' is selected. Its verified regional festival data is not available in this preview yet. No dates from another region are being shown.':'Choose a location to identify a regional calendar, or select a tradition manually.';
+      const message=profile?profile.name+' is selected. No regional festival sample is connected for this location yet. No dates from another region are being shown.':'Choose a location to identify a regional calendar, or select a tradition manually.';
       if(list)list.innerHTML='<div class="utsav-empty">'+esc(message)+'</div>';
       if(home)home.innerHTML='<div class="utsav-empty">'+esc(message)+'</div>';
       updateScope(); return;
@@ -93,7 +94,8 @@
     const cal=$('cal'); if(!cal)return;
     cal.querySelectorAll('.festival-dot').forEach(dot=>dot.remove());
     cal.querySelectorAll('.cell').forEach(cell=>cell.classList.remove('has-utsav'));
-    if(!profileHasData(activeProfile())||!calendarData)return;
+    calendarData=profileHasData(activeProfile())?dataCache[dataKey(activeProfile())]:null;
+    if(!calendarData)return;
     cal.querySelectorAll('.cell').forEach(cell=>{
       const day=String(Number(cell.dataset.d)).padStart(2,'0');
       const iso=cur.getFullYear()+'-'+String(cur.getMonth()+1).padStart(2,'0')+'-'+day;
@@ -107,7 +109,7 @@
     const target=$('utsav-detail');
     if(target) target.textContent='Choose an observance from the currently selected calendar to see its details.';
   }
-  function refresh(){clearSelectedDetails();renderLists();renderCalendar();}
+  async function refresh(){clearSelectedDetails();const profile=activeProfile(),key=dataKey(profile),path=dataPath(profile);if(key&&path&&!dataCache[key]&&loadingKey!==key){loadingKey=key;try{const response=await fetch(path,{cache:'no-cache'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.events))throw new Error('Invalid regional data');dataCache[key]=data;}catch(error){console.error('[Utsav Darshan]',error);}finally{loadingKey=null;}}renderLists();renderCalendar();}
   function bind(){
     const filters=$('utsav-filters');
     if(filters)filters.addEventListener('click',e=>{
@@ -118,7 +120,7 @@
     });
     document.addEventListener('click',e=>{
       const button=e.target.closest('[data-utsav-index]');if(!button||!profileHasData(activeProfile()))return;
-      const item=calendarData.events[Number(button.dataset.utsavIndex)];if(item)details(item);
+      calendarData=dataCache[dataKey(activeProfile())];const item=calendarData.events[Number(button.dataset.utsavIndex)];if(item)details(item);
       if($('s-utsav')&&!$('s-utsav').classList.contains('on')&&typeof activateScreen==='function')activateScreen('utsav');
     });
     const nav=document.querySelector('.nav button[data-s="utsav"]');if(nav)nav.addEventListener('click',refresh);
@@ -135,17 +137,8 @@
   }
   async function init(){
     installCalendarPicker();bind();
-    try{
-      const response=await fetch(DATA_URL,{cache:'no-cache'});if(!response.ok)throw new Error('HTTP '+response.status);
-      calendarData=await response.json();if(!calendarData||!Array.isArray(calendarData.events))throw new Error('Invalid festival data');
-      const original=window.cal;if(typeof original==='function')window.cal=function(){original();renderCalendar();};
-      refresh();
-    }catch(error){
-      const message='Utsav Darshan data could not be loaded. Refresh the page to try again.';
-      if($('utsav-list'))$('utsav-list').textContent=message;
-      if($('today-utsav-list'))$('today-utsav-list').textContent=message;
-      console.error('[Utsav Darshan]',error);
-    }
+    const original=window.cal;if(typeof original==='function')window.cal=function(){original();renderCalendar();};
+    refresh();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

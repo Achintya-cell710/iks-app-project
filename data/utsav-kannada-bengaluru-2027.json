@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0",
+  "region": "Karnataka",
+  "profileId": "kannada",
+  "referenceLocation": {
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "country": "India"
+  },
+  "year": 2027,
+  "calendarBasis": "City-specific festival reference list. Dates are preliminary and require regional Panchang cross-check; this is not a complete daily Panchang.",
+  "source": {
+    "name": "Drik Panchang — 2027 Kannada Festivals Calendar for Bengaluru",
+    "url": "https://www.drikpanchang.com/kannada/calendar/kannada-calendar.html?geoname-id=1277333&year=2027",
+    "accessed": "2026-12-26"
+  },
+  "status": "preliminary",
+  "events": [
+    {
+      "id": "makara-sankranti",
+      "date": "2027-01-15",
+      "name": "Makara Sankranti",
+      "native": "ಮಕರ ಸಂಕ್ರಾಂತಿ",
+      "category": "festival",
+      "tithi": "Dhanu to Makara solar transit",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/kannada/calendar/kannada-calendar.html?geoname-id=1277333&year=2027"
+    },
+    {
+      "id": "vasant-panchami",
+      "date": "2027-02-11",
+      "name": "Vasant Panchami",
+      "native": "ವಸಂತ ಪಂಚಮಿ",
+      "category": "festival",
+      "tithi": "Magha Shukla Panchami",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/kannada/calendar/kannada-calendar.html?geoname-id=1277333&year=2027"
+    },
+    {
+      "id": "ratha-saptami",
+      "date": "2027-02-13",
+      "name": "Ratha Saptami",
+      "native": "ರಥ ಸಪ್ತಮಿ",
+      "category": "festival",
+      "tithi": "Magha Shukla Saptami",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/kannada/calendar/kannada-calendar.html?geoname-id=1277333&year=2027"
+    },
+    {
+      "id": "maha-shivaratri",
+      "date": "2027-03-06",
+      "name": "Maha Shivaratri",
+      "native": "ಮಹಾ ಶಿವರಾತ್ರಿ",
+      "category": "festival",
+      "tithi": "Magha Krishna Chaturdashi",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/kannada/calendar/kannada-calendar.html?geoname-id=1277333&year=2027"
+    },
+    {
+      "id": "holi-hunnime",
+      "date": "2027-03-21",
+      "name": "Holi Hunnime",
+      "native": "ಹೋಳಿ ಹುಣ್ಣಿಮೆ",
+      "category": "festival",
+      "tithi": "Phalguna Shukla Hunnime",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/kannada/calendar/kannada-calendar.html?geoname-id=1277333&year=2027"
+    },
+    {
+      "id": "holi",
+      "date": "2027-03-22",
+      "name": "Holi",
+      "native": "ಹೋಳಿ",
+      "category": "festival",
+      "tithi": "Phalguna Krishna Padya",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/kannada/calendar/kannada-calendar.html?geoname-id=1277333&year=2027"
+    }
+  ]
+}
