@@ -53,18 +53,18 @@ The currently indexed station PDFs cover 15 Dec 2025–31 Dec 2026. This is not 
 No 2027 timings should be fabricated by extrapolating the 2025–26 PDF or by silently relabelling the current prototype's approximate solar algorithm as IMD data.
 
 
-## First verified multi-city reference fixture — 23–24 Dec 2026
+## First verified multi-city reference fixture — 23–24 Dec 2025
 
-The following values were transcribed from official IMD/PAC station PDFs. All times are IST and the PDFs publish to minute precision. This is a regression/reference fixture, not a full-year production dataset.
+A machine-readable partial fixture is committed at `data/maharashtra-imd-solar-reference-2026.json`. Values below are transcribed from the official IMD/PAC station PDFs; times are IST at minute precision.
 
 | IMD station | 23 Dec sunrise | 23 Dec sunset | 24 Dec sunrise | 24 Dec sunset |
 |---|---:|---:|---:|---:|
 | Akola | 06:54 | 17:47 | 06:55 | 17:48 |
 | Aurangabad | 07:00 | 17:56 | 07:00 | 17:56 |
 | Kolhapur | 06:58 | 18:06 | 06:59 | 18:07 |
-| Mumbai | 07:08 | 18:07 | 07:08 | 18:08 |
+| Mumbai | 07:08 | 18:08 | 07:09 | 18:08 |
 | Nagpur | 06:47 | 17:38 | 06:48 | 17:39 |
-| Nashik (IMD station label: Nasik) | 07:06 | 18:02 | 07:07 | 18:02 |
+| Nashik (IMD label: Nasik) | 07:06 | 18:02 | 07:07 | 18:02 |
 
 Sources:
 - Akola: https://packolkata.imd.gov.in/download/smrs/Akola.pdf
@@ -74,19 +74,13 @@ Sources:
 - Nagpur: https://packolkata.imd.gov.in/download/smrs/Nagpur.pdf
 - Nasik: https://packolkata.imd.gov.in/download/smrs/Nasik.pdf
 
-Pune is listed in the IMD station index, but its PDF row was not independently extracted in this first fixture; do not fill Pune by copying a nearby city's values. Add Pune only after its station PDF row is manually verified.
+Pune is listed in the IMD station index, but is intentionally excluded from this fixture until its PDF rows are independently transcribed and checked. Do not fill Pune by copying a nearby city's values.
 
-### What this fixture demonstrates
+### Interpretation and limits
 
-For the same civil date, official sunrise/sunset differ by city (for example, sunrise on 23 Dec ranges from 06:47 at Nagpur to 07:08 at Mumbai). This supports using the selected city's local solar events when resolving sunrise-day Tithi context. It does not change the underlying Tithi transition instant, which remains geocentric and is expressed in IST.
+These values show why local solar events must be resolved for the selected city. They do not change the underlying geocentric Tithi transition instant. The fixture is only two days for six stations; it is a regression seed, not a full timetable or a production-ready data source.
 
-### Required follow-up before runtime integration
-
-- Complete extraction and review for Pune and any additional Maharashtra stations desired.
-- Build a versioned machine-readable dataset from the complete source tables, with station coordinates and date coverage.
-- Add automated tests for exact source fixtures and missing/out-of-range dates.
-- Compare the app's calculated provider against all station fixtures before labelling computed values as cross-checked.
-- Obtain expert approval for observance-specific rules; solar-time validation alone does not certify ritual date selection.
+Before runtime integration, complete Pune and desired Maharashtra station extraction, obtain 2027 references, add automated station/date tests, compare the app's solar provider against these fixtures, and obtain expert approval for observance rules. Solar-time validation alone does not certify ritual date selection.
 
 ## Architecture
 
