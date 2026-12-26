@@ -973,7 +973,7 @@ function syncSheetViewport(){
 }
 if(window.visualViewport){visualViewport.addEventListener('resize',syncSheetViewport);visualViewport.addEventListener('scroll',syncSheetViewport)}
 window.addEventListener('resize',syncSheetViewport);syncSheetViewport();
-function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}SW.querySelector('.sheet').classList.toggle('search-open',n==='search');VW.forEach(v=>$('#v-'+v).hidden=v!==n);if(n==='coords'&&currentLocation&&Number.isFinite(+currentLocation.lat)&&Number.isFinite(+currentLocation.lon)){$('#coord-lat').value=currentLocation.lat;$('#coord-lon').value=currentLocation.lon;}
+function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}SW.querySelector('.sheet').classList.toggle('search-open',n==='search');VW.forEach(v=>$('#v-'+v).hidden=v!==n);if(n==='coords'&&typeof currentLocation!=='undefined'&&currentLocation&&Number.isFinite(+currentLocation.lat)&&Number.isFinite(+currentLocation.lon)){$('#coord-lat').value=currentLocation.lat;$('#coord-lon').value=currentLocation.lon;}
   if(n==='search'){rs('');}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>{if(f){f.focus();if(n==='search')f.scrollIntoView({block:'nearest',behavior:'smooth'})}},80)}
 function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus();syncSheetViewport()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
