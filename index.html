@@ -210,6 +210,25 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 .web:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 [hidden]{display:none!important}
 @media (max-width:767px){.gl .card:last-child{grid-column:1/-1}}
+/* Learn: clearer Tithi Lab controls and compact, readable lesson cards. */
+#s-learn .lab{padding:16px;overflow:hidden}
+#s-learn .lab-orbit{display:flex;flex-direction:column;align-items:center;gap:5px;margin:8px auto 10px}
+#s-learn .lab-orbit svg{display:block;width:min(100%,210px);height:auto;overflow:visible}
+#s-learn .lab-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:11px}
+#s-learn .lab-legend span{display:inline-flex;align-items:center;gap:5px}
+#s-learn .lab-legend i{display:inline-block;width:7px;height:7px;border-radius:50%}
+#s-learn .sun-dot{background:#FFC94A;box-shadow:0 0 8px #FFC94A}
+#s-learn .moon-dot{background:#B388FF}
+#s-learn .orbit-dot{background:transparent;border:1px dashed var(--cy)}
+#s-learn .lab-control{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:11px;margin-top:8px}
+#s-learn #rg{display:block;width:100%;min-height:28px;accent-color:var(--saf);cursor:grab}
+#s-learn .lab .out{font-size:clamp(13px,3.5vw,16px);line-height:1.5;overflow-wrap:anywhere;margin-top:8px}
+#s-learn details{transition:border-color .18s ease,background .18s ease}
+#s-learn details[open]{border-color:rgba(179,136,255,.55);background:rgba(179,136,255,.07)}
+#s-learn details p{max-width:65ch}
+@media(max-width:420px){#s-learn .lab{padding:13px}#s-learn .lab-orbit svg{width:min(100%,180px)}}
+@media(prefers-reduced-motion:reduce){#s-learn details{transition:none}}
+
 /* Eras: compact, readable year cards and a balanced seasonal wheel. */
 #s-eras #mnd{width:min(100%,300px);max-width:300px;height:auto;margin:6px auto 12px}
 #s-eras .era{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
@@ -497,15 +516,20 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--cy);out
     <h2>Tithi Lab</h2>
     <div class="lab">
       <p>A tithi is the time the Moon takes to gain 12° on the Sun. Drag the Moon around the Sun and watch the tithi change.</p>
-      <svg viewBox="-70 -70 140 140" width="150" height="150" style="display:block;margin:0 auto" aria-hidden="true">
-        <circle r="50" fill="none" stroke="rgba(255,255,255,.18)" stroke-dasharray="2 4"/>
-        <circle cy="-50" r="9" fill="#B388FF" style="filter:drop-shadow(0 0 8px #B388FF)"/>
-        <line id="ln" x1="0" y1="0" x2="0" y2="-50" stroke="rgba(61,245,160,.5)"/>
-        <circle id="mo" cy="-50" r="6" fill="#F4E3B0"/>
-        <circle r="5" fill="#3DF5A0"/>
-      </svg>
+      <div class="lab-orbit">
+        <svg viewBox="-70 -70 140 140" role="img" aria-label="Interactive model showing the Moon moving around the Sun">
+          <circle r="50" fill="none" stroke="rgba(255,255,255,.22)" stroke-dasharray="2 4"/>
+          <circle cy="-50" r="9" fill="#B388FF"/>
+          <line id="ln" x1="0" y1="0" x2="0" y2="-50" stroke="rgba(61,245,160,.55)"/>
+          <circle id="mo" cy="-50" r="6" fill="#F4E3B0"/>
+          <circle r="7" fill="#FFC94A"/>
+          <text x="0" y="17" text-anchor="middle" fill="#F4E3B0" font-size="7">SUN</text>
+        </svg>
+        <div class="lab-legend"><span><i class="sun-dot"></i>Sun</span><span><i class="moon-dot"></i>Moon</span><span><i class="orbit-dot"></i>Orbit</span></div>
+      </div>
+      <label class="lab-control" for="rg"><span>Moon–Sun angle</span><span>0°–360°</span></label>
       <input type="range" id="rg" min="0" max="359" value="60" aria-label="Angle between Moon and Sun">
-      <div class="out" id="lo"></div>
+      <div class="out" id="lo" aria-live="polite" aria-atomic="true"></div>
     </div>
     <p class="note">Explore the 30 tithis in a lunar month. This is an educational angle model, not a live Panchang calculation.</p>
     <h2 style="margin-top:24px">Masters of the sky</h2>
