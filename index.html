@@ -1020,7 +1020,7 @@ async function gps(){
       const message=String(error?.message||error||'').toLowerCase();
       if(message.includes('denied')||message.includes('permission')){fail('denied');return;}
       $('#et').textContent='Android location could not start';
-      $('#em').textContent='The Android location service did not respond. Check app location permission in Android Settings, then try again.';
+      $('#em').textContent='Native location error: '+String(error?.message||error||'unknown error').slice(0,180)+'. Check Location permission and device Location services, then retry.';
       show('err');return;
     }
   }
