@@ -33,5 +33,13 @@ Important validated leads:
 - For Odisha, the reported SJTA 2026–27 approval lists Kohinoor, Radharaman, Bhagyadeep, Arunodaya and G.N. Tripathi. Obtain direct SJTA confirmation and the approved editions before production. https://ommcomnews.com/odisha-news/sjta-approves-five-panjikas-for-2026-27-warns-of-strict-action-against-errors/
 - Mathrubhumi Panchangam 2026–27 is listed as a Malayalam publication. https://www.mbibooks.com/product/mathrubhumi-panchangam-2026-2027/
 
+## Additional regional source leads
+- Gupta Press Panjika describes itself as a Bengali almanac publisher with tithi, nakshatra and yoga data: https://guptapresspanjika.org/about-us/
+- Kannan Panchangam states that it provides both Vakya and Thirukanitha methods and distinguishes Tamil Nadu calculations using Thanjavur sunrise: https://kannanpanchangam.com/
+- Bisuddha Purnanga Panjika advertises Assamese Panjika editions prepared in Guwahati: https://bisuddhapurnangapanjika.com/
+- The Jain Digambar Panchang page documents its source as a printed Digambar Panchang and explicitly notes local sangh variation: https://thejainreligion.in/panchang/digambar/
+
+These are candidates for review, not blanket endorsements. Jain Digambara and Shvetambara calendars must be handled separately; Buddhist calendars also require tradition-specific sources and must not be represented by one pan-Indian date set.
+
 ## Current product status
 The webpage preview has a regional profile selector. Only a curated Maharashtra 2027 Pune-reference dataset is connected. The other profiles are resolver placeholders and must remain visibly marked as not yet connected until their dates and rules pass review.
