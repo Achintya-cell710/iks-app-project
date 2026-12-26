@@ -116,8 +116,11 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 .nav button.on{color:var(--saf);text-shadow:0 0 14px var(--saf)}
 .nav button:focus-visible,.cell:focus-visible,.mm button:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 .note{font-size:11px;color:var(--mut);margin:14px 2px 4px;line-height:1.5}
-#splash{position:fixed;inset:0;z-index:9;background:radial-gradient(circle at 50% 40%,#2a1650,var(--bg) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .8s;text-align:center;padding:20px}
+#splash{position:fixed;inset:0;z-index:9;background:radial-gradient(circle at 50% 40%,#2a1650,var(--bg) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .95s cubic-bezier(.22,.7,.18,1);text-align:center;padding:20px;transform:translateZ(0);will-change:opacity}
+#splash>*{position:relative;transition:opacity .62s cubic-bezier(.2,.7,.2,1),transform .82s cubic-bezier(.16,.8,.24,1);transition-delay:.16s;will-change:opacity,transform}
 #splash.off{opacity:0;pointer-events:none}
+#splash.off>*{opacity:0;transform:translateZ(90px) scale(1.13);transition-delay:.12s}
+#splash.off .eye{filter:drop-shadow(0 0 24px rgba(255,201,60,.8))}
 #splash .dv{font-size:44px;color:var(--gold);text-shadow:0 0 30px rgba(179,136,255,.6)}
 #splash h1{font-size:15px;color:var(--cy);letter-spacing:.35em}
 #splash p{font-size:13px;color:var(--mut);margin-top:6px}
