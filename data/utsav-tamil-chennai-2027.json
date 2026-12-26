@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0",
+  "region": "Tamil Nadu",
+  "profileId": "tamil",
+  "referenceLocation": {
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "country": "India"
+  },
+  "year": 2027,
+  "calendarBasis": "City-specific festival reference list. Dates are preliminary and require regional Panchang cross-check; this is not a complete daily Panchang.",
+  "source": {
+    "name": "Drik Panchang — 2027 Tamil Festivals Calendar for Chennai",
+    "url": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027",
+    "accessed": "2026-12-26"
+  },
+  "status": "preliminary",
+  "events": [
+    {
+      "id": "bhogi",
+      "date": "2027-01-14",
+      "name": "Bhogi Pandigai",
+      "native": "போகி பண்டிகை",
+      "category": "festival",
+      "tithi": "Tamil solar calendar",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "pongal",
+      "date": "2027-01-15",
+      "name": "Pongal",
+      "native": "தைப் பொங்கல்",
+      "category": "festival",
+      "tithi": "Makara Sankranti day",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "mattu-pongal",
+      "date": "2027-01-16",
+      "name": "Mattu Pongal",
+      "native": "மாட்டுப் பொங்கல்",
+      "category": "festival",
+      "tithi": "Tamil solar calendar",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "thai-poosam",
+      "date": "2027-01-22",
+      "name": "Thai Pusam",
+      "native": "தைப்பூசம்",
+      "category": "festival",
+      "tithi": "Tamil calendar",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "maha-shivaratri",
+      "date": "2027-03-06",
+      "name": "Shivaratri",
+      "native": "மகா சிவராத்திரி",
+      "category": "festival",
+      "tithi": "Magha Krishna Chaturdashi",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "panguni-uthiram",
+      "date": "2027-03-22",
+      "name": "Panguni Uthiram",
+      "native": "பங்குனி உத்திரம்",
+      "category": "festival",
+      "tithi": "Uthiram Nakshatra in Panguni",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "puthandu",
+      "date": "2027-04-14",
+      "name": "Puthandu",
+      "native": "தமிழ் புத்தாண்டு",
+      "category": "festival",
+      "tithi": "Tamil solar calendar",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "akshaya-tritiya",
+      "date": "2027-05-09",
+      "name": "Akshaya Thiruthiyai",
+      "native": "அட்சய திருதியை",
+      "category": "festival",
+      "tithi": "Vaishakha Shukla Tritiya",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    }
+  ]
+}
