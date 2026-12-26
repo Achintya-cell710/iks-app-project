@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "KalaDrishti · कालदृष्टि",
+  "short_name": "कालदृष्टि",
+  "description": "Indian astronomy, Panchang and calendar insights.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080B1B",
+  "theme_color": "#080B1B",
+  "icons": [
+    {
+      "src": "assets/kaladrishti-golden-eye.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
