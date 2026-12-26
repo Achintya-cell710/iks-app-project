@@ -91,6 +91,17 @@ jobs:
         working-directory: frontend
         run: npx cap add android
 
+      - name: Declare Android location permissions
+        run: |
+          mkdir -p frontend/android/app/src/main
+          cat > frontend/android/app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+            <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+            <application android:usesCleartextTraffic="false" />
+          </manifest>
+          EOF
+
       - name: Sync web assets to Android
         working-directory: frontend
         run: npx cap sync android
