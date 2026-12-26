@@ -101,7 +101,11 @@
       cell.title=matches.map(e=>e.name+' — '+e.mr).join('\n');
     });
   }
-  function clearSelectedDetails(){\n    const target=$('utsav-detail');\n    if(target) target.textContent='Choose an observance from the currently selected calendar to see its details.';\n  }\n  function refresh(){clearSelectedDetails();renderLists();renderCalendar();}
+  function clearSelectedDetails(){
+    const target=$('utsav-detail');
+    if(target) target.textContent='Choose an observance from the currently selected calendar to see its details.';
+  }
+  function refresh(){clearSelectedDetails();renderLists();renderCalendar();}
   function bind(){
     const filters=$('utsav-filters');
     if(filters)filters.addEventListener('click',e=>{
