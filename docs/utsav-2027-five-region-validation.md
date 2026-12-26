@@ -145,3 +145,44 @@ Global Panchang's yearbook festival index showed 8 May, which may reflect the ti
 - [ ] Complete browser/device QA on the deployed preview.
 
 No third-party calendar content has been copied into app assets.
+
+
+## Third-party Kalnirnay-labelled page audit — 26 December 2026
+
+Candidate URL supplied for review: https://marathicalendar.com/kalnirnay-2027/
+
+### Result: not accepted as a 2027 printed Kalnirnay cross-check
+
+The landing page labels itself “Kalnirnay 2027 Marathi Calendar” and lists twelve month links. However, the linked month pages are not consistently 2027:
+- January page title/body says January 2027 and contains a 2027 daily event table.
+- February through December links resolve to pages titled and populated as 2026 (for example, February 2026, March 2026, and April–December 2026).
+- The landing page's PDF download was previously observed to resolve to a file titled “Kalnirnay 2026 Marathi Calendar PDF”, not a verifiable 2027 MM/Pune edition.
+- The site disclaimer says it shares calendar images/PDFs from open-source resources and that trademarks/logos belong to their respective owners. This does not establish publisher authorization, edition, or reproduction rights.
+
+### January 2027 page comparison
+
+The January 2027 page agrees with the current Pune dataset on these selected entries:
+- Makar Sankranti observance: 15 Jan.
+- Shakambhari Purnima: 22 Jan.
+
+It also lists additional entries not currently represented in the curated event dataset, including Saphala Ekadashi (3 Jan), Pausha Amavasya (7 Jan), Vinayaka Chaturthi (11 Jan), Putrada Ekadashi (18 Jan; Smarta) and Bhagwat Ekadashi (19 Jan; Vaishnava), and Sankashti Chaturthi (25 Jan). These are candidates for research only; do not import them from this page without independent Pune-specific timing and rule verification.
+
+### Landing-page summary conflicts with the Pune dataset
+
+The landing-page festival summary gives several dates that conflict with the existing Pune dataset or with established Pune-specific cross-checks:
+- Magha Purnima: 21 Feb on the landing page vs 20 Feb in the Pune dataset.
+- Holika Dahan: 22 Mar vs 21 Mar in the Pune dataset and Pune cross-checks.
+- Holi/Dhulivandan: 23 Mar vs 22 Mar in the Pune dataset and Pune cross-checks.
+- Akshaya Tritiya: 8 Apr on the landing page vs 9 May in the Pune dataset; Pune-specific Drik and Shiv Panchang pages give 9 May, with the Tritiya tithi beginning 8 May.
+- Vat Purnima: 19 Jun vs 18 Jun in the Pune dataset.
+- Nag Panchami: 7 Aug vs 6 Aug in the Pune dataset.
+- Navratri begins: 1 Oct vs 30 Sep in the Pune dataset.
+Other summary entries align on selected dates (for example Gudi Padwa 7 Apr, Guru Purnima 18 Jul, Ganesh Chaturthi 4 Sep, Vijayadashami 9 Oct and Lakshmi Pujan 29 Oct), but agreement on isolated dates does not establish source reliability.
+
+The landing-page summary also mixes observances from different regional traditions (for example Pongal, Baisakhi, Jagannath Rath Yatra and Chhath) and should not be treated as a Pune Marathi observance authority.
+
+### Decision
+- Do not change `data/utsav-maharashtra-2027.json` based on this website.
+- Record marathicalendar.com as an unverified third-party comparison lead only.
+- Keep the existing Pune dataset preliminary and retain the requirement for a legitimate Kalnirnay MM (Middle Maharashtra/Pune) edition, publisher rights review, and regional reviewer sign-off.
+- The twelve monthly screenshots previously supplied by the team are visibly branded Dindarshika.com; they are a separate source and must not be attributed to Kalnirnay.
