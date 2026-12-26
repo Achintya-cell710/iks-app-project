@@ -325,6 +325,16 @@ main{padding:34px clamp(28px,4vw,48px) 24px}
 
 /* Regional calendar selector */
 .utsav-calendar-settings{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:10px}.utsav-setting-row{display:grid;gap:5px}.utsav-setting-row label{font-size:11px;color:var(--mut)}.utsav-setting-row select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#21182d;color:var(--txt);font:inherit;font-size:12px}.utsav-coverage-status{font-size:10px;line-height:1.5;color:var(--cy)}
+
+/* Interaction polish: clear touch feedback, safe-area spacing and keyboard focus. */
+.nav button,.mm button,.cell,.utsav-item,.utsav-filters button,.seg button,.chip,.btn{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.nav button,.mm button,.cell,.utsav-item,.utsav-filters button,.seg button,.chip,.btn{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;}
+.nav button:active,.mm button:active,.cell:active,.utsav-item:active,.utsav-filters button:active,.seg button:active,.chip:active,.btn:active{transform:scale(.985)}
+.nav button.on{background:rgba(179,136,255,.09)}
+.cell.sel{box-shadow:0 0 0 1px rgba(179,136,255,.22),0 0 18px rgba(179,136,255,.12)}
+button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+@media(max-width:767px){.nav{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.nav button,.mm button,.cell,.utsav-item,.utsav-filters button,.seg button,.chip,.btn{transition:none!important}.nav button:active,.mm button:active,.cell:active,.utsav-item:active,.utsav-filters button:active,.seg button:active,.chip:active,.btn:active{transform:none}}
 </style>
 </head>
 <body>
@@ -456,7 +466,7 @@ main{padding:34px clamp(28px,4vw,48px) 24px}
   </section>
 </main>
 <nav class="nav" aria-label="Main">
-  <button class="on" data-s="today"><b>◐</b>Today</button>
+  <button class="on" data-s="today" aria-current="page"><b>◐</b>Today</button>
   <button data-s="sky"><b>✦</b>Sky</button>
   <button data-s="cal"><b>▦</b>Calendar</button>
   <button data-s="utsav"><b>✺</b>Utsav</button>
@@ -780,7 +790,7 @@ function lab(){const a=+$('#rg').value,t=Math.floor(a/12);
 $('#rg').addEventListener('input',lab);
 // nav
 function setActiveNav(id){
-  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===id));
+  document.querySelectorAll('.nav button').forEach(x=>{const active=x.dataset.s===id;x.classList.toggle('on',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
 }
 function activateScreen(id){
   document.querySelectorAll('.nav button,.screen').forEach(x=>x.classList.remove('on'));
@@ -1092,6 +1102,6 @@ today();cal();lab();
 setInterval(()=>{now=new Date();today();cal();},60000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
-<script src="assets/utsav-darshan.js?v=20261226-today-regional-refresh"></script>
+<script src="assets/utsav-darshan.js?v=20261226-touch-polish"></script>
 </body>
 </html>
