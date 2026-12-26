@@ -230,6 +230,111 @@
       "use": "Independent comparison for tithi boundaries, sunrise/sunset and festival timing.",
       "limitations": "Pune 2027 yearbook labels itself draft for review and asks users to confirm important muhurta with a priest. Conflicting date entries require review.",
       "rights": "Review terms before data reuse."
+    },
+    {
+      "id": "delhi-gad-holidays-2027",
+      "name": "Delhi Government Gazette — 2027 holidays",
+      "publisher": "Government of NCT of Delhi, General Administration Department",
+      "url": "https://egazette.gov.in/WriteReadData/2026/278819.pdf",
+      "kind": "official_reference",
+      "languages": [
+        "Hindi",
+        "English"
+      ],
+      "coverage": "Delhi public holiday notification for 2027.",
+      "use": "Cross-check official public observance dates in the Hindi reference city.",
+      "limitations": "Government holidays are not a complete Hindi Panchang or universal North Indian observance calendar.",
+      "rights": "Official notification; cite source and do not imply it supplies a complete festival calendar."
+    },
+    {
+      "id": "karnataka-gad-holidays-2027",
+      "name": "Karnataka Government — 2027 public holidays",
+      "publisher": "Government of Karnataka, DPAR",
+      "url": "https://ifxng3igsmvptlcs.public.blob.vercel-storage.com/doc/event/d0cb0aec-89f7-412c-8e71-d11902ee7677-meT9XAwr3Yd5YbUwrLWvmLoddRzOAj.pdf",
+      "kind": "official_reference",
+      "languages": [
+        "Kannada",
+        "English"
+      ],
+      "coverage": "State public holiday notification for Karnataka, 2027.",
+      "use": "Cross-check major public observances for the Kannada profile.",
+      "limitations": "Not a complete Kannada Panchanga; holiday dates may differ from religious observance dates.",
+      "rights": "Cite the notification; do not reproduce more than necessary."
+    },
+    {
+      "id": "tamilnadu-gazette-holidays-2027",
+      "name": "Tamil Nadu Government Gazette — 2027 public holidays",
+      "publisher": "Government of Tamil Nadu, Public Department",
+      "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/437_Ex_II_1_2026.pdf",
+      "kind": "official_reference",
+      "languages": [
+        "Tamil",
+        "English"
+      ],
+      "coverage": "State public holiday notification for Tamil Nadu, 2027.",
+      "use": "Cross-check public dates including Pongal and Tamil New Year.",
+      "limitations": "Not a complete Tamil Panchangam; separate solar/lunar and temple observances require regional validation.",
+      "rights": "Cite the official notification; review reuse conditions."
+    },
+    {
+      "id": "andhra-gad-holidays-2027",
+      "name": "Andhra Pradesh Government — G.O.Rt.No.2231, 2027 holidays",
+      "publisher": "Government of Andhra Pradesh, General Administration (Political.B) Department",
+      "url": "https://apgenco.gov.in/asset/docs/file1/fileupload_261204_ea9bf866d98db73eb0909fa9c1cc1b11.pdf",
+      "kind": "official_reference",
+      "languages": [
+        "Telugu",
+        "English"
+      ],
+      "coverage": "General and optional holiday notification for Andhra Pradesh, 2027.",
+      "use": "Cross-check Telugu regional public observances for Andhra Pradesh.",
+      "limitations": "Not a complete Telugu Panchangam; separate local temple and community traditions require review.",
+      "rights": "Cite official order; check reuse terms."
+    },
+    {
+      "id": "telangana-gad-holidays-2027",
+      "name": "Telangana Government — G.O.Rt.No.1744, 2027 holidays",
+      "publisher": "Government of Telangana, General Administration (Spl.E) Department",
+      "url": "https://d1uy1wopdv0whp.cloudfront.net/newsimages/json_112026/1796050948634.pdf",
+      "kind": "official_reference",
+      "languages": [
+        "Telugu",
+        "English"
+      ],
+      "coverage": "State holiday notification for Telangana, 2027.",
+      "use": "Cross-check Telugu regional public observances and Telangana-specific festivals such as Bonalu and Bathukamma.",
+      "limitations": "Not a complete Telugu Panchangam; dates can be revised and local observances vary.",
+      "rights": "Cite official order; check reuse terms."
+    },
+    {
+      "id": "kerala-gad-diary-2027",
+      "name": "Kerala Government Diary — 2027 holidays",
+      "publisher": "Government of Kerala, General Administration Department",
+      "url": "https://gad.kerala.gov.in/sites/default/files/inline-files/diary27.pdf",
+      "kind": "official_reference",
+      "languages": [
+        "Malayalam",
+        "English"
+      ],
+      "coverage": "Government diary with 2027 public holidays and Malayalam Era references.",
+      "use": "Cross-check major Malayalam-calendar public observances.",
+      "limitations": "Not a complete Malayalam calendar or temple-specific festival schedule.",
+      "rights": "Cite official publication; check reuse terms."
+    },
+    {
+      "id": "kerala-tourism-festival-calendar",
+      "name": "Kerala Tourism — Festival Calendar",
+      "publisher": "Department of Tourism, Government of Kerala",
+      "url": "https://www.keralatourism.org/festivalcalendar/",
+      "kind": "official_reference",
+      "languages": [
+        "Malayalam",
+        "English"
+      ],
+      "coverage": "Place-specific cultural and temple festival events across Kerala, including 2027 listings.",
+      "use": "Add local temple and cultural events beyond statewide public holidays.",
+      "limitations": "Kerala Tourism warns that local temple customs may change dates; not a complete Panchang.",
+      "rights": "Cite and link; do not bulk-copy event descriptions."
     }
   ],
   "profiles": [
