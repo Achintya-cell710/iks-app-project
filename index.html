@@ -995,8 +995,34 @@ async function reverseGeocode(la,lo){
   return result;
 }
 async function gps(){
-  if(!navigator.geolocation||!window.isSecureContext)return fail('unsupported');
   show('locating');
+  const nativeGeo=window.Capacitor?.Plugins?.Geolocation;
+  if(nativeGeo){
+    try{
+      const permission=await nativeGeo.requestPermissions();
+      if(permission.location!=='granted'&&permission.coarseLocation!=='granted'){
+        fail('denied');return;
+      }
+      const pos=await nativeGeo.getCurrentPosition({enableHighAccuracy:true,timeout:20000,maximumAge:600000});
+      const la=pos.coords.latitude,lo=pos.coords.longitude;
+      try{
+        const location=await reverseGeocode(la,lo);
+        setLoc(location,true);closeS();
+        toast('Location detected: '+location.name+', '+location.state);
+      }catch(error){
+        setLoc({name:'GPS location found',state:null,lat:la,lon:lo,src:'gps',stateNeedsConfirmation:true},true);
+        $('#et').textContent='GPS found, city not identified';
+        $('#em').textContent='Your coordinates were received, but we could not confirm your city and state. Please choose your city manually.';
+        show('err');
+      }
+      return;
+    }catch(error){
+      const message=String(error?.message||error||'').toLowerCase();
+      if(message.includes('denied')||message.includes('permission')){fail('denied');return;}
+      // Fall through to the secure-context browser API if the native bridge is unavailable.
+    }
+  }
+  if(!navigator.geolocation||!window.isSecureContext)return fail('unsupported');
   navigator.geolocation.getCurrentPosition(async p=>{
     const la=p.coords.latitude,lo=p.coords.longitude;
     try{
@@ -1009,7 +1035,7 @@ async function gps(){
       $('#em').textContent='Your coordinates were received, but we could not confirm your city and state. Please choose your city manually.';
       show('err');
     }
-  },e=>fail(e.code===1?'denied':e.code===3?'timeout':'unavailable'),{timeout:15000,maximumAge:6e5});
+  },e=>fail(e.code===1?'denied':e.code===3?'timeout':'unavailable'),{enableHighAccuracy:true,timeout:20000,maximumAge:600000});
 }
 function rs(q){const t=q.trim().toLowerCase(),box=$('#rs');
   const L=CITIES.map((c,i)=>[c,i]).filter(x=>!t||x[0][0].toLowerCase().includes(t)||x[0][1].toLowerCase().includes(t));
