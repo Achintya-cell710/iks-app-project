@@ -5,7 +5,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 ANDROID = ROOT / "android"
 RES = ANDROID / "app" / "src" / "main" / "res"
-SOURCE = Path(__file__).with_name("icon-full-logo.png")
+SOURCE = Path(__file__).with_name("icon-full-logo.jpg")
 ANDROID_NS = "http://schemas.android.com/apk/res/android"
 ET.register_namespace("android", ANDROID_NS)
 
