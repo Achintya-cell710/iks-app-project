@@ -58,6 +58,18 @@ h1,h2,.or{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:.04em}
 #s-today .solar-times{margin:5px 0 0}
 #s-today .solar-times b{font-size:18px!important}
 @media(min-width:900px){#s-today .hero{max-width:620px;margin:8px auto 14px}#s-today .today-primary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Keep the Today dashboard in one vertical flow at every viewport width. */
+#s-today{display:none;flex-direction:column;align-items:stretch;gap:0;width:100%;min-width:0}
+#s-today.on{display:flex}
+#s-today>.top,#s-today>.hero,#s-today>#solar-card,#s-today>.today-section-title,#s-today>.today-primary,#s-today>.today-more,#s-today>.today-festivals,#s-today>.web{width:100%;min-width:0;box-sizing:border-box}
+#s-today>.today-section-title{display:block;align-self:stretch}
+#s-today>.today-primary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#s-today>.today-more{display:block}
+#s-today>.today-festivals{display:block}
+#s-today .today-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#s-today .today-secondary .wide{grid-column:1/-1}
+@media(min-width:900px){#s-today>.hero{max-width:620px;margin:8px auto 14px}#s-today>.today-primary{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 
 .card{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);border-radius:18px;padding:13px 14px}
 .card small{display:block;color:var(--mut);font-size:11.5px;margin-bottom:3px}
