@@ -52,3 +52,28 @@ The current webpage prototype implements the Auto/Manual selector and state-to-p
 - State-to-profile mapping is a suggestion, not a claim that every person in that state follows one tradition.
 - Non-Maharashtra profiles currently show a not-yet-connected state; their dates are not populated.
 - The current base Panchang formulas are prototype-level and must not be treated as a validated production ephemeris.
+
+
+## Release scope: first regional rollout (2027)
+
+The first rollout is limited to these calendar profiles and reference locations:
+
+| Profile | Initial reference | Source baseline |
+|---|---|---|
+| Marathi | Pune, Maharashtra | Existing Pune reference dataset; IMD/official and independent comparison still required |
+| Hindi | Delhi, NCT | IMD Rashtriya Panchang + Delhi Gazette + independent Hindi Panchang comparison |
+| Kannada | Bengaluru, Karnataka | Karnataka Government holiday notification + Bengaluru Kannada Panchanga comparison |
+| Tamil | Chennai, Tamil Nadu | Tamil Nadu Government Gazette + Chennai Tamil calendar comparison |
+| Telugu | Hyderabad, Telangana and Vijayawada, Andhra Pradesh | Separate state notifications + city-specific Telugu Panchang comparison |
+| Malayalam | Thiruvananthapuram, Kerala | Kerala Government Diary + Kerala Tourism local festival calendar + Malayalam Panchang comparison |
+
+### Data inclusion rules
+- State holiday notifications are evidence for declared public holidays, not a substitute for a complete regional Panchang.
+- Keep Andhra Pradesh and Telangana as separate location references even though they share the Telugu language profile.
+- Keep Kerala temple/cultural event dates distinct from lunar-tithi observances.
+- Each event must retain source provenance, reference city/state, date basis, review status and any conflict notes.
+- A source conflict must remain visible for review; do not silently select one date.
+- Keep a profile marked **Preliminary** until a representative event sample is cross-checked against at least two suitable references and reviewed for its regional convention. Never label an entire profile verified based only on a government holiday list.
+- Do not bulk-copy commercial almanac or calendar content. Obtain permission before digitising or republishing protected datasets.
+
+This scope adds source coverage, not a claim that all six calendars are already complete. The existing Marathi Pune 2027 pack remains the only connected event dataset until each regional pack passes its own review gate.
