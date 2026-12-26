@@ -32,3 +32,16 @@ The 12 monthly source-photo slots have been indexed in `data/kalnirnay-2027-refe
 - No unresolved OCR ambiguity promoted to verified data.
 - Independent second-person review recorded.
 - Automated checks cover month/day uniqueness, valid date ranges, time-string preservation and any explicit normalisation.
+
+
+## Automated structural validation
+
+Run the repository's standard-library validator from the repository root:
+
+```bash
+python scripts/validate-kalnirnay-reference.py
+```
+
+The validator checks the 12-month structure, ISO dates and month membership, duplicate dates, Marathi weekday/date agreement, required transcription fields, and consistency of the progress counters. It reports the number of rows and independently verified rows.
+
+A passing result is **not** evidence that a row was read correctly from the photograph. Source-photo comparison remains a separate human review step. The validator deliberately does not reinterpret extended-hour strings, calculate Panchang transitions, infer observance dates, or promote a transcription to verified status.
