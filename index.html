@@ -913,7 +913,7 @@ function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}SW.q
   if(n==='search'){rs('');}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>{if(f){f.focus();if(n==='search')f.scrollIntoView({block:'nearest',behavior:'smooth'})}},80)}
 function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus();syncSheetViewport()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
-function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();if(typeof horaUI==='function')horaUI();if(!quiet)toast('Location set to '+l.name)}
+function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();if(typeof horaUI==='function')horaUI();window.dispatchEvent(new Event('kaladrishti:locationchange'));if(!quiet)toast('Location set to '+l.name)}
 function fail(k){$('#et').textContent=ERR[k][0];$('#em').textContent=ERR[k][1];$('#v-err [data-a=gps]').hidden=k==='unsupported';show('err')}
 async function reverseGeocode(la,lo){
   const key='kd-reverse-'+la.toFixed(3)+'-'+lo.toFixed(3);
