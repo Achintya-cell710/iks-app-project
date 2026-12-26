@@ -855,6 +855,7 @@ function sub(sm){const u=360/27,pos=sm%u,l=Math.floor(sm/u)%9;let acc=0;for(let 
 const CH=['Shani','Guru','Mangala','Surya','Shukra','Budha','Chandra'],DL=['Surya','Chandra','Mangala','Budha','Guru','Shukra','Shani'];
 const HC={Surya:'#FFC93C',Chandra:'#F4E3B0',Mangala:'#FF6B6B',Budha:'#6EE7A8',Guru:'#FFB347',Shukra:'#E8E4FF',Shani:'#8FA8FF'};
 const HORA_TIME_ZONE='Asia/Kolkata';
+function locationTimeZone(loc){if(loc&&loc.timeZone)return loc.timeZone;if(loc&&(loc.country==='India'||loc.country==='IN'))return 'Asia/Kolkata';return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';}
 function zonedDateParts(date,timeZone){
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
   const get=k=>+parts.find(p=>p.type===k).value;
@@ -895,8 +896,8 @@ function renderSolarCard(){
   if(!loc||!Number.isFinite(+loc.lat)||!Number.isFinite(+loc.lon)){
     rise.textContent=set.textContent='—';return;
   }
-  const tz=(loc.country==='India'||loc.country==='IN'||!loc.country)?'Asia/Kolkata':(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
-  const parts=zonedDateParts(now,tz),solar=solarTimesUtc(parts.year,parts.month,parts.day,+loc.lat,+loc.lon);
+  const tz=locationTimeZone(loc),todayNow=new Date();
+  const parts=zonedDateParts(todayNow,tz),solar=solarTimesUtc(parts.year,parts.month,parts.day,+loc.lat,+loc.lon);
   if(!solar){rise.textContent=set.textContent='—';return;}
   rise.textContent=clockTime(solar.sunrise,tz);set.textContent=clockTime(solar.sunset,tz);
 }
@@ -912,7 +913,7 @@ function horaUI(){
     $('#hora-solar-times').textContent='Unavailable';$('#hora-location').textContent='No confirmed coordinates are available.';
     $('#hora').innerHTML='<p class="note">Select a city to view the 24 location-based Hora periods.</p>';return;
   }
-  const tz=loc.country==='India'||loc.country==='IN'?'Asia/Kolkata':(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
+  const tz=locationTimeZone(loc);
   const local=zonedDateParts(t,tz),todaySolar=solarTimesUtc(local.year,local.month,local.day,+loc.lat,+loc.lon);
   const nextDate=new Date(Date.UTC(local.year,local.month-1,local.day+1));
   const nextSolar=solarTimesUtc(nextDate.getUTCFullYear(),nextDate.getUTCMonth()+1,nextDate.getUTCDate(),+loc.lat,+loc.lon);
@@ -977,7 +978,7 @@ function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}SW.q
   if(n==='search'){rs('');}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>{if(f){f.focus();if(n==='search')f.scrollIntoView({block:'nearest',behavior:'smooth'})}},80)}
 function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus();syncSheetViewport()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
-function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();renderSolarCard();if(typeof horaUI==='function')horaUI();window.dispatchEvent(new Event('kaladrishti:locationchange'));if(!quiet)toast('Location set to '+l.name)}
+function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();renderSolarCard();if(typeof horaUI==='function')horaUI();requestAnimationFrame(()=>{renderSolarCard();if(typeof horaUI==='function')horaUI()});window.dispatchEvent(new Event('kaladrishti:locationchange'));if(!quiet)toast('Location set to '+l.name)}
 function fail(k){$('#et').textContent=ERR[k][0];$('#em').textContent=ERR[k][1];$('#v-err [data-a=gps]').hidden=k==='unsupported';show('err')}
 async function reverseGeocode(la,lo){
   const key='kd-reverse-'+la.toFixed(3)+'-'+lo.toFixed(3);
