@@ -49,6 +49,13 @@ h1,h2,.or{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:.04em}
 .card small{display:block;color:var(--mut);font-size:11.5px;margin-bottom:3px}
 .card b{font-weight:600;font-size:15px}
 .card.wide{grid-column:1/3}
+.solar-card{background:linear-gradient(135deg,rgba(255,201,60,.075),rgba(179,136,255,.07)),var(--glass)}
+.solar-times{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.solar-times>div{display:flex;flex-direction:column;gap:4px}
+.solar-times span{font-size:11px;color:var(--mut)}
+.solar-times b{font-size:20px!important;color:var(--gold)}
+.solar-source{font-size:10px;line-height:1.45;color:var(--mut);margin-top:7px}
+
 .card .dvs{font-family:'Noto Sans Devanagari',sans-serif;color:var(--saf);font-size:13px;margin-left:6px}
 h2{font-size:17px;color:var(--gold);margin:6px 0 12px}
 .wheel{display:block;margin:0 auto;width:100%;max-width:330px}
@@ -314,6 +321,12 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
       <div class="card"><small>Nakshatra lord</small><b id="nl"></b></div>
       <div class="card"><small>Sub-lord</small><b id="sb"></b></div>
       <div class="card"><small>Hora now</small><b id="hr"></b></div>
+    </div>
+    <div class="card wide solar-card" id="solar-card" aria-live="polite">
+      <small>LOCAL SUN TIMES · स्थानिक सूर्योदय / सूर्यास्त</small>
+      <div class="solar-times"><div><span>☀ Sunrise</span><b id="solar-rise">Set location</b></div><div><span>☾ Sunset</span><b id="solar-set">Set location</b></div></div>
+      <div class="tsub" id="solar-daylight">Choose a city or use GPS to calculate local solar times.</div>
+      <div class="solar-source" id="solar-source">Calculated for the selected coordinates · India Standard Time</div>
     </div>
     <p class="note">Prototype astronomy values use simplified formulas. Current Tithi is estimated at the live instant; the displayed Udaya Tithi uses a fixed 06:00 local proxy, not calculated local sunrise. Production requires a validated ephemeris and location-specific sunrise.</p>
     <a class="web" href="https://mohamadziyanchaudhari.github.io/IKS-Project/#panchang" target="_blank" rel="noopener noreferrer"><span>Visit our website for more info</span><b>↗</b></a>
@@ -646,6 +659,7 @@ function today(){
   const el=current.el, into=(el%12)/12;
   $('#dt').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   renderRegionalDate();
+  renderSolarCard();
   drawMoon(el);
   $('#tn').textContent=pak(current.t)+' '+tName(current.t);
   $('#ts').textContent=(el<180?'Waxing Moon':'Waning Moon')+' · Sun–Moon angle '+el.toFixed(1)+'° · live prototype estimate';
@@ -836,6 +850,22 @@ function solarTimesUtc(year,month,day,latitude,longitude){
   const make=minutes=>new Date(dayStart+minutes*60000);
   return {sunrise:make(noon-4*ha),sunset:make(noon+4*ha)};
 }
+function renderSolarCard(){
+  const rise=$('#solar-rise'),set=$('#solar-set'),day=$('#solar-daylight'),source=$('#solar-source'),loc=currentLocation;
+  if(!rise||!set||!day||!source)return;
+  if(!loc||!Number.isFinite(+loc.lat)||!Number.isFinite(+loc.lon)){
+    rise.textContent=set.textContent='Set location';
+    day.textContent='Choose a city or use GPS to calculate local solar times.';
+    source.textContent='No coordinates available; no timings are guessed.';return;
+  }
+  const tz=(loc.country==='India'||loc.country==='IN'||!loc.country)?'Asia/Kolkata':(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
+  const parts=zonedDateParts(now,tz),solar=solarTimesUtc(parts.year,parts.month,parts.day,+loc.lat,+loc.lon);
+  if(!solar){rise.textContent=set.textContent='Unavailable';day.textContent='Sunrise or sunset is not defined for this location/date.';source.textContent='No fallback value is substituted.';return;}
+  rise.textContent=clockTime(solar.sunrise,tz);set.textContent=clockTime(solar.sunset,tz);
+  const mins=Math.round((solar.sunset-solar.sunrise)/60000),hh=Math.floor(mins/60),mm=mins%60;
+  day.textContent='Daylight duration · '+hh+'h '+String(mm).padStart(2,'0')+'m · '+(loc.name||'Selected coordinates');
+  source.textContent='Astronomical estimate at selected coordinates (apparent sunrise/sunset, −0.833°). Cross-check basis: IMD PAC station tables where published; NOAA solar equations and timeanddate city tables. Times shown in '+tz+'.';
+}
 function clockTime(date,timeZone){
   return new Intl.DateTimeFormat('en-IN',{timeZone,hour:'2-digit',minute:'2-digit',hour12:true}).format(date);
 }
@@ -913,7 +943,7 @@ function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}SW.q
   if(n==='search'){rs('');}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>{if(f){f.focus();if(n==='search')f.scrollIntoView({block:'nearest',behavior:'smooth'})}},80)}
 function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus();syncSheetViewport()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
-function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();if(typeof horaUI==='function')horaUI();window.dispatchEvent(new Event('kaladrishti:locationchange'));if(!quiet)toast('Location set to '+l.name)}
+function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();renderSolarCard();if(typeof horaUI==='function')horaUI();window.dispatchEvent(new Event('kaladrishti:locationchange'));if(!quiet)toast('Location set to '+l.name)}
 function fail(k){$('#et').textContent=ERR[k][0];$('#em').textContent=ERR[k][1];$('#v-err [data-a=gps]').hidden=k==='unsupported';show('err')}
 async function reverseGeocode(la,lo){
   const key='kd-reverse-'+la.toFixed(3)+'-'+lo.toFixed(3);
