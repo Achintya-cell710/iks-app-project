@@ -348,7 +348,7 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
     <div class="mm"><button id="pv" aria-label="Previous month">‹</button><h2 id="mt" style="margin:0"></h2><button id="nx" aria-label="Next month">›</button></div>
     <div class="dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
     <div class="cal" id="cal"></div>
-    <div class="leg"><span><i style="background:var(--cy)"></i>Ekadashi</span><span><i style="background:var(--gold)"></i>Purnima</span><span><i style="background:#8b7bff"></i>Amavasya</span></div>
+    <div class="leg"><span><i style="background:var(--cy)"></i>Ekadashi</span><span><i style="background:var(--gold)"></i>Purnima · sunset Tithi</span><span><i style="background:#8b7bff"></i>Amavasya</span></div>
     <div class="card" id="cd"></div>
   </section>
 
@@ -670,18 +670,32 @@ function today(){
 }
 // calendar
 let cur=new Date(now.getFullYear(),now.getMonth(),1), sel=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+function calendarPurnimaAtSunset(year,month,day){
+  // Purnima marker follows the local sunset Tithi for this calendar view.
+  // This prevents a pre-sunrise Tithi-end from shifting the Purnima marker
+  // onto the following civil date (e.g. Pune, 23–24 Dec 2026).
+  if(currentLocation&&Number.isFinite(+currentLocation.lat)&&Number.isFinite(+currentLocation.lon)){
+    const solar=solarTimesUtc(year,month+1,day,+currentLocation.lat,+currentLocation.lon);
+    if(solar&&solar.sunset)return pj(solar.sunset.getTime());
+  }
+  // Explicit prototype fallback when no coordinates are available.
+  return pj(new Date(year,month,day,18,0,0,0).getTime());
+}
 function cal(){
   $('#mt').textContent=cur.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
   const y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate();let h='';
   for(let i=0;i<cur.getDay();i++)h+='<div></div>';
   for(let d=1;d<=n;d++){
-    const dt=new Date(y,m,d,6),p=pj(dt.getTime()),r=p.t%15;
+    const dt=new Date(y,m,d,6),base=pj(dt.getTime()),sunsetP=calendarPurnimaAtSunset(y,m,d),p=sunsetP.t===14?sunsetP:base,r=p.t%15;
     const c=(p.t==14?'p':p.t==29?'a':r==10?'e':'')+(dt.toDateString()==now.toDateString()?' today':'')+(dt.toDateString()==sel.toDateString()?' sel':'');
     h+=`<button class="cell ${c}" data-d="${d}">${d}<span>${p.t==14?'Pur':p.t==29?'Ama':(r+1)}</span></button>`;
   }
   $('#cal').innerHTML=h;
-  const p=pj(new Date(sel.getFullYear(),sel.getMonth(),sel.getDate(),6).getTime());
-  $('#cd').innerHTML=`<small>${sel.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</small><b>${pak(p.t)} ${tName(p.t)}</b><div class="tsub" style="text-align:left;margin-top:6px">Nakshatra ${NAK[p.nak]} · Yoga ${YOG[p.yog]} · Karana ${p.kn}</div>`;
+  const base=pj(new Date(sel.getFullYear(),sel.getMonth(),sel.getDate(),6).getTime());
+  const sunsetP=calendarPurnimaAtSunset(sel.getFullYear(),sel.getMonth(),sel.getDate());
+  const p=sunsetP.t===14?sunsetP:base;
+  const context=sunsetP.t===14?'Purnima present at local sunset · calendar observance marker':'Tithi at 06:00 prototype reference';
+  $('#cd').innerHTML=`<small>${sel.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</small><b>${pak(p.t)} ${tName(p.t)}</b><div class="tsub" style="text-align:left;margin-top:6px">${context}</div><div class="tsub" style="text-align:left;margin-top:6px">Nakshatra ${NAK[p.nak]} · Yoga ${YOG[p.yog]} · Karana ${p.kn}</div>`;
 }
 $('#pv').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);cal()};
 $('#nx').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);cal()};
