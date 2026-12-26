@@ -210,6 +210,18 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 .web:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 [hidden]{display:none!important}
 @media (max-width:767px){.gl .card:last-child{grid-column:1/-1}}
+/* Eras: compact, readable year cards and a balanced seasonal wheel. */
+#s-eras #mnd{width:min(100%,300px);max-width:300px;height:auto;margin:6px auto 12px}
+#s-eras .era{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
+#s-eras .era .card{min-width:0;padding:13px 8px;border-radius:15px;background:var(--glass)}
+#s-eras .era small{display:block;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+#s-eras .era b{font-size:clamp(14px,3.5vw,18px);line-height:1.25;margin-top:6px;font-variant-numeric:tabular-nums}
+#s-eras .tags{gap:7px}
+#s-eras .tags span{font-size:11px;line-height:1.35;padding:6px 10px}
+#s-eras .card>small{letter-spacing:.04em}
+@media(max-width:380px){#s-eras .era{gap:6px}#s-eras .era .card{padding:11px 5px}#s-eras .era small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#s-eras *{scroll-behavior:auto}}
+
 /* Grahas: calmer, clearer day-lord cards and a compact planetary illustration. */
 #s-grahas #orb{width:min(100%,300px);max-width:300px;height:auto;margin:4px auto 12px}
 #s-grahas .gl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
