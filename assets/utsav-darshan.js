@@ -48,7 +48,7 @@
     const homeHeading=document.querySelector('#s-today .today-festivals .card.wide > small');
     if(intro) intro.textContent=scopeText();
     if(kicker) kicker.textContent=(profile?profile.name.toUpperCase():'INDIAN REGIONAL CALENDARS')+' · '+(calendarMode==='auto'?'AUTO':'MANUAL');
-    if(homeHeading) homeHeading.textContent=profileHasData(profile)?'UPCOMING IN MAHARASHTRA · पुढील सण':profile?'UPCOMING · '+profile.name.toUpperCase():'UPCOMING OBSERVANCES · आगामी पर्व';
+    if(homeHeading) homeHeading.textContent=profile?'UPCOMING · '+profile.name.toUpperCase():'UPCOMING OBSERVANCES · आगामी पर्व';
     const status=$('utsav-coverage-status');
     if(status) status.textContent=profileHasData(profile) ? '2027 festival reference · '+dataCache[dataKey(profile)].referenceLocation.city+' · preliminary' : profile ? 'No dataset connected for this profile/location' : 'Select a location or calendar tradition';
   }
@@ -72,12 +72,11 @@
     target.innerHTML='<b>'+esc(event.name)+'</b><div class="mr-name">'+esc(event.mr)+'</div><div class="utsav-meta">'+dateText(event.date)+' · '+esc(event.tithi)+'</div><p class="note" style="margin:10px 0 0">'+esc(event.description)+'</p>';
   }
   function renderLists(){
-    if(!calendarData)return;
     const profile=activeProfile(), available=profileHasData(profile);
     calendarData=available?dataCache[dataKey(profile)]:null;
     const list=$('utsav-list'), home=$('today-utsav-list');
     if(!available){
-      const message=profile?profile.name+' is selected. Its verified regional festival data is not available in this preview yet. No dates from another region are being shown.':'Choose a location to identify a regional calendar, or select a tradition manually.';
+      const message=profile?profile.name+' is selected. No regional festival sample is connected for this location yet. No dates from another region are being shown.':'Choose a location to identify a regional calendar, or select a tradition manually.';
       if(list)list.innerHTML='<div class="utsav-empty">'+esc(message)+'</div>';
       if(home)home.innerHTML='<div class="utsav-empty">'+esc(message)+'</div>';
       updateScope(); return;
