@@ -109,7 +109,14 @@ h2{font-size:17px;color:var(--gold);margin:6px 0 12px}
 .mm{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .mm button,.nav button,.cell{font:inherit;color:inherit;cursor:pointer}
 .mm button{border:1px solid var(--line);background:var(--glass);border-radius:12px;width:38px;height:38px;font-size:16px}
-.dow,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dow,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;min-width:0;width:100%}
+.cal>*{min-width:0}
+.cell{width:100%;min-width:0;aspect-ratio:1/1;padding:2px;overflow:hidden}
+.screen{min-width:0;width:100%}
+.nav{width:100%;min-width:0;display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:1 0 0;min-width:0;font-size:clamp(8px,2.4vw,11px);white-space:nowrap;padding-left:1px;padding-right:1px}
+.nav button b{font-size:clamp(16px,4.8vw,20px)}
 .dow{font-size:11px;color:var(--mut);text-align:center;margin-bottom:5px}
 .cell{border:1px solid var(--line);background:var(--glass);border-radius:12px;aspect-ratio:1/1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:14px;position:relative;padding:0}
 .cell span{font-size:9px;color:var(--mut)}
@@ -747,11 +754,11 @@ function cal(){
   const base=pj(new Date(sel.getFullYear(),sel.getMonth(),sel.getDate(),6).getTime());
   const sunsetP=calendarPurnimaAtSunset(sel.getFullYear(),sel.getMonth(),sel.getDate());
   const p=sunsetP.t===14?sunsetP:base;
-  const context=sunsetP.t===14?'Purnima present at local sunset · calendar observance marker':'Tithi at 06:00 prototype reference';
-  $('#cd').innerHTML=`<small>${sel.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</small><b>${pak(p.t)} ${tName(p.t)}</b><div class="tsub" style="text-align:left;margin-top:6px">${context}</div><div class="tsub" style="text-align:left;margin-top:6px">Nakshatra ${NAK[p.nak]} · Yoga ${YOG[p.yog]} · Karana ${p.kn}</div>`;
+  const context=sunsetP.t===14?'Purnima marker estimated at local sunset':'Indicative calendar preview only';
+  $('#cd').innerHTML=`<small>${sel.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small><b>${pak(p.t)} ${tName(p.t)}</b><div class="tsub" style="text-align:left;margin-top:6px">${context}</div><div class="tsub" style="text-align:left;margin-top:6px">Verified daily Tithi, Nakshatra, Yoga and Karana data is not connected to this calendar view yet.</div>`;
 }
-$('#pv').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);cal()};
-$('#nx').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);cal()};
+$('#pv').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);sel=new Date(cur.getFullYear(),cur.getMonth(),1);cal()};
+$('#nx').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);sel=new Date(cur.getFullYear(),cur.getMonth(),1);cal()};
 $('#cal').onclick=e=>{const b=e.target.closest('.cell');if(!b)return;sel=new Date(cur.getFullYear(),cur.getMonth(),+b.dataset.d);cal()};
 // Tithi Lab angle explorer
 function lab(){const a=+$('#rg').value,t=Math.floor(a/12);
