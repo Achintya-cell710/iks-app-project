@@ -631,8 +631,8 @@ function moonPath(el,r,c){
   return `M${c} ${c-r}A${r} ${r} 0 0 ${w?1:0} ${c} ${c+r}A${rx} ${r} 0 0 ${s2} ${c} ${c-r}Z`;
 }
 function drawMoon(el){
-  $('#moon').innerHTML=`<defs><radialGradient id="mg" cx=".4" cy=".35"><stop offset="0" stop-color="#FFF6E0"/><stop offset="1" stop-color="#FFC93C"/></radialGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
-  <circle cx="88" cy="88" r="80" fill="#B388FF" opacity=".28" filter="url(#gl)"/>
+  $('#moon').innerHTML=`<defs><radialGradient id="mg" cx=".4" cy=".35"><stop offset="0" stop-color="#FFF6E0"/><stop offset="1" stop-color="#FFC93C"/></radialGradient><filter id="moon-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+  <circle cx="88" cy="88" r="80" fill="#B388FF" opacity=".28" filter="url(#moon-glow)"/>
   <circle cx="88" cy="88" r="76" fill="#1d1033" stroke="rgba(255,255,255,.16)"/>
   <path d="${moonPath(el,76,88)}" fill="url(#mg)"/>`;
 }
