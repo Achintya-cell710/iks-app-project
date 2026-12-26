@@ -210,6 +210,22 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 .web:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 [hidden]{display:none!important}
 @media (max-width:767px){.gl .card:last-child{grid-column:1/-1}}
+/* Grahas: calmer, clearer day-lord cards and a compact planetary illustration. */
+#s-grahas #orb{width:min(100%,300px);max-width:300px;height:auto;margin:4px auto 12px}
+#s-grahas .gl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#s-grahas .gl .card{min-width:0;min-height:62px;padding:10px 11px;border-radius:14px;overflow:hidden}
+#s-grahas .gl .card>div{min-width:0;display:flex;flex-direction:column;gap:3px}
+#s-grahas .gl .card b{font-size:13px;line-height:1.25}
+#s-grahas .gl .card small{font-size:10px;line-height:1.3;overflow-wrap:anywhere}
+#s-grahas .gl .card.td{transform:none!important;animation:none!important;outline:1px solid currentColor;outline-offset:1px;box-shadow:0 0 14px color-mix(in srgb,currentColor 28%,transparent)!important}
+#s-grahas .gl .card.td>div{color:#10081c!important}
+#s-grahas .gl .card.td small{color:#241936}
+#s-grahas .hora{scrollbar-width:thin;scrollbar-color:rgba(179,136,255,.5) transparent;scroll-snap-type:x proximity}
+#s-grahas .hora>div{scroll-snap-align:center;min-width:82px}
+#s-grahas .hora .now{transform:none;outline:2px solid rgba(255,255,255,.75);outline-offset:1px}
+@media(min-width:768px){#s-grahas .gl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#s-grahas .hora{scroll-behavior:auto}}
+
 .seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line);background:var(--glass);border-radius:14px;margin-bottom:14px}
 .seg button{flex:1;font:inherit;font-size:12.5px;color:var(--mut);background:none;border:0;border-radius:10px;padding:10px 6px;min-height:40px;cursor:pointer}
 .seg button.on{background:var(--saf);color:#10081c;font-weight:600;box-shadow:0 0 14px rgba(179,136,255,.5)}
