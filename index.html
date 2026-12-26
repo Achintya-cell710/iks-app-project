@@ -858,20 +858,15 @@ function solarTimesUtc(year,month,day,latitude,longitude){
   return {sunrise:make(noon-4*ha),sunset:make(noon+4*ha)};
 }
 function renderSolarCard(){
-  const rise=$('#solar-rise'),set=$('#solar-set'),day=$('#solar-daylight'),source=$('#solar-source'),loc=currentLocation;
-  if(!rise||!set||!day||!source)return;
+  const rise=$('#solar-rise'),set=$('#solar-set'),loc=currentLocation;
+  if(!rise||!set)return;
   if(!loc||!Number.isFinite(+loc.lat)||!Number.isFinite(+loc.lon)){
-    rise.textContent=set.textContent='Set location';
-    day.textContent='Choose a city or use GPS to calculate local solar times.';
-    source.textContent='No coordinates available; no timings are guessed.';return;
+    rise.textContent=set.textContent='—';return;
   }
   const tz=(loc.country==='India'||loc.country==='IN'||!loc.country)?'Asia/Kolkata':(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
   const parts=zonedDateParts(now,tz),solar=solarTimesUtc(parts.year,parts.month,parts.day,+loc.lat,+loc.lon);
-  if(!solar){rise.textContent=set.textContent='Unavailable';day.textContent='Sunrise or sunset is not defined for this location/date.';source.textContent='No fallback value is substituted.';return;}
+  if(!solar){rise.textContent=set.textContent='—';return;}
   rise.textContent=clockTime(solar.sunrise,tz);set.textContent=clockTime(solar.sunset,tz);
-  const mins=Math.round((solar.sunset-solar.sunrise)/60000),hh=Math.floor(mins/60),mm=mins%60;
-  day.textContent='Daylight duration · '+hh+'h '+String(mm).padStart(2,'0')+'m · '+(loc.name||'Selected coordinates');
-  source.textContent='Astronomical estimate at selected coordinates (apparent sunrise/sunset, −0.833°). Cross-check basis: IMD PAC station tables where published; NOAA solar equations and timeanddate city tables. Times shown in '+tz+'.';
 }
 function clockTime(date,timeZone){
   return new Intl.DateTimeFormat('en-IN',{timeZone,hour:'2-digit',minute:'2-digit',hour12:true}).format(date);
