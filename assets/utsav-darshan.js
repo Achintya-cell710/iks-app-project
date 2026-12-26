@@ -75,6 +75,6 @@ function refresh(){renderList();renderCalendar()}
 const originalCal=cal;
 cal=function(){originalCal();renderCalendar()};
 $('#utsav-filters')?.addEventListener('click',e=>{const b=e.target.closest('[data-utsav-filter]');if(!b)return;activeFilter=b.dataset.utsavFilter;$('#utsav-filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderList()});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-utsav-index]');if(!b)return;const x=EVENTS[+b.dataset.utsavIndex],detail=$('#utsav-detail');if(detail)detail.innerHTML=detailMarkup(x)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-utsav-index]');if(!b)return;const x=EVENTS[+b.dataset.utsavIndex];if(typeof activateScreen==='function'&&!$('#s-utsav').classList.contains('on'))activateScreen('utsav');const detail=$('#utsav-detail');if(detail)detail.innerHTML=detailMarkup(x)});
 refresh();
 })();
