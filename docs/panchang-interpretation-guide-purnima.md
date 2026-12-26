@@ -34,6 +34,22 @@ Suggested educational copy:
 
 “Purnima is a Tithi, not a fixed midnight-to-midnight day. Its start and end times can span two civil dates. The date printed beside a calendar entry is interpreted using the rule for the particular observance. Check the Tithi timings and the relevant observance period; do not automatically select the date on which the Tithi ends.”
 
+## Worked case: Pune, Margashirsha Purnima, December 2026
+
+This is a useful boundary example for the UI because the Tithi, observance listing, and astronomical full-phase moment fall across two civil dates.
+
+- Pune Purnima Tithi: 23 Dec 2026, 10:47 AM to 24 Dec 2026, 6:57 AM IST (Drik Panchang's Pune Purnima listing; its day-panchang page independently shows the same interval).
+- Drik Panchang lists Margashirsha Purnima Vrat on 23 Dec 2026 for Pune.
+- The astronomical Full Moon peak is 24 Dec 2026 at 6:58 AM IST; it is also described as a Supermoon.
+- The KalaDrishti Calendar screenshot supplied for review currently marks 24 Dec as “Pur” / “Shukla Purnima”. This risks making users infer that the astronomical full-phase date is automatically the observance date.
+
+References:
+- Drik Panchang, Pune 2026 Purnima dates: https://www.drikpanchang.com/vrats/purnimasidates.html?geoname-id=1259229&year=2026
+- Drik Panchang, Pune day Panchang for 23 Dec 2026: https://www.drikpanchang.com/panchang/day-panchang.html?date=23%2F12%2F2026&geoname-id=1259229
+- timeanddate, December 2026 Moon phases: https://www.timeanddate.com/news/astronomy/moon-december-2026
+
+Interpretation for product design: show **Purnima observance (23 Dec)** separately from **astronomical Full Moon peak / Supermoon (24 Dec)**. Do not infer that every Purnima-related practice must be observed on 23 Dec from this one example; the cited Vrat date is specific to the listed observance and Pune. The screenshot's calendar marker should be reviewed against the intended meaning of the marker before changing code.
+
 ## Decision-engine requirements
 
 - Keep astronomical Tithi calculation independent from observance selection.
