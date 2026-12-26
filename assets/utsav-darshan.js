@@ -42,10 +42,10 @@
   function updateScope(){
     const loc=location(), profile=activeProfile(), intro=document.querySelector('.utsav-intro .note');
     const kicker=document.querySelector('.utsav-kicker');
-    const homeHeading=document.querySelector('#s-today .card.wide small');
+    const homeHeading=document.querySelector('#s-today .today-festivals .card.wide > small');
     if(intro) intro.textContent=scopeText();
     if(kicker) kicker.textContent=(profile?profile.name.toUpperCase():'INDIAN REGIONAL CALENDARS')+' · '+(calendarMode==='auto'?'AUTO':'MANUAL');
-    if(homeHeading) homeHeading.textContent=profileHasData(profile)?'UPCOMING IN MAHARASHTRA · पुढील सण':'UPCOMING OBSERVANCES · आगामी पर्व';
+    if(homeHeading) homeHeading.textContent=profileHasData(profile)?'UPCOMING IN MAHARASHTRA · पुढील सण':profile?'UPCOMING · '+profile.name.toUpperCase():'UPCOMING OBSERVANCES · आगामी पर्व';
     const status=$('utsav-coverage-status');
     if(status) status.textContent=profileHasData(profile)
       ? 'Festival data available · Maharashtra · Pune reference · 2027'
