@@ -32,7 +32,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;padding:18px 18px 12px}
 h1,h2,.or{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:.04em}
 .dv{font-family:'Noto Sans Devanagari',sans-serif;font-weight:700}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.brand{font-size:26px;color:var(--gold);line-height:1.1;display:flex;align-items:center;gap:9px}.brand::before{content:"";display:inline-block;width:34px;height:34px;flex:none;background:url("assets/kaladrishti-golden-eye.svg") center/contain no-repeat}
+.brand{font-size:26px;color:var(--gold);line-height:1.1;display:flex;align-items:center;gap:9px}.brand::before{content:"";display:inline-block;width:34px;height:34px;flex:none;background:url("assets/kaladrishti-full-logo.svg") center/contain no-repeat}
 .sub{font-size:12px;color:var(--mut)}
 .chip{border:1px solid var(--line);background:var(--glass);border-radius:99px;padding:6px 12px;font-size:12px;color:var(--cy);backdrop-filter:blur(10px)}
 .hero{display:flex;flex-direction:column;align-items:center;margin:8px 0 14px}
@@ -263,21 +263,29 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
 #s-today .top,#s-today .note,#s-today .web{grid-column:1/-1}
 #s-today .hero{margin-top:0}
 }
+
+/* Utsav Darshan */
+.utsav-intro{padding:16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(179,136,255,.13),rgba(255,201,60,.07))}.utsav-kicker{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}.utsav-filters{display:flex;gap:7px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}.utsav-filters button{flex:none;border:1px solid var(--line);border-radius:99px;padding:8px 12px;background:var(--glass);color:var(--mut);font:inherit;font-size:11px}.utsav-filters button[aria-pressed="true"]{border-color:var(--gold);background:rgba(255,201,60,.13);color:var(--gold)}.utsav-list{display:grid;gap:9px}.utsav-item{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--glass);text-align:left;color:var(--txt);width:100%;font:inherit;cursor:pointer}.utsav-date{border-right:1px solid var(--line);padding-right:10px;text-align:center}.utsav-date b{display:block;color:var(--gold);font-size:22px;line-height:1.1}.utsav-date small{font-size:10px;color:var(--mut)}.utsav-item strong{display:block;font-size:13px;line-height:1.35}.mr-name{display:block;color:var(--gold);font-size:11px;margin-top:3px}.utsav-meta{display:block;color:var(--mut);font-size:10px;margin-top:5px}.utsav-detail{padding:14px;border:1px solid rgba(255,201,60,.32);border-radius:15px;background:rgba(255,201,60,.06);margin-top:12px}.utsav-detail b{color:var(--gold)}.utsav-empty{padding:18px;text-align:center;color:var(--mut);font-size:12px}.cell .festival-dot{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gold);font-size:8px;line-height:1.1;margin-top:2px}.cell.has-utsav{border-color:rgba(255,201,60,.42)}@media(min-width:768px){.utsav-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Regional calendar selector */
+.utsav-calendar-settings{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:10px}.utsav-setting-row{display:grid;gap:5px}.utsav-setting-row label{font-size:11px;color:var(--mut)}.utsav-setting-row select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:#21182d;color:var(--txt);font:inherit;font-size:12px}.utsav-coverage-status{font-size:10px;line-height:1.5;color:var(--cy)}
 </style>
 </head>
 <body>
 <canvas id="st"></canvas>
 
 <div id="splash" role="button" tabindex="0" aria-label="Enter KalaDrishti">
-  <svg class="eye" width="190" height="160" viewBox="0 0 190 160" aria-hidden="true">
-    <defs><radialGradient id="splashHalo"><stop offset="0" stop-color="#FFC93C" stop-opacity=".30"/><stop offset="1" stop-color="#FFC93C" stop-opacity="0"/></radialGradient><linearGradient id="splashGold" x1="0" x2="1"><stop offset="0" stop-color="#B77BFF"/><stop offset="1" stop-color="#FFC93C"/></linearGradient></defs>
-    <circle cx="95" cy="65" r="75" fill="url(#splashHalo)"/>
-    <circle cx="95" cy="65" r="59" fill="none" stroke="#DDAA54" stroke-opacity=".7" stroke-dasharray="2 6"/>
-    <path d="M15 65Q95 -5 175 65Q95 135 15 65Z" fill="rgba(179,136,255,.06)" stroke="url(#splashGold)" stroke-width="2.5"/>
+  <svg class="eye" width="190" height="130" viewBox="0 0 190 130" aria-hidden="true">
+    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#B388FF"/><stop offset="1" stop-color="#FFC93C"/></linearGradient></defs>
+    <circle cx="95" cy="65" r="60" fill="none" stroke="#3DF5A0" stroke-opacity=".4" stroke-dasharray="2 6"/>
+    <path d="M15 65Q95 -5 175 65Q95 135 15 65Z" fill="rgba(179,136,255,.08)" stroke="url(#g1)" stroke-width="2.5"/>
     <circle cx="95" cy="65" r="27" fill="#14091F" stroke="#FFC93C" stroke-width="2"/>
-    <path d="M100 47a19 19 0 1 0 0 36a15 15 0 1 1 0-36z" fill="#FFF0B8" style="filter:drop-shadow(0 0 6px #FFC93C)"/>
+    <path d="M100 47a19 19 0 1 0 0 36a15 15 0 1 1 0-36z" fill="#FFFFFF" style="filter:drop-shadow(0 0 6px #FFFFFF)"/>
   </svg>
   <div class="dv">कालदृष्टि</div>
+
+
+
 </div>
 
 <div class="app">
@@ -300,6 +308,7 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
       <div class="card"><small>Yoga</small><button class="term-link" id="yg" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
       <div class="card"><small>Karana</small><button class="term-link" id="kr" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
       <div class="card"><small>Vara</small><button class="term-link" id="vr" type="button" aria-haspopup="dialog" aria-controls="nk-modal"></button></div>
+      <div class="card wide"><small>UPCOMING IN MAHARASHTRA · पुढील सण</small><div id="today-utsav-list" class="utsav-list"></div></div>
       <div class="card wide"><small>Moon lit tonight</small><b id="il"></b></div>
       <div class="card"><small>Nakshatra pada</small><b id="pd"></b></div>
       <div class="card"><small>Nakshatra lord</small><b id="nl"></b></div>
@@ -339,8 +348,14 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
     <div class="mm"><button id="pv" aria-label="Previous month">‹</button><h2 id="mt" style="margin:0"></h2><button id="nx" aria-label="Next month">›</button></div>
     <div class="dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
     <div class="cal" id="cal"></div>
-    <div class="leg"><span><i style="background:var(--cy)"></i>Ekadashi</span><span><i style="background:var(--gold)"></i>Purnima</span><span><i style="background:#8b7bff"></i>Amavasya</span></div>
+    <div class="leg"><span><i style="background:var(--cy)"></i>Ekadashi</span><span><i style="background:var(--gold)"></i>Purnima · sunset Tithi</span><span><i style="background:#8b7bff"></i>Amavasya</span></div>
     <div class="card" id="cd"></div>
+  </section>
+
+  <section class="screen" id="s-utsav">
+    <div class="utsav-intro"><div class="utsav-kicker">MAHARASHTRA · २०२७</div><h2 style="margin:5px 0 4px">उत्सव दर्शन</h2><p class="note" style="margin:0">Festivals, vrat, Purnima and Jayanti — rooted in the Marathi calendar for Pune. Dates are curated for 2027 and may vary by location or tradition.</p></div>
+    <div class="utsav-filters" id="utsav-filters" aria-label="Filter observances"><button type="button" data-utsav-filter="all" aria-pressed="true">All</button><button type="button" data-utsav-filter="festival" aria-pressed="false">Festivals · सण</button><button type="button" data-utsav-filter="purnima" aria-pressed="false">Purnima · पौर्णिमा</button><button type="button" data-utsav-filter="amavasya" aria-pressed="false">Amavasya · अमावस्या</button><button type="button" data-utsav-filter="jayanti" aria-pressed="false">Jayanti · जयंती</button><button type="button" data-utsav-filter="vrat" aria-pressed="false">Vrat · व्रत</button></div>
+    <div class="card" style="margin-bottom:12px"><small>SELECTED OBSERVANCE · निवडलेला सण</small><div id="utsav-detail" class="utsav-detail">Choose an observance to see its date and Panchang context.</div></div><div class="utsav-list" id="utsav-list"></div><p class="note" style="margin-top:14px">Calendar reference: Drik Panchang Marathi Calendar for Pune, 2027. This is a curated reference list, not a live Panchang calculation. Verify local tithi, sunrise and muhurta before planning rituals.</p>
   </section>
 
   <section class="screen" id="s-eras">
@@ -377,6 +392,7 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
   <button class="on" data-s="today"><b>◐</b>Today</button>
   <button data-s="sky"><b>✦</b>Sky</button>
   <button data-s="cal"><b>▦</b>Calendar</button>
+  <button data-s="utsav"><b>✺</b>Utsav</button>
   <button data-s="grahas"><b>☉</b>Grahas</button>
   <button data-s="eras"><b>◷</b>Eras</button>
   <button data-s="learn"><b>❂</b>Learn</button>
@@ -654,18 +670,32 @@ function today(){
 }
 // calendar
 let cur=new Date(now.getFullYear(),now.getMonth(),1), sel=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+function calendarPurnimaAtSunset(year,month,day){
+  // Purnima marker follows the local sunset Tithi for this calendar view.
+  // This prevents a pre-sunrise Tithi-end from shifting the Purnima marker
+  // onto the following civil date (e.g. Pune, 23–24 Dec 2026).
+  if(currentLocation&&Number.isFinite(+currentLocation.lat)&&Number.isFinite(+currentLocation.lon)){
+    const solar=solarTimesUtc(year,month+1,day,+currentLocation.lat,+currentLocation.lon);
+    if(solar&&solar.sunset)return pj(solar.sunset.getTime());
+  }
+  // Explicit prototype fallback when no coordinates are available.
+  return pj(new Date(year,month,day,18,0,0,0).getTime());
+}
 function cal(){
   $('#mt').textContent=cur.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
   const y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate();let h='';
   for(let i=0;i<cur.getDay();i++)h+='<div></div>';
   for(let d=1;d<=n;d++){
-    const dt=new Date(y,m,d,6),p=pj(dt.getTime()),r=p.t%15;
+    const dt=new Date(y,m,d,6),base=pj(dt.getTime()),sunsetP=calendarPurnimaAtSunset(y,m,d),p=sunsetP.t===14?sunsetP:base,r=p.t%15;
     const c=(p.t==14?'p':p.t==29?'a':r==10?'e':'')+(dt.toDateString()==now.toDateString()?' today':'')+(dt.toDateString()==sel.toDateString()?' sel':'');
     h+=`<button class="cell ${c}" data-d="${d}">${d}<span>${p.t==14?'Pur':p.t==29?'Ama':(r+1)}</span></button>`;
   }
   $('#cal').innerHTML=h;
-  const p=pj(new Date(sel.getFullYear(),sel.getMonth(),sel.getDate(),6).getTime());
-  $('#cd').innerHTML=`<small>${sel.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</small><b>${pak(p.t)} ${tName(p.t)}</b><div class="tsub" style="text-align:left;margin-top:6px">Nakshatra ${NAK[p.nak]} · Yoga ${YOG[p.yog]} · Karana ${p.kn}</div>`;
+  const base=pj(new Date(sel.getFullYear(),sel.getMonth(),sel.getDate(),6).getTime());
+  const sunsetP=calendarPurnimaAtSunset(sel.getFullYear(),sel.getMonth(),sel.getDate());
+  const p=sunsetP.t===14?sunsetP:base;
+  const context=sunsetP.t===14?'Purnima present at local sunset · calendar observance marker':'Tithi at 06:00 prototype reference';
+  $('#cd').innerHTML=`<small>${sel.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</small><b>${pak(p.t)} ${tName(p.t)}</b><div class="tsub" style="text-align:left;margin-top:6px">${context}</div><div class="tsub" style="text-align:left;margin-top:6px">Nakshatra ${NAK[p.nak]} · Yoga ${YOG[p.yog]} · Karana ${p.kn}</div>`;
 }
 $('#pv').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);cal()};
 $('#nx').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);cal()};
@@ -883,7 +913,7 @@ function show(n){if(SW.hidden){lastF=document.activeElement;SW.hidden=false}SW.q
   if(n==='search'){rs('');}const f=$('#v-'+n).querySelector('input,button');setTimeout(()=>{if(f){f.focus();if(n==='search')f.scrollIntoView({block:'nearest',behavior:'smooth'})}},80)}
 function closeS(){SW.hidden=true;if(lastF&&lastF.focus)lastF.focus();syncSheetViewport()}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600)}
-function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();if(typeof horaUI==='function')horaUI();if(!quiet)toast('Location set to '+l.name)}
+function setLoc(l,quiet){currentLocation=l;try{localStorage.setItem('kd-loc',JSON.stringify(l))}catch(e){}$('#loct').textContent=l.name;renderRegionalDate();if(typeof horaUI==='function')horaUI();window.dispatchEvent(new Event('kaladrishti:locationchange'));if(!quiet)toast('Location set to '+l.name)}
 function fail(k){$('#et').textContent=ERR[k][0];$('#em').textContent=ERR[k][1];$('#v-err [data-a=gps]').hidden=k==='unsupported';show('err')}
 async function reverseGeocode(la,lo){
   const key='kd-reverse-'+la.toFixed(3)+'-'+lo.toFixed(3);
@@ -948,5 +978,6 @@ today();cal();lab();
 setInterval(()=>{now=new Date();today();cal();},60000);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
+<script src="assets/utsav-darshan.js"></script>
 </body>
 </html>
