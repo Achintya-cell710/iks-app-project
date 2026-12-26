@@ -234,6 +234,9 @@ body {
 .panchang-error-code { opacity: .8; }
 .panchang-status button { margin-left: auto; padding: 6px 10px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 9px; background: rgb(255 255 255 / 5%); color: #eef1ff; cursor: pointer; }
 
+.today-solar-preview { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 14px 0; padding: 14px 16px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 16px; background: rgb(255 255 255 / 4%); }
+.today-solar-preview>div { display: grid; gap: 6px; }
+.today-solar-preview strong { color: var(--kd-gold); font-size: 18px; font-weight: 750; }
 .today-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
