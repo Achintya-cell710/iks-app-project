@@ -61,6 +61,36 @@
       "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
     },
     {
+      "id": "thai-amavasai",
+      "date": "2027-02-06",
+      "name": "Thai Amavasai",
+      "category": "observance",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "ratha-sapthami",
+      "date": "2027-02-13",
+      "name": "Ratha Sapthami",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
+      "id": "masi-magam",
+      "date": "2027-02-20",
+      "name": "Masi Magam",
+      "category": "festival",
+      "tithi": "See cited regional calendar source",
+      "description": "Regional observance; refer to the cited city calendar for context and local custom.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/tamil/tamil-calendar.html?geoname-id=1264527&year=2027"
+    },
+    {
       "id": "maha-shivaratri",
       "date": "2027-03-06",
       "name": "Shivaratri",
@@ -390,6 +420,7 @@
     "lastDate": "2027-12-27",
     "monthsWithEvents": [
       "2027-01",
+      "2027-02",
       "2027-03",
       "2027-04",
       "2027-05",
@@ -399,6 +430,6 @@
       "2027-11",
       "2027-12"
     ],
-    "note": "Month-wise major festival sample transcribed from the linked 2027 city calendar; not a complete daily Panchang."
+    "note": "Major observance sample from the linked city-specific 2027 calendar; not a complete daily Panchang."
   }
 }
