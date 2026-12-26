@@ -147,7 +147,7 @@
       "id": "gupta-press-panjika",
       "name": "Gupta Press Panjika",
       "publisher": "Gupta Press",
-      "url": "https://www.guptapress.com/",
+      "url": "https://guptapresspanjika.org/about-us/",
       "kind": "primary_candidate",
       "languages": [
         "Bengali"
@@ -172,18 +172,32 @@
       "rights": "Commercial publication; obtain permission."
     },
     {
-      "id": "kannan-panchangam",
-      "name": "Kannan Panchangam",
-      "publisher": "Kannan Panchangam publisher",
-      "url": "https://www.kannanspanchangam.com/",
-      "kind": "needs_validation",
+      "id": "bisuddha-purnanga-panjika",
+      "name": "Bisuddha Purnanga Panjika",
+      "publisher": "Bisuddha Purnanga Panjika Team, Guwahati",
+      "url": "https://bisuddhapurnangapanjika.com/",
+      "kind": "primary_candidate",
       "languages": [
-        "Tamil"
+        "Assamese"
       ],
-      "coverage": "Tamil Panchangam candidate.",
-      "use": "Potential comparison source for Tamil calendar calculations.",
-      "limitations": "Verify publisher identity, current edition and Vakya/Drik method before use.",
-      "rights": "Permission required."
+      "coverage": "Assamese Panjika publications; current 2026–27 edition advertised by publisher.",
+      "use": "Candidate regional reference for Assamese tithi, nakshatra and observance review.",
+      "limitations": "Independent scholar review and comparison with IMD/other regional references still required.",
+      "rights": "Commercial publication; obtain permission."
+    },
+    {
+      "id": "jain-digambar-panchang",
+      "name": "Jain Digambar Panchang",
+      "publisher": "The Jain Religion",
+      "url": "https://thejainreligion.in/panchang/digambar/",
+      "kind": "cross_check",
+      "languages": [
+        "Hindi"
+      ],
+      "coverage": "Digambara Jain Panchang; current VS 2083-84 page includes tithi, nakshatra, kalyanak and parva.",
+      "use": "Research comparison for Digambara Jain observances.",
+      "limitations": "Website says dates are transcribed from printed Digambar Panchang and local sanghs may differ; Shvetambara requires a separate source and review.",
+      "rights": "Confirm source and reuse permission; do not republish transcribed data."
     }
   ],
   "profiles": [
@@ -281,10 +295,9 @@
         "imd-rashtriya-panchang"
       ],
       "secondary_source_ids": [
-        "drik-panchang",
-        "kannan-panchangam"
+        "drik-panchang"
       ],
-      "methodology_note": "Explicitly distinguish Vakya and Drik/Thirukanitha traditions.",
+      "methodology_note": "Kannan Panchangam is a candidate publisher to investigate; it explicitly provides both Vakya and Thirukanitha methods, with a Tamil Nadu calculation based on Thanjavur sunrise. Publisher permissions and review are required.",
       "status": "not_connected"
     },
     {
@@ -371,6 +384,7 @@
         "Assam"
       ],
       "primary_source_ids": [
+        "bisuddha-purnanga-panjika",
         "imd-rashtriya-panchang"
       ],
       "secondary_source_ids": [
@@ -424,7 +438,9 @@
         "India"
       ],
       "primary_source_ids": [],
-      "secondary_source_ids": [],
+      "secondary_source_ids": [
+        "jain-digambar-panchang"
+      ],
       "status": "needs_source_research",
       "methodology_note": "Identify Digambara and Shvetambara authorities separately; do not collapse sect-specific observance differences."
     },
