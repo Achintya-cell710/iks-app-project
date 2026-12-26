@@ -242,7 +242,7 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 @media(prefers-reduced-motion:reduce){#s-eras *{scroll-behavior:auto}}
 
 /* Grahas: calmer, clearer day-lord cards and a compact planetary illustration. */
-#s-grahas #orb{width:min(100%,300px);max-width:300px;height:auto;margin:4px auto 12px}
+#s-grahas #orb{display:block;width:min(100%,320px);max-width:320px;height:auto;margin:4px auto 12px;overflow:visible}
 #s-grahas .gl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
 #s-grahas .gl .card{min-width:0;min-height:62px;padding:10px 11px;border-radius:14px;overflow:hidden}
 #s-grahas .gl .card>div{min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -478,7 +478,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--cy);out
   <section class="screen" id="s-grahas">
     <div id="p-gr">
     <h2>Seven day-lords</h2>
-    <svg class="art" id="orb" viewBox="-150 -150 300 300" aria-label="Planets orbiting the Sun"></svg>
+    <svg class="art" id="orb" viewBox="-170 -170 340 340" aria-label="Planets orbiting the Sun"></svg>
     <div class="gl" id="gl"></div>
     <h2 style="margin-top:20px">Planetary Hora timetable</h2>
     <div class="card"><small>Current Hora</small><b id="hora-current"></b><p class="note" id="hora-current-time">Calculating local solar times…</p></div>
