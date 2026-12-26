@@ -77,3 +77,36 @@ Sources: Drik Varanasi Hindu calendar, Drik Holika Dahan detail and KalPanchang 
 - Resolve Karnataka Deepavali public-holiday vs local-calendar sequence before displaying a single "Deepavali" badge.
 - Review source terms and secure permission before reproducing publisher calendar data.
 - Do not label a regional dataset production-ready until regional reviewer sign-off is recorded.
+
+
+## Maharashtra / Pune first-stage validation — 26 December 2026
+
+The Maharashtra dataset was compared against:
+- Drik Marathi Pune 2027: https://www.drikpanchang.com/marathi/calendar/marathi-calendar.html?geoname-id=1259229&year=2027
+- KalPanchang Pune 2027: https://www.kalpanchang.in/festivals/pune/2027
+- Global Panchang Pune 2027 yearbook: https://globalpanchang.com/yearbook/2027/pune-en.pdf
+- Maharashtra State public-holiday list 2027: https://fimmda.org/UploadPopupPageFiles/Maharashtra_State_List_Of_Holidays_2027.pdf
+
+### Confirmed alignment in the three city-calendar references
+- Makara Sankranti observance: 15 Jan (solar ingress itself occurs on Jan 14 evening).
+- Maha Shivaratri: 6 Mar.
+- Holika Dahan: 21 Mar; Dhulivandan/Holi: 22 Mar.
+- Gudi Padwa: 7 Apr.
+- Rama Navami: 15 Apr.
+- Hanuman Jayanti: 20 Apr.
+- Guru Purnima: 18 Jul.
+- Ganesh Chaturthi: 4 Sep.
+- Vijayadashami: 9 Oct.
+- Lakshmi Pujan/Diwali: 29 Oct.
+- Kartika Purnima: 14 Nov.
+- Dattatreya Jayanti: 13 Dec.
+
+### Conflicts and corrections
+1. **Akshaya Tritiya:** Drik and KalPanchang list 9 May; Global Panchang's festival index lists 8 May. The dataset retains 9 May as the two-source date but explicitly flags this for regional reviewer sign-off. Do not call this fully verified.
+2. **Purnima date versus observance date:** Phalguna Shukla Purnima is the tithi associated with Holika Dahan on 21 Mar; the tithi continues into 22 Mar. The dataset now records the Purnima observance date as 21 Mar and keeps Dhulivandan on 22 Mar. Avoid using the tithi's end date as the festival date.
+3. **Holi naming:** Drik's Marathi calendar lists Holi/Holika Dahan on 21 Mar and Dhulivandan on 22 Mar; KalPanchang lists Holika Dahan on 21 Mar and Holi on 22 Mar. The Marathi UI uses Holika Dahan and Dhulivandan/Holi to preserve local naming.
+4. **Makara Sankranti:** solar ingress occurs on 14 Jan at night; the observance day is 15 Jan. Store the ingress instant separately from the civil festival date.
+5. **Maha Shivaratri month label:** Drik's Marathi calendar calls the tithi Magha Krishna Chaturdashi; KalPanchang's Purnimanta display calls it Phalguna (Amanta Magha) Krishna Chaturdashi. This is a month-convention difference, not a different observance date.
+
+### Maharashtra status
+The 2027 Pune dataset is now marked preliminary with source provenance. It is not production-certified: printed Kalnirnay Middle Maharashtra/Pune edition review, rights review and a Maharashtra-based subject reviewer are still required.
