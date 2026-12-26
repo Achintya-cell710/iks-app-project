@@ -28,17 +28,10 @@ jobs:
       - name: Check out project
         uses: actions/checkout@v6
 
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 11
-
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
           node-version: 24
-          cache: pnpm
-          cache-dependency-path: frontend/pnpm-lock.yaml
 
       - name: Set up Java
         uses: actions/setup-java@v5
@@ -46,22 +39,16 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Install frontend dependencies
-        working-directory: frontend
-        run: pnpm install --frozen-lockfile
+      - name: Prepare Capacitor project
+        run: |
+          mkdir -p frontend/dist frontend/mobile
+          cat > frontend/package.json <<'EOF'
+          {"name":"kaladrishti-android-shell","private":true,"version":"1.0.0"}
+          EOF
+          cat > frontend/capacitor.config.json <<'EOF'
+          {"appId":"in.kaladrishti.app","appName":"KalaDrishti","webDir":"dist","server":{"androidScheme":"https"}}
+          EOF
 
-      - name: Run frontend tests
-        working-directory: frontend
-        run: pnpm test
-
-      - name: Build Android web assets
-        working-directory: frontend
-        env:
-          VITE_BASE_PATH: /
-          VITE_API_BASE_URL: https://kaladrishti-panchang-api.onrender.com
-        run: pnpm build
-
-      # Package the approved production web app from main, not the legacy React prototype.
       - name: Check out approved KalaDrishti website
         uses: actions/checkout@v6
         with:
@@ -80,9 +67,7 @@ jobs:
 
       - name: Install Capacitor 8 toolchain
         working-directory: frontend
-        run: |
-          rm -rf node_modules
-          npm install --no-save --package-lock=false @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/geolocation@^8
+        run: npm install --no-save --package-lock=false @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/geolocation@^8
 
       - name: Generate Android project
         working-directory: frontend
@@ -91,12 +76,6 @@ jobs:
       - name: Sync web assets to Android
         working-directory: frontend
         run: npx cap sync android
-
-      - name: Generate KalaDrishti Android launcher icon
-        working-directory: frontend
-        run: |
-          python -m pip install --disable-pip-version-check cairosvg
-          python mobile/generate_android_icons.py
 
       - name: Assemble debug APK
         working-directory: frontend/android
