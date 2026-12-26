@@ -117,12 +117,7 @@ h2{font-size:17px;color:var(--gold);margin:6px 0 12px}
 @media(prefers-reduced-motion:reduce){#s-sky .nk-list button{transition:none}}
 /* Keep the Saptarishi illustration at its intended compact diagram size. */
 #s-sky .card>svg.art{display:block;width:min(100%,340px);max-width:340px;height:auto;margin:10px auto 0}
-/* Calendar: constrain the overall grid and reduce oversized day tiles on wide screens. */
-#s-cal .dow,#s-cal .cal{max-width:560px;margin-left:auto;margin-right:auto}
-#s-cal .cell{aspect-ratio:1/0.92}
-#s-cal .cell span{font-size:clamp(8px,2vw,10px)}
-#s-cal .leg,#s-cal #cd{max-width:560px;margin-left:auto;margin-right:auto}
-@media(max-width:420px){#s-cal .cell{aspect-ratio:1/0.96}}
+/* Calendar sizing restored to the previous full-width layout. */
 
 .wheel .seg{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.14);stroke-width:1}
 .wheel .seg.cur{fill:rgba(179,136,255,.38);stroke:var(--saf);filter:drop-shadow(0 0 6px var(--saf))}
