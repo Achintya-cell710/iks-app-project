@@ -35,7 +35,9 @@
     const place=[loc.name,loc.state].filter(Boolean).join(', ');
     if(!profile) return 'We could not confidently suggest a regional calendar for '+place+'. Choose one manually.';
     if(profileHasData(profile)) return profile.name+' selected for '+place+'. This preview uses a curated 2027 Pune reference; local tithi and sunrise variations are not yet calculated.';
-    return profile.name+' suggested for '+place+'. The regional calendar profile is recognised, but its verified festival dataset is not yet connected in this preview. We will not substitute Maharashtra dates.';
+    const rollout=['hindi','kannada','tamil','telugu','malayalam'];
+    if(rollout.includes(profile.id)) return profile.name+' selected for '+place+'. The 2027 regional source framework is connected; festival dates are being added and cross-checked. No dates from another region are substituted.';
+    return profile.name+' suggested for '+place+'. Its regional festival dataset is not connected yet. We will not substitute dates from another region.';
   }
   function updateScope(){
     const loc=location(), profile=activeProfile(), intro=document.querySelector('.utsav-intro .note');
@@ -47,7 +49,7 @@
     const status=$('utsav-coverage-status');
     if(status) status.textContent=profileHasData(profile)
       ? 'Festival data available · Maharashtra · Pune reference · 2027'
-      : profile ? 'Regional profile ready · verified festival data is being added' : 'Select a location or calendar tradition';
+      : profile ? (['hindi','kannada','tamil','telugu','malayalam'].includes(profile.id) ? '2027 source framework connected · festival dates in preparation' : 'Regional profile recognised · festival data not connected') : 'Select a location or calendar tradition';
   }
   function installCalendarPicker(){
     const intro=document.querySelector('.utsav-intro'); if(!intro||$('utsav-calendar-settings')) return;
