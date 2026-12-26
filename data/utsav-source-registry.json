@@ -198,6 +198,38 @@
       "use": "Research comparison for Digambara Jain observances.",
       "limitations": "Website says dates are transcribed from printed Digambar Panchang and local sanghs may differ; Shvetambara requires a separate source and review.",
       "rights": "Confirm source and reuse permission; do not republish transcribed data."
+    },
+    {
+      "id": "kalpanchang",
+      "name": "KalPanchang",
+      "publisher": "KalPanchang",
+      "url": "https://www.kalpanchang.in/",
+      "kind": "cross_check",
+      "languages": [
+        "English",
+        "Hindi",
+        "Marathi",
+        "Gujarati",
+        "Telugu"
+      ],
+      "coverage": "City-specific annual festivals and vrat calendars with local sunrise, sunset and moonrise; Pune 2027 page shows Purnimanta months with Amanta equivalents.",
+      "use": "Independent comparison for festival observance dates and local muhurta.",
+      "limitations": "Online source; its calendar methodology and underlying calculation engine need further review. Not a printed regional almanac authority.",
+      "rights": "Review terms before data reuse."
+    },
+    {
+      "id": "global-panchang",
+      "name": "Global Panchang Yearbook",
+      "publisher": "Global Panchang",
+      "url": "https://globalpanchang.com/",
+      "kind": "cross_check",
+      "languages": [
+        "English"
+      ],
+      "coverage": "City-specific annual Panchang yearbooks; Pune 2027 yearbook states Drik Ganita, Lahiri ayanamsa and Amanta months.",
+      "use": "Independent comparison for tithi boundaries, sunrise/sunset and festival timing.",
+      "limitations": "Pune 2027 yearbook labels itself draft for review and asks users to confirm important muhurta with a priest. Conflicting date entries require review.",
+      "rights": "Review terms before data reuse."
     }
   ],
   "profiles": [
@@ -242,6 +274,8 @@
         "imd-rashtriya-panchang"
       ],
       "secondary_source_ids": [
+        "kalpanchang",
+        "global-panchang",
         "drik-panchang"
       ],
       "status": "partial_preview_data"
