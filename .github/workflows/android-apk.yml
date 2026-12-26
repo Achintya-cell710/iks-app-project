@@ -57,6 +57,23 @@ jobs:
           VITE_API_BASE_URL: https://kaladrishti-panchang-api.onrender.com
         run: pnpm build
 
+      # Package the approved production web app from main, not the legacy React prototype.
+      - name: Check out approved KalaDrishti website
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          path: website
+
+      - name: Package approved website into Capacitor
+        run: |
+          rm -rf frontend/dist/*
+          cp website/index.html frontend/dist/index.html
+          cp website/manifest.json frontend/dist/manifest.json
+          cp -R website/assets frontend/dist/assets
+          cp -R website/data frontend/dist/data
+          test -f frontend/dist/assets/utsav-darshan.js
+          test -f frontend/dist/data/utsav-maharashtra-2027.json
+
       - name: Install Capacitor 8 toolchain
         working-directory: frontend
         run: |
