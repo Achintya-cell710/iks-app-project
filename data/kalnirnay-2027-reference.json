@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "kalnirnay-2027-printed-reference",
+  "status": "research_fixture_not_production_data",
+  "source": {
+    "title": "Kalnirnay 2027 printed Panchang",
+    "publisher": "Kalnirnay",
+    "edition_year": 2027,
+    "provided_by": "Project team",
+    "source_type": "photographs of a physical printed calendar",
+    "printed_convention_note": "The photographed Panchang tables explicitly state North Indian Purnimanta month reckoning. This must not be assumed to represent the Marathi regional observance convention.",
+    "time_basis_note": "Printed ending times are copied as displayed. The source note describes time values in ghati-based calculations and carries values beyond 24:00 into the following civil date; preserve the printed notation before normalising."
+  },
+  "location_context": {
+    "reference_city": "Pune",
+    "state": "Maharashtra",
+    "timezone": "Asia/Kolkata",
+    "note": "The photographed tables are a printed reference, not a verified Pune-specific ephemeris. Do not treat them as location-specific sunrise or observance rules."
+  },
+  "field_definitions": {
+    "civil_date": "Gregorian date printed in the first column.",
+    "weekday": "Weekday printed in the source.",
+    "tithi_name": "Tithi name and paksha exactly as printed.",
+    "tithi_end_printed": "Printed ending time, preserving values such as 25.49 without converting them silently.",
+    "nakshatra_name": "Nakshatra exactly as printed.",
+    "nakshatra_end_printed": "Printed ending time.",
+    "yoga_name": "Yoga exactly as printed.",
+    "yoga_end_printed": "Printed ending time.",
+    "karana_name": "Karana exactly as printed.",
+    "karana_end_printed": "Printed ending time.",
+    "national_day_number": "National day number printed in the last column, where present."
+  },
+  "months": [
+    {
+      "month": 1,
+      "month_name": "January",
+      "source_photo": "user_supplied_january_2027_panchang_table_photo",
+      "extraction_status": "partial_transcription_needs_independent_review",
+      "entries": [
+        {
+          "date": "2027-01-01",
+          "weekday": "शुक्र",
+          "tithi": "कृ. नवमी",
+          "tithi_end": "13.09",
+          "nakshatra": "चित्रा",
+          "nakshatra_end": "17.28",
+          "yoga": "अतिगंड",
+          "yoga_end": "11.42",
+          "karana": "वणिज",
+          "karana_end": "25.42",
+          "review": "transcribed_from_photo_needs_second_review"
+        },
+        {
+          "date": "2027-01-02",
+          "weekday": "शनि",
+          "tithi": "कृ. दशमी",
+          "tithi_end": "14.23",
+          "nakshatra": "स्वाती",
+          "nakshatra_end": "19.18",
+          "yoga": "सुकर्मा",
+          "yoga_end": "11.27",
+          "karana": "बव",
+          "karana_end": "27.12",
+          "review": "transcribed_from_photo_needs_second_review"
+        },
+        {
+          "date": "2027-01-03",
+          "weekday": "रवि",
+          "tithi": "कृ. एकादशी",
+          "tithi_end": "16.07",
+          "nakshatra": "विशाखा",
+          "nakshatra_end": "21.36",
+          "yoga": "धृति",
+          "yoga_end": "11.36",
+          "karana": "कौलव",
+          "karana_end": "29.09",
+          "review": "transcribed_from_photo_needs_second_review"
+        },
+        {
+          "date": "2027-01-04",
+          "weekday": "सोम",
+          "tithi": "कृ. द्वादशी",
+          "tithi_end": "18.15",
+          "nakshatra": "अनुराधा",
+          "nakshatra_end": "24.14",
+          "yoga": "शूल",
+          "yoga_end": "12.02",
+          "karana": "गरज",
+          "karana_end": "अहोरात्र",
+          "review": "transcribed_from_photo_needs_second_review"
+        },
+        {
+          "date": "2027-01-05",
+          "weekday": "मंगल",
+          "tithi": "कृ. त्रयोदशी",
+          "tithi_end": "20.39",
+          "nakshatra": "ज्येष्ठा",
+          "nakshatra_end": "27.06",
+          "yoga": "गण्ड",
+          "yoga_end": "12.42",
+          "karana": "गरज",
+          "karana_end": "07.25",
+          "review": "transcribed_from_photo_needs_second_review"
+        },
+        {
+          "date": "2027-01-06",
+          "weekday": "बुध",
+          "tithi": "कृ. चतुर्दशी",
+          "tithi_end": "23.13",
+          "nakshatra": "मूल",
+          "nakshatra_end": "30.07",
+          "yoga": "वृद्धि",
+          "yoga_end": "13.31",
+          "karana": "विष्टि",
+          "karana_end": "09.55",
+          "review": "transcribed_from_photo_needs_second_review"
+        },
+        {
+          "date": "2027-01-07",
+          "weekday": "गुरु",
+          "tithi": "अमावस्या",
+          "tithi_end": "25.53",
+          "nakshatra": "पूर्वाषाढ़ा",
+          "nakshatra_end": "अहोरात्र",
+          "yoga": "ध्रुव",
+          "yoga_end": "14.25",
+          "karana": "चतुष्पद",
+          "karana_end": "12.33",
+          "review": "transcribed_from_photo_needs_second_review"
+        },
+        {
+          "date": "2027-01-08",
+          "weekday": "शुक्र",
+          "tithi": "शु. प्रतिपदा",
+          "tithi_end": "28.33",
+          "nakshatra": "पूर्वाषाढ़ा",
+          "nakshatra_end": "09.12",
+          "yoga": "व्याघात",
+          "yoga_end": "15.21",
+          "karana": "किंस्तुघ्न",
+          "karana_end": "15.13",
+          "review": "transcribed_from_photo_needs_second_review"
+        },
+        {
+          "date": "2027-01-09",
+          "weekday": "शनि",
+          "tithi": "शु. द्वितीया",
+          "tithi_end": "31.06",
+          "nakshatra": "उत्तराषाढ़ा",
+          "nakshatra_end": "12.15",
+          "yoga": "हर्षण",
+          "yoga_end": "16.14",
+          "karana": "बालव",
+          "karana_end": "17.50",
+          "review": "transcribed_from_photo_needs_second_review"
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "month_name": "February",
+      "source_photo": "53922.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    },
+    {
+      "month": 3,
+      "month_name": "March",
+      "source_photo": "53923.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    },
+    {
+      "month": 4,
+      "month_name": "April",
+      "source_photo": "53924.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    },
+    {
+      "month": 5,
+      "month_name": "May",
+      "source_photo": "53925.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    },
+    {
+      "month": 6,
+      "month_name": "June",
+      "source_photo": "53926.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    },
+    {
+      "month": 7,
+      "month_name": "July",
+      "source_photo": "53927.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    },
+    {
+      "month": 8,
+      "month_name": "August",
+      "source_photo": "53928.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    },
+    {
+      "month": 9,
+      "month_name": "September",
+      "source_photo": "53929.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    },
+    {
+      "month": 10,
+      "month_name": "October",
+      "source_photo": "53930.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    },
+    {
+      "month": 11,
+      "month_name": "November",
+      "source_photo": "53931.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    },
+    {
+      "month": 12,
+      "month_name": "December",
+      "source_photo": "53932.jpg",
+      "extraction_status": "pending_manual_transcription",
+      "entries": []
+    }
+  ],
+  "validation_policy": [
+    "Never fill uncertain OCR output into a verified entry.",
+    "Keep the exact printed string alongside any normalised time value.",
+    "Record OCR confidence and a second human review for every transcribed row.",
+    "Do not infer observance dates from a Tithi end time alone.",
+    "Do not mix this North Indian Purnimanta reference with the Marathi regional calendar profile.",
+    "Do not use this dataset to overwrite production Panchang calculations."
+  ],
+  "extraction_progress": {
+    "transcribed_rows": 9,
+    "verified_rows": 0,
+    "months_with_transcription": 1,
+    "months_total": 12,
+    "notes": "January 1–9 transcribed from supplied photograph; second-person verification pending. Remaining January rows and all other months pending."
+  }
+}
