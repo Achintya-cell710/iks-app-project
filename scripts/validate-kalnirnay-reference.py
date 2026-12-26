@@ -14,7 +14,7 @@ from datetime import date
 from pathlib import Path
 
 WEEKDAYS_MR = {
-    0: "सोम", 1: "मंगळ", 2: "बुध", 3: "गुरु",
+    0: "सोम", 1: "मंगल", 2: "बुध", 3: "गुरु",
     4: "शुक्र", 5: "शनि", 6: "रवि",
 }
 MONTH_NAMES = [
