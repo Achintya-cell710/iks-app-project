@@ -100,10 +100,14 @@ jobs:
         working-directory: frontend/android
         run: ./gradlew --no-daemon assembleDebug
 
+      - name: Name APK as KalaDrishti-90
+        working-directory: frontend/android
+        run: cp app/build/outputs/apk/debug/app-debug.apk KalaDrishti-90.apk
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v6
         with:
-          name: kaladrishti-debug-apk
-          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
+          name: kaladrishti-90
+          path: frontend/android/KalaDrishti-90.apk
           if-no-files-found: error
           retention-days: 14
