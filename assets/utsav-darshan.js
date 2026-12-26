@@ -125,6 +125,9 @@
       const iso=cur.getFullYear()+'-'+String(cur.getMonth()+1).padStart(2,'0')+'-'+String(Number(cell.dataset.d)).padStart(2,'0');
       const item=calendarData.events.find(x=>x.date===iso);if(item)details(item);
     });
+    // Location can be resolved asynchronously after GPS permission is granted.
+    // Re-render regional calendar selection only after the canonical location state is saved.
+    window.addEventListener('kaladrishti:locationchange',refresh);
     const locationButton=$('locb');if(locationButton)locationButton.addEventListener('click',()=>setTimeout(refresh,0));
     const sheet=$('sw');if(sheet)sheet.addEventListener('click',()=>setTimeout(refresh,0));
   }
