@@ -200,3 +200,47 @@ A 12-page PDF supplied by the project team was inspected page by page. It contai
 - The Kalnirnay MM printed-edition inspection and publisher-rights checklist items remain open. A legitimate MM edition cover and relevant pages, or written confirmation directly from Kalnirnay, are still required.
 
 The uploaded file is useful as a separate comparison lead. Any individual date discrepancy should be checked against the exact page and a second Pune-specific source before it is considered for the curated dataset. No event dates were changed as part of this PDF audit.
+
+
+## Official printed Kalnirnay 2027 photo review — 26 December 2026
+
+### Evidence received
+The project lead supplied photographs covering all twelve 2027 monthly calendar sheets (January–December), plus the December reverse/reference page. The photographs visibly show the Kalnirnay masthead, the publisher website (kalnirnay.com), month/year headings, Marathi Panchang entries and daily almanac details. The December reverse page includes a compact annual Panchang reference table. A clearer January page was also supplied.
+
+This is materially stronger provenance than the previously uploaded Dindarshika PDF and is accepted as a **publisher-branded physical-calendar reference supplied by the project team**.
+
+### Edition identification limitation
+The supplied cover/header material visibly includes the wording “वार्षिक पंचांग” and “हिंदी” alongside Kalnirnay branding; the monthly sheets are Marathi. The photographs do not clearly show an MM / Middle Maharashtra / Pune edition code or an edition-specific imprint. Therefore record the source as “Kalnirnay 2027 printed calendar — Marathi monthly sheets; exact regional edition code unconfirmed”, not as a confirmed MM/Pune edition. The official Kalnirnay edition guide identifies MM as the Pune-side Marathi edition, but this particular copy cannot yet be matched to that code from the available photos.
+
+### Initial visual comparison — selected existing dataset entries
+The following selected observance labels/dates appear consistent on the photographed monthly pages with the current Pune event dataset, subject to final close-up transcription and reviewer confirmation:
+- 15 Jan — Makar Sankranti (January sheet; current dataset 2027-01-15).
+- 22 Jan — Shakambhari Purnima (January sheet; current dataset 2027-01-22).
+- 20 Feb — Magha Purnima (February sheet; current dataset 2027-02-20).
+- 6 Mar — Maha Shivaratri (March sheet; current dataset 2027-03-06).
+- 21 Mar — Holika Dahan / Phalguna Purnima period (March sheet; current dataset records Holika Dahan and Phalguna Purnima on 2027-03-21).
+- 7 Apr — Gudi Padwa (April sheet; current dataset 2027-04-07).
+- 9 May — Akshaya Tritiya (May sheet; current dataset 2027-05-09).
+- 20 May — Buddha Purnima (May sheet; current dataset 2027-05-20).
+- 18 Jun — Vat Purnima (June sheet; current dataset 2027-06-18).
+- 14 Jul — Ashadhi Ekadashi (July sheet; current dataset 2027-07-14).
+- 18 Jul — Guru Purnima (July sheet; current dataset 2027-07-18).
+- 6 Aug — Nag Panchami (August sheet; current dataset 2027-08-06).
+- 4 Sep — Ganesh Chaturthi (September sheet; current dataset 2027-09-04).
+- 30 Sep — Navratri beginning (September sheet; current dataset 2027-09-30).
+- 9 Oct — Vijayadashami / Dussehra (October sheet; current dataset 2027-10-09).
+- 29 Oct — Lakshmi Pujan / Diwali Amavasya (October sheet; current dataset 2027-10-29).
+
+These are **visual spot-checks, not a full machine-verified transcription**. The images are angled/photographed pages and some small text/time fields are not sufficiently legible to transcribe safely at minute precision. No exact Tithi start/end or sunrise/sunset values are certified from these images in this pass.
+
+### December reverse-page reference table
+The December reverse page contains a dense annual reference table with daily Panchang fields. It is valuable for targeted transcription and comparison, but its small type requires a straight, high-resolution close-up before individual rows/times can be treated as verified data. Do not OCR/guess illegible digits into the app dataset.
+
+### Decision and next validation actions
+- Mark all twelve monthly photo sheets and the December reverse page as received.
+- Keep the current curated event JSON unchanged; the selected high-level observance dates above show no obvious conflict in this first visual pass.
+- Do not claim the exact MM/Pune edition code is confirmed from these photos.
+- Request a straight-on close-up of the cover/edition imprint or written publisher confirmation if MM identity is needed for regional sign-off.
+- For detailed timing comparison, request straight, well-lit close-ups of the December reference table and the monthly cells containing the relevant event/Tithi rows. Transcribe with page/month, date, printed field and confidence, then independently review.
+- Obtain publisher permission before copying substantial calendar content or structured timing tables into app assets. The photos can be used for internal validation notes; they do not by themselves grant reproduction rights.
+- Keep regional reviewer sign-off and device QA open. No app code, event dates, Panchang algorithms or production deployment were changed by this review.
