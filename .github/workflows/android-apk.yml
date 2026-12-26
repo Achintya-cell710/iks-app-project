@@ -91,6 +91,22 @@ jobs:
         working-directory: frontend
         run: npx cap add android
 
+      - name: Declare Android location permissions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("frontend/android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          additions = [
+              '    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />',
+              '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />',
+          ]
+          for item in additions:
+              if item not in s:
+                  s = s.replace("</manifest>", item + "\\n</manifest>")
+          p.write_text(s)
+          PY
+
       - name: Sync web assets to Android
         working-directory: frontend
         run: npx cap sync android
