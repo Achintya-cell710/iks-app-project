@@ -186,3 +186,17 @@ The landing-page summary also mixes observances from different regional traditio
 - Record marathicalendar.com as an unverified third-party comparison lead only.
 - Keep the existing Pune dataset preliminary and retain the requirement for a legitimate Kalnirnay MM (Middle Maharashtra/Pune) edition, publisher rights review, and regional reviewer sign-off.
 - The twelve monthly screenshots previously supplied by the team are visibly branded Dindarshika.com; they are a separate source and must not be attributed to Kalnirnay.
+
+
+## Uploaded 2027 Marathi calendar PDF audit — 26 December 2026
+
+A 12-page PDF supplied by the project team was inspected page by page. It contains monthly calendar sheets from January through December 2027. The page headers and repeated publisher watermark visibly identify the source as **Dindarshika.com** (including the January–December month sheets); it does not show the Kalnirnay publisher identity or the Kalnirnay MM (Middle Maharashtra) edition code.
+
+### Decision
+- Treat this PDF as a Dindarshika-branded third-party Marathi calendar reference only.
+- It is **not** accepted as evidence that the official Kalnirnay MM/Pune 2027 printed edition has been inspected.
+- Do not attribute any of its dates or page content to Kalnirnay.
+- Do not import or reproduce its calendar content in app assets on the basis of this upload; publisher identity, source provenance and reuse permission have not been established.
+- The Kalnirnay MM printed-edition inspection and publisher-rights checklist items remain open. A legitimate MM edition cover and relevant pages, or written confirmation directly from Kalnirnay, are still required.
+
+The uploaded file is useful as a separate comparison lead. Any individual date discrepancy should be checked against the exact page and a second Pune-specific source before it is considered for the curated dataset. No event dates were changed as part of this PDF audit.
