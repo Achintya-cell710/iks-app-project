@@ -120,8 +120,11 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 #splash.off{opacity:0;visibility:hidden;pointer-events:none}
 #splash:before,#splash:after{content:"";position:absolute;left:50%;top:50%;width:min(76vw,330px);aspect-ratio:1;border:1px solid rgba(179,136,255,.17);border-radius:50%;transform:translate(-50%,-50%) scale(.72);animation:arrival-ring 2.4s cubic-bezier(.16,.75,.24,1) both;pointer-events:none}
 #splash:after{width:min(92vw,410px);border-color:rgba(255,201,60,.11);animation-delay:.12s}
-.splash-logo-wrap{position:relative;width:min(78vw,440px);animation:splash-logo-in 1.1s cubic-bezier(.2,.8,.2,1) both}
-.splash-logo{display:block;width:100%;height:auto;filter:drop-shadow(0 0 22px rgba(224,171,73,.22))}
+.splash-brand-lockup{position:relative;width:min(72vw,340px);display:flex;flex-direction:column;align-items:center;text-align:center;animation:splash-logo-in 1.1s cubic-bezier(.2,.8,.2,1) both}
+.splash-logo{display:block;width:min(68vw,270px);height:auto;filter:drop-shadow(0 0 22px rgba(224,171,73,.22))}
+.splash-english{margin-top:-4px;color:#52E6B1;font-family:Outfit,system-ui,sans-serif;font-size:clamp(11px,2.8vw,15px);font-weight:700;letter-spacing:.34em;padding-left:.34em}
+.splash-tagline{margin-top:12px;color:rgba(244,232,255,.72);font-size:clamp(9px,2.2vw,11px);font-weight:400;letter-spacing:.015em}
+.splash-motto{margin-top:19px;color:#D6A85A;font-size:clamp(7px,1.7vw,9px);font-weight:500;letter-spacing:.25em;padding-left:.25em}
 @keyframes splash-logo-in{from{opacity:0;transform:translateY(12px) scale(.94);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @keyframes arrival-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}45%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.18)}}
 @media(prefers-reduced-motion:reduce){.splash-logo-wrap,#splash:before,#splash:after{animation:none}}
@@ -300,8 +303,11 @@ main{padding:34px 40px}.gl{grid-template-columns:repeat(4,1fr)}.grid{grid-templa
 <canvas id="st"></canvas>
 
 <div id="splash" role="button" tabindex="0" aria-label="Enter KalaDrishti">
-  <div class="splash-logo-wrap">
-    <img class="splash-logo" src="assets/kaladrishti-full-logo.svg" alt="कालदृष्टि" />
+  <div class="splash-brand-lockup">
+    <img class="splash-logo" src="assets/kaladrishti-full-logo.svg" alt="कालदृष्टि golden eye logo" />
+    <div class="splash-english">KALADRISHTI</div>
+    <div class="splash-tagline">Rediscovering India's Cosmic Wisdom</div>
+    <div class="splash-motto">A JOURNEY THROUGH COSMIC TIME</div>
   </div>
 </div>>
 
