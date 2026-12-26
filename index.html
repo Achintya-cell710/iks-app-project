@@ -138,7 +138,7 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 #splash>*{position:relative;transition:opacity .62s cubic-bezier(.2,.7,.2,1),transform .82s cubic-bezier(.16,.8,.24,1);transition-delay:.16s;will-change:opacity,transform}
 #splash.off{opacity:0;pointer-events:none}
 #splash.off>*{opacity:0;transform:translateZ(90px) scale(1.13);transition-delay:.12s}
-#splash.off .eye{filter:drop-shadow(0 0 24px rgba(255,201,60,.8))}
+#splash.off .eye{opacity:.96}
 #splash .dv{font-size:44px;color:var(--gold);text-shadow:0 0 30px rgba(179,136,255,.6)}
 #splash h1{font-size:15px;color:var(--cy);letter-spacing:.35em}
 #splash p{font-size:13px;color:var(--mut);margin-top:6px}
@@ -781,7 +781,7 @@ const splashTimer=setTimeout(go,reducedMotion?900:2600);
 (function(){
   const c=$('#st'),x=c&&c.getContext('2d',{alpha:true});
   if(!c||!x)return;
-  let W=0,H=0,S=[],raf=0,last=0,visible=!document.hidden;
+  let W=0,H=0,S=[],raf=0,visible=!document.hidden;
   const motionQuery=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionOff=!!(motionQuery&&motionQuery.matches);
   const smallScreen=window.matchMedia&&window.matchMedia('(max-width: 480px)').matches;
@@ -996,7 +996,7 @@ async function reverseGeocode(la,lo){
 }
 async function gps(){
   show('locating');
-  const nativeGeo=window.Capacitor?.Plugins?.Geolocation;
+  const nativeGeo=window.KDNativeGeolocation||window.Capacitor?.Plugins?.Geolocation;
   if(nativeGeo){
     try{
       const permission=await nativeGeo.requestPermissions();
@@ -1019,7 +1019,9 @@ async function gps(){
     }catch(error){
       const message=String(error?.message||error||'').toLowerCase();
       if(message.includes('denied')||message.includes('permission')){fail('denied');return;}
-      // Fall through to the secure-context browser API if the native bridge is unavailable.
+      $('#et').textContent='Android location could not start';
+      $('#em').textContent='The Android location service did not respond. Check app location permission in Android Settings, then try again.';
+      show('err');return;
     }
   }
   if(!navigator.geolocation||!window.isSecureContext)return fail('unsupported');

@@ -67,7 +67,25 @@ jobs:
 
       - name: Install Capacitor 8 toolchain
         working-directory: frontend
-        run: npm install --no-save --package-lock=false @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/geolocation@^8
+        run: npm install --no-save --package-lock=false @capacitor/core@^8 @capacitor/cli@^8 @capacitor/android@^8 @capacitor/geolocation@^8 esbuild
+
+      - name: Bundle native geolocation bridge into Android web assets
+        run: |
+          mkdir -p frontend/mobile
+          cat > frontend/mobile/native-location-entry.js <<'EOF'
+          import { Geolocation } from '@capacitor/geolocation';
+          window.KDNativeGeolocation = Geolocation;
+          EOF
+          npx --prefix frontend esbuild frontend/mobile/native-location-entry.js --bundle --format=iife --outfile=frontend/dist/assets/native-location.js
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("frontend/dist/index.html")
+          html = p.read_text()
+          tag = '<script src="assets/native-location.js"></script>'
+          if tag not in html:
+              html = html.replace("</body>", tag + "\\n</body>")
+          p.write_text(html)
+          PY
 
       - name: Generate Android project
         working-directory: frontend
