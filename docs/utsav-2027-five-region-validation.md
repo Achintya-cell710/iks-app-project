@@ -110,3 +110,38 @@ The Maharashtra dataset was compared against:
 
 ### Maharashtra status
 The 2027 Pune dataset is now marked preliminary with source provenance. It is not production-certified: printed Kalnirnay Middle Maharashtra/Pune edition review, rights review and a Maharashtra-based subject reviewer are still required.
+
+
+## Printed-almanac verification step — 26 December 2026
+
+### Exact Kalnirnay edition identified
+Kalnirnay's own edition guide explicitly identifies **MM (Middle Maharashtra) as the Pune-side Marathi edition**, distinct from MUM (Mumbai), KK (Kolhapur/Konkan) and UM (Upper Maharashtra/Vidarbha). Official guide: https://www.kalnirnay.com/products/calmanac-editions/
+
+The official shop lists the Marathi 2027 products, including the Marathi Panchang Periodical and other 2027 editions:
+- Official 2027 Marathi product search: https://www.kalnirnay.com/search/marathi
+- Official Marathi 2027 Panchang product: https://www.kalnirnay.com/shop/kalnirnay-marathi-panchang-periodical-2027-bulk-orders/
+
+**Important limitation:** the public shop listing does not expose a verifiable selection for the MM/Pune regional print variant. We have identified the correct edition code but have not obtained or inspected a physical MM copy. Do not claim printed-almanac sign-off yet. The next manual evidence required is a clear photograph/scan of the cover showing MM and the relevant monthly pages, obtained from a legitimate copy or directly from the publisher. Do not use third-party rehosted PDF scans as production source material.
+
+### Akshaya Tritiya discrepancy narrowed
+Drik's Pune-specific 2027 page explicitly gives Akshaya Tritiya on **9 May 2027**, with Tritiya tithi from 11:42 AM on 8 May to 9:03 AM on 9 May and a Pune puja window of 6:03–9:03 AM on 9 May:
+https://www.drikpanchang.com/festivals/akshaya-tritiya/akshaya-tritiya-date-time.html?geoname-id=1259229
+
+Shiv Panchang's Pune-specific page independently gives 9 May and the same tithi interval:
+https://shivpanchang.com/festival/akshaya-tritiya/2027/pune
+
+A public holiday circular for Pune also lists Akshaya Tritiya on 9 May (holiday lists are corroboration only, not the observance authority):
+https://www.passportindia.gov.in/AppOnlineProject/pdf/CIRCULAR_RPO_PUNE.pdf
+
+Global Panchang's yearbook festival index showed 8 May, which may reflect the tithi's start date rather than the puja observance date. For the event dataset, **9 May is the current Pune observance date**, while the tithi interval begins on 8 May. Keep the discrepancy note for human review until the printed MM edition or regional reviewer confirms the interpretation.
+
+### Current Maharashtra sign-off checklist
+- [x] Identify correct Kalnirnay regional edition code: MM / Pune-side.
+- [x] Identify official 2027 Marathi Panchang product listing.
+- [x] Cross-check Akshaya Tritiya with two Pune-specific date/timing references.
+- [ ] Inspect legitimate printed MM 2027 copy and record relevant pages.
+- [ ] Obtain publisher permission before any reproduction or structured extraction.
+- [ ] Obtain Maharashtra regional reviewer sign-off.
+- [ ] Complete browser/device QA on the deployed preview.
+
+No third-party calendar content has been copied into app assets.
