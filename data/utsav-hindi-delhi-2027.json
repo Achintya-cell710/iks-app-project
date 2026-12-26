@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0",
+  "region": "North India",
+  "profileId": "hindi",
+  "referenceLocation": {
+    "city": "Delhi",
+    "state": "North India",
+    "country": "India"
+  },
+  "year": 2027,
+  "calendarBasis": "City-specific festival reference list. Dates are preliminary and require regional Panchang cross-check; this is not a complete daily Panchang.",
+  "source": {
+    "name": "Drik Panchang — 2027 Hindu Festivals Calendar for New Delhi",
+    "url": "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027",
+    "accessed": "2026-12-26"
+  },
+  "status": "preliminary",
+  "events": [
+    {
+      "id": "makara-sankranti",
+      "date": "2027-01-15",
+      "name": "Makar Sankranti",
+      "native": "मकर संक्रांति",
+      "category": "festival",
+      "tithi": "Solar transition",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    },
+    {
+      "id": "vasant-panchami",
+      "date": "2027-02-11",
+      "name": "Vasant Panchami",
+      "native": "वसंत पंचमी",
+      "category": "festival",
+      "tithi": "Magha Shukla Panchami",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    },
+    {
+      "id": "maha-shivaratri",
+      "date": "2027-03-06",
+      "name": "Maha Shivaratri",
+      "native": "महाशिवरात्रि",
+      "category": "festival",
+      "tithi": "Phalguna Krishna Chaturdashi",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    },
+    {
+      "id": "holika-dahan",
+      "date": "2027-03-21",
+      "name": "Holika Dahan",
+      "native": "होलिका दहन",
+      "category": "festival",
+      "tithi": "Phalguna Shukla Purnima",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    },
+    {
+      "id": "holi",
+      "date": "2027-03-22",
+      "name": "Holi",
+      "native": "होली",
+      "category": "festival",
+      "tithi": "Chaitra Krishna Pratipada",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    },
+    {
+      "id": "ugadi",
+      "date": "2027-04-07",
+      "name": "Ugadi / Gudi Padwa",
+      "native": "उगादि / गुड़ी पड़वा",
+      "category": "festival",
+      "tithi": "Chaitra Shukla Pratipada",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    },
+    {
+      "id": "rama-navami",
+      "date": "2027-04-15",
+      "name": "Rama Navami",
+      "native": "राम नवमी",
+      "category": "festival",
+      "tithi": "Chaitra Shukla Navami",
+      "description": "Regional observance; local custom and ritual timing may vary.",
+      "sourceStatus": "preliminary",
+      "sourceUrl": "https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027"
+    }
+  ]
+}
