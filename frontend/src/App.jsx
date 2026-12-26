@@ -53,6 +53,43 @@ function localDateLabel(date) {
 function readSavedLocation() {
   try { return JSON.parse(localStorage.getItem("kd-loc") || "null"); } catch { return null; }
 }
+function solarTimesUtc(year,month,day,latitude,longitude){
+  // NOAA-style solar-position approximation with apparent sunrise/sunset altitude.
+  const rad=Math.PI/180, dayStart=Date.UTC(year,month-1,day), jd=2440587.5+dayStart/86400000;
+  const calc=(hour)=>{
+    const T=(jd+hour/24-2451545)/36525;
+    const L0=((280.46646+T*(36000.76983+T*.0003032))%360+360)%360;
+    const M=(357.52911+T*(35999.05029-.0001537*T))*rad;
+    const e=.016708634-T*(.000042037+.0000001267*T);
+    const C=Math.sin(M)*(1.914602-T*(.004817+.000014*T))+Math.sin(2*M)*(.019993-.000101*T)+Math.sin(3*M)*.000289;
+    const omega=125.04-1934.136*T, lambda=(L0+C-.00569-.00478*Math.sin(omega*rad))*rad;
+    const eps0=23+(26+((21.448-T*(46.815+T*(.00059-T*.001813)))/60))/60;
+    const eps=(eps0+.00256*Math.cos(omega*rad))*rad;
+    const decl=Math.asin(Math.sin(eps)*Math.sin(lambda));
+    const y=Math.tan(eps/2)**2, L=L0*rad;
+    const eq=4/rad*(y*Math.sin(2*L)-2*e*Math.sin(M)+4*e*y*Math.sin(M)*Math.cos(2*L)-.5*y*y*Math.sin(4*L)-1.25*e*e*Math.sin(2*M));
+    return {decl,eq};
+  };
+  const lat=latitude*rad;
+  const hourAngleFor=decl=>{
+    const v=(Math.cos(90.833*rad)-Math.sin(lat)*Math.sin(decl))/(Math.cos(lat)*Math.cos(decl));
+    return v < -1 || v > 1 ? null : Math.acos(v)/rad;
+  };
+  let noon=720-4*longitude, decl=calc(12).decl, ha=hourAngleFor(decl);
+  for(let i=0;i<3&&ha!==null;i++){const q=calc(noon/60);decl=q.decl;ha=hourAngleFor(decl);if(ha!==null)noon=720-4*longitude-q.eq;}
+  if(ha===null)return null;
+  const make=minutes=>new Date(dayStart+minutes*60000);
+  return {sunrise:make(noon-4*ha),sunset:make(noon+4*ha)};
+}
+function solarClock(date,timeZone){
+  return new Intl.DateTimeFormat("en-IN",{timeZone,hour:"2-digit",minute:"2-digit",hour12:true}).format(date);
+}
+function solarDateParts(date,timeZone){
+  const parts=new Intl.DateTimeFormat("en-CA",{timeZone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+  const get=type=>Number(parts.find(part=>part.type===type).value);
+  return {year:get("year"),month:get("month"),day:get("day")};
+}
+
 function limbLabel(limb) {
   return limb ? [limb.paksha, limb.name].filter(Boolean).join(" ") : "Pending validation";
 }
@@ -63,9 +100,13 @@ function TodayScreen({ location, panchang, retry, openLocation }) {
   const timezone = location?.timezone || "Asia/Kolkata";
   const date = payload?.date ? localDateLabel(payload.date) : "Panchang date unavailable";
   const facts = [["Nakshatra", payload?.current?.nakshatra], ["Yoga", payload?.current?.yoga], ["Karana", payload?.current?.karana], ["Vara", payload?.current?.vara]];
+  const solarTimezone = location?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  const solarParts = location && Number.isFinite(Number(location.lat)) && Number.isFinite(Number(location.lon)) ? solarDateParts(new Date(),solarTimezone) : null;
+  const solar = solarParts ? solarTimesUtc(solarParts.year,solarParts.month,solarParts.day,Number(location.lat),Number(location.lon)) : null;
   return <section className="react-today">
     <header className="today-header"><div><div className="today-brand">कालदृष्टि</div><div className="today-date">{date}</div><div className="regional-date-block"><span className="regional-date-label">INDIAN NATIONAL CALENDAR · SHAKA</span><div className="regional-date">Shaka date unavailable</div><span className="demo-data-badge">Reference validation pending</span></div></div><button className="location-button" onClick={openLocation}>{location?.label || "Set location"} <span aria-hidden="true">▾</span></button></header>
     <section className="today-hero" aria-label="Current and Udaya Tithi"><div className="moon-orbit" aria-hidden="true"><span className="orbit orbit-one"/><span className="orbit orbit-two"/><span className="moon-placeholder"/></div><div className="tithi-info"><span className="today-kicker">CURRENT TITHI</span><strong className="current-tithi">{payload ? limbLabel(payload.current?.tithi) : "Unavailable"}</strong><span className="today-kicker udaya-kicker">UDAYA TITHI · SUNRISE</span><strong className="udaya-label">{payload ? limbLabel(payload.udaya?.tithi) : "Unavailable"}</strong></div></section>
+    <section className="today-solar-preview" aria-label="Local sunrise and sunset"><div><span className="today-kicker">SUNRISE</span><strong>{solar ? solarClock(solar.sunrise,solarTimezone) : "Unavailable"}</strong></div><div><span className="today-kicker">SUNSET</span><strong>{solar ? solarClock(solar.sunset,solarTimezone) : "Unavailable"}</strong></div></section>
     <section className="today-facts" aria-label="Panchang details">{facts.map(([label, limb])=><article className="today-fact" key={label}><span>Current {label}</span><strong>{label==="Vara" ? limb?.name || "Unavailable" : limbLabel(limb)}</strong></article>)}</section>
     {payload?.warnings?.length > 0 && <section className="panchang-warnings" aria-label="Panchang calculation limitations"><strong>Calculation notes</strong><ul>{payload.warnings.map((warning,index)=><li key={warning.code || index}>{warning.message || warning.code}</li>)}</ul></section>}
     <section className="today-hora-preview"><div><span className="today-kicker">HORA</span><strong>Not available</strong></div><span className="demo-data-badge">Not yet integrated · no estimated values</span></section>
