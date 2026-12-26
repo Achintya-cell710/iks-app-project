@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "dataset_status": "reference_fixture_partial_not_production_dataset",
+  "source_authority": "India Meteorological Department, Positional Astronomy Centre, Kolkata",
+  "source_index": "https://packolkata.imd.gov.in/download/smrs/smrs.htm",
+  "source_coverage": "2025-12-15 through 2026-12-31",
+  "time_zone": "Asia/Kolkata",
+  "time_basis": "IST",
+  "precision": "minute",
+  "fixture_dates": [
+    "2025-12-23",
+    "2025-12-24"
+  ],
+  "stations": [
+    {
+      "id": "akola",
+      "name": "Akola",
+      "latitude": 20.7,
+      "longitude": 77.07,
+      "source": "https://packolkata.imd.gov.in/download/smrs/Akola.pdf",
+      "events": {
+        "2025-12-23": {
+          "sunrise": "06:54",
+          "sunset": "17:47"
+        },
+        "2025-12-24": {
+          "sunrise": "06:55",
+          "sunset": "17:48"
+        }
+      }
+    },
+    {
+      "id": "aurangabad",
+      "name": "Aurangabad",
+      "display_name": "Chhatrapati Sambhajinagar",
+      "latitude": 19.88,
+      "longitude": 75.33,
+      "source": "https://packolkata.imd.gov.in/download/smrs/Aurangabad.pdf",
+      "events": {
+        "2025-12-23": {
+          "sunrise": "07:00",
+          "sunset": "17:56"
+        },
+        "2025-12-24": {
+          "sunrise": "07:00",
+          "sunset": "17:56"
+        }
+      }
+    },
+    {
+      "id": "kolhapur",
+      "name": "Kolhapur",
+      "latitude": 16.7,
+      "longitude": 74.23,
+      "source": "https://packolkata.imd.gov.in/download/smrs/Kolhapur.pdf",
+      "events": {
+        "2025-12-23": {
+          "sunrise": "06:58",
+          "sunset": "18:06"
+        },
+        "2025-12-24": {
+          "sunrise": "06:59",
+          "sunset": "18:07"
+        }
+      }
+    },
+    {
+      "id": "mumbai",
+      "name": "Mumbai",
+      "latitude": 18.9,
+      "longitude": 72.82,
+      "source": "https://packolkata.imd.gov.in/download/smrs/Mumbai.pdf",
+      "events": {
+        "2025-12-23": {
+          "sunrise": "07:08",
+          "sunset": "18:08"
+        },
+        "2025-12-24": {
+          "sunrise": "07:09",
+          "sunset": "18:08"
+        }
+      }
+    },
+    {
+      "id": "nagpur",
+      "name": "Nagpur",
+      "latitude": 21.15,
+      "longitude": 79.12,
+      "source": "https://packolkata.imd.gov.in/download/smrs/Nagpur.pdf",
+      "events": {
+        "2025-12-23": {
+          "sunrise": "06:47",
+          "sunset": "17:38"
+        },
+        "2025-12-24": {
+          "sunrise": "06:48",
+          "sunset": "17:39"
+        }
+      }
+    },
+    {
+      "id": "nashik",
+      "name": "Nasik",
+      "display_name": "Nashik",
+      "latitude": 20,
+      "longitude": 73.78,
+      "source": "https://packolkata.imd.gov.in/download/smrs/Nasik.pdf",
+      "events": {
+        "2025-12-23": {
+          "sunrise": "07:06",
+          "sunset": "18:02"
+        },
+        "2025-12-24": {
+          "sunrise": "07:07",
+          "sunset": "18:02"
+        }
+      }
+    }
+  ],
+  "excluded_stations": [
+    {
+      "id": "pune",
+      "name": "Pune",
+      "reason": "Listed in IMD station index, but fixture row not independently transcribed and checked yet; intentionally omitted."
+    }
+  ],
+  "usage_note": "Only use exact station/date rows. Do not interpolate, substitute nearby stations, or label calculated values as IMD. This two-day fixture is for regression tests and is not a complete city timetable."
+}
