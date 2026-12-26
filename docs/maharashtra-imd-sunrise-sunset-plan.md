@@ -120,3 +120,21 @@ Do not use an arbitrary fixed 06:00 time as a sunrise substitute in Panchang dis
 Phase 1: only the seven named Maharashtra IMD stations above, for dates with verified official reference data. Other Maharashtra cities remain supported only as explicit calculated-provider locations after validation, or show reference unavailable. No national rollout in this phase.
 
 No production Panchang/Tithi algorithm, regional convention, festival dataset or main-site behavior is changed by this research plan.
+
+## Follow-up publication check — 26 December 2026
+
+A fresh check of IMD/PAC publication pages found the current **Rashtriya Panchang Saka Era 1948 / Kali Era 5126–27 (2026–2027 A.D.)**. Its official preface confirms that it contains daily astronomical/Panchang information and sunrise/sunset, moonrise/moonset timings for four metropolitan cities. The current online English edition identifies the four-city set as Chennai, Delhi, Kolkata and Mumbai. This gives an additional official Mumbai reference for 2026–27, but it does **not** provide a Pune-specific city table and must not be treated as a substitute for the Maharashtra station PDFs.
+
+Official references:
+- Current 2026–27 Rashtriya Panchang preface: https://packolkata.imd.gov.in/panchang/en/preface
+- Current 2026–27 Rashtriya Panchang city timing pages: https://packolkata.imd.gov.in/panchang/en
+- IMD description of the annual Indian Astronomical Ephemeris and its Part III sunrise/sunset and moonrise/moonset tables: https://mausam.imd.gov.in/responsive/indianAstronomicalEphemeris.php
+- PAC publication description: https://packolkata.imd.gov.in/iae.php
+
+### What this changes
+- Add the 2026–27 Rashtriya Panchang as a second official comparison source for Mumbai, while recording its own central/reference methodology and the exact edition/page used.
+- Continue to use the city-specific IMD/PAC station PDFs where available; retain Pune as a separate required station extraction.
+- Investigate the 2027 Indian Astronomical Ephemeris / sunrise-sunset tables as the official route to full-year reference data. The publication description confirms the table section exists, but this check did not obtain or transcribe the 2027 volume's Pune rows. Do not mark 2027 coverage complete until the actual edition/table has been obtained and checked.
+- Do not infer that the online Rashtriya Panchang's four-metro timings are the same as the local station PDF values; compare them as separate published reference series and document any convention/rounding differences.
+
+The official publication pages establish the availability and scope of these references, not the correctness of any untranscribed daily values. No new solar-time values have been added to the machine-readable fixture in this follow-up.
