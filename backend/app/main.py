@@ -2,6 +2,9 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.exceptions import RequestValidationError
+
+from app.api.v1.errors import validation_error_handler
 
 from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
@@ -29,6 +32,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             allow_headers=["*"],
         )
 
+    application.add_exception_handler(RequestValidationError, validation_error_handler)
     application.include_router(api_router, prefix=app_settings.api_v1_prefix)
 
     @application.get("/", tags=["root"], summary="API welcome")
