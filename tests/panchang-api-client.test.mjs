@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { getPanchang, getPanchangPreview, PanchangApiError } from "../assets/panchang-api-client.js";
+const baseUrl="https://api.example.test/";
+const request={date:"2027-01-01",latitude:18.52,longitude:73.85,timezone:"Asia/Kolkata",at:"2027-01-01T17:30:00+05:30"};
+const fakeFetch=(status,body)=>async()=>({ok:status>=200&&status<300,status,json:async()=>body});
+test("production client builds v1 URL and encodes parameters",async()=>{let url;await getPanchang({baseUrl,request,fetchImpl:async u=>{url=new URL(u);return{ok:true,status:200,json:async()=>({contract_version:"v1"})}}});assert.equal(url.pathname,"/api/v1/panchang");assert.equal(url.searchParams.get("at"),request.at)});
+test("preview client requires explicit ayanamsha and uses separate route",async()=>{await assert.rejects(getPanchangPreview({baseUrl,request,fetchImpl:fakeFetch(200,{})}),TypeError);let url;await getPanchangPreview({baseUrl,request:{...request,ayanamsha_deg:24},fetchImpl:async u=>{url=new URL(u);return{ok:true,status:200,json:async()=>({preview:true})}}});assert.equal(url.pathname,"/api/v1/panchang/preview")});
+test("rejects impossible dates, invalid coordinates and unknown zones",async()=>{await assert.rejects(getPanchang({baseUrl,request:{...request,date:"2027-02-30"}}),TypeError);await assert.rejects(getPanchang({baseUrl,request:{...request,latitude:91}}),TypeError);await assert.rejects(getPanchang({baseUrl,request:{...request,timezone:"Mars/Olympus"}}),TypeError)});
+test("rejects mismatched IANA offset",async()=>{await assert.rejects(getPanchang({baseUrl,request:{...request,at:"2027-01-01T17:30:00Z"}}),TypeError)});
+test("preserves structured API errors",async()=>{await assert.rejects(getPanchang({baseUrl,request,fetchImpl:fakeFetch(409,{error:{code:"CONVENTION_NOT_APPROVED",message:"No approved profile.",details:{profiles:[]}}})}),e=>e instanceof PanchangApiError&&e.status===409&&e.code==="CONVENTION_NOT_APPROVED")});
+test("returns explicit malformed JSON and network errors",async()=>{await assert.rejects(getPanchang({baseUrl,request,fetchImpl:async()=>({ok:true,status:200,json:async()=>{throw Error("bad")}})}),e=>e.code==="INVALID_API_RESPONSE");await assert.rejects(getPanchang({baseUrl,request,fetchImpl:async()=>{throw Error("offline")}}),e=>e.code==="NETWORK_ERROR"&&e.details.cause==="offline")});
