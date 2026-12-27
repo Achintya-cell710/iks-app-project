@@ -203,23 +203,42 @@ jobs:
       - name: Verify APK contains the current website baseline and KalaDrishti icon
         working-directory: frontend/android
         run: |
+          set -euo pipefail
           APK=app/build/outputs/apk/debug/app-debug.apk
           test -s "$APK"
-          unzip -l "$APK" > /tmp/apk-files.txt
-          grep -q 'assets/public/index.html' /tmp/apk-files.txt
-          grep -q 'assets/public/manifest.json' /tmp/apk-files.txt
-          grep -q 'assets/public/assets/utsav-darshan.js' /tmp/apk-files.txt
-          grep -q 'assets/public/assets/kaladrishti-golden-eye.svg' /tmp/apk-files.txt
-          grep -q 'assets/public/data/utsav-maharashtra-2027.json' /tmp/apk-files.txt
-          grep -q 'assets/public/data/utsav-hindi-delhi-2027.json' /tmp/apk-files.txt
-          grep -q 'assets/public/data/utsav-kannada-bengaluru-2027.json' /tmp/apk-files.txt
-          grep -q 'assets/public/data/utsav-tamil-chennai-2027.json' /tmp/apk-files.txt
-          grep -q 'assets/public/data/utsav-telugu-hyderabad-2027.json' /tmp/apk-files.txt
-          grep -q 'assets/public/data/utsav-telugu-vijayawada-2027.json' /tmp/apk-files.txt
-          grep -q 'assets/public/data/utsav-malayalam-thiruvananthapuram-2027.json' /tmp/apk-files.txt
-          grep -q 'res/mipmap-hdpi/ic_launcher.png' /tmp/apk-files.txt
-          grep -q 'res/mipmap-hdpi/ic_launcher_foreground.png' /tmp/apk-files.txt
-          echo "APK contains website shell, all regional calendar packs, golden-eye artwork, and launcher icon resources."
+
+          # Verify compressed APK assets by extracting their actual contents.
+          verify_asset() {
+            local path="$1"
+            unzip -p "$APK" "$path" > /tmp/apk-asset-check
+            test -s /tmp/apk-asset-check
+          }
+          verify_asset assets/public/index.html
+          verify_asset assets/public/manifest.json
+          verify_asset assets/public/assets/utsav-darshan.js
+          verify_asset assets/public/assets/kaladrishti-golden-eye.svg
+          verify_asset assets/public/data/utsav-maharashtra-2027.json
+          verify_asset assets/public/data/utsav-hindi-delhi-2027.json
+          verify_asset assets/public/data/utsav-kannada-bengaluru-2027.json
+          verify_asset assets/public/data/utsav-tamil-chennai-2027.json
+          verify_asset assets/public/data/utsav-telugu-hyderabad-2027.json
+          verify_asset assets/public/data/utsav-telugu-vijayawada-2027.json
+          verify_asset assets/public/data/utsav-malayalam-thiruvananthapuram-2027.json
+
+          # Android compiles mipmap PNGs into binary resources; inspect the resource table,
+          # not the original source PNG paths.
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -x "$AAPT"
+          "$AAPT" dump badging "$APK" > /tmp/apk-badging.txt
+          grep -q "package: name='in.kaladrishti.app'" /tmp/apk-badging.txt
+          grep -q "application: label='KalaDrishti'" /tmp/apk-badging.txt
+          grep -q "application-icon-" /tmp/apk-badging.txt
+          "$AAPT" dump resources "$APK" > /tmp/apk-resources.txt
+          grep -q 'mipmap/ic_launcher' /tmp/apk-resources.txt
+          grep -q 'mipmap/ic_launcher_foreground' /tmp/apk-resources.txt
+          grep -q 'ic_launcher_background' /tmp/apk-resources.txt
+
+          echo "Verified APK package identity, website shell, all regional datasets, and compiled KalaDrishti launcher resources."
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v6
