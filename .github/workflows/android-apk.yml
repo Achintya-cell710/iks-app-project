@@ -126,33 +126,25 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
-          python - <<'PY'
-          from pathlib import Path
-          import re
-          source = Path("website/assets/kaladrishti-golden-eye.svg").read_text()
-          # Reuse the approved eye artwork while making a transparent adaptive-icon foreground.
-          foreground = re.sub(r'<rect[^>]*/>', '', source, count=1)
-          Path("frontend/mobile/kaladrishti-eye-foreground.svg").write_text(foreground)
-          PY
           mkdir -p frontend/mobile/icons
-          convert -background none frontend/mobile/kaladrishti-eye-foreground.svg -resize 432x432 frontend/mobile/icons/ic_launcher_foreground.png
-          convert website/assets/kaladrishti-golden-eye.svg -resize 192x192 frontend/mobile/icons/ic_launcher.png
-          python - <<'PY'
-          from pathlib import Path
-          import shutil
-          root = Path("frontend/android/app/src/main/res")
-          legacy = {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}
-          foreground = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}
-          for density,size in legacy.items():
-              folder = root / f"mipmap-{density}"
-              folder.mkdir(parents=True,exist_ok=True)
-              # ImageMagick is used below to create correctly sized density assets.
-          PY
+          cat > frontend/mobile/kaladrishti-adaptive-foreground.svg <<'EOF'
+          <svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
+            <g transform="translate(86.4 86.4) scale(0.52)">
+              <path d="M170 512 Q512 215 854 512 Q512 809 170 512Z" fill="none" stroke="#E8B84F" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="512" cy="512" r="112" fill="#E8B84F"/>
+              <circle cx="512" cy="512" r="43" fill="#080B1B"/>
+            </g>
+          </svg>
+          EOF
+          # The legacy launcher icon is a complete opaque composition. Adaptive icons
+          # use a separate transparent foreground scaled inside Android's safe zone.
+          convert -background none website/assets/kaladrishti-golden-eye.svg -resize 432x432 -gravity center -background '#080B1B' -alpha remove -alpha off frontend/mobile/icons/ic_launcher.png
+          convert -background none frontend/mobile/kaladrishti-adaptive-foreground.svg -resize 432x432 frontend/mobile/icons/ic_launcher_foreground.png
           for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
             set -- $spec
             mkdir -p "frontend/android/app/src/main/res/mipmap-$1"
             convert frontend/mobile/icons/ic_launcher.png -resize "$2x$2" "frontend/android/app/src/main/res/mipmap-$1/ic_launcher.png"
-            convert frontend/mobile/icons/ic_launcher.png -resize "$2x$2" "frontend/android/app/src/main/res/mipmap-$1/ic_launcher_round.png"
+            cp "frontend/android/app/src/main/res/mipmap-$1/ic_launcher.png" "frontend/android/app/src/main/res/mipmap-$1/ic_launcher_round.png"
           done
           for spec in "mdpi 108" "hdpi 162" "xhdpi 216" "xxhdpi 324" "xxxhdpi 432"; do
             set -- $spec
@@ -165,16 +157,14 @@ jobs:
               <foreground android:drawable="@mipmap/ic_launcher_foreground" />
           </adaptive-icon>
           EOF
-          cat > frontend/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml <<'EOF'
-          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="@color/ic_launcher_background" />
-              <foreground android:drawable="@mipmap/ic_launcher_foreground" />
-          </adaptive-icon>
-          EOF
+          cp frontend/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml frontend/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
           cat > frontend/android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
           <resources><color name="ic_launcher_background">#080B1B</color></resources>
           EOF
-
+          # Ensure the legacy icon is visibly branded and the adaptive foreground is non-empty.
+          identify frontend/mobile/icons/ic_launcher.png frontend/mobile/icons/ic_launcher_foreground.png
+          test "$(identify -format '%[fx:mean]' frontend/mobile/icons/ic_launcher.png)" != "0"
+          test -s frontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png"
 
       - name: Declare Android location permissions
         run: |
