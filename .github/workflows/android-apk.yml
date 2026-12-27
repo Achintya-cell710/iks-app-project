@@ -164,7 +164,7 @@ jobs:
           # Ensure the legacy icon is visibly branded and the adaptive foreground is non-empty.
           identify frontend/mobile/icons/ic_launcher.png frontend/mobile/icons/ic_launcher_foreground.png
           test -s frontend/mobile/icons/ic_launcher.png
-          test -s frontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png"
+          test -s frontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
 
       - name: Declare Android location permissions
         run: |
