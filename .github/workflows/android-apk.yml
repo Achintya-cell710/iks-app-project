@@ -128,9 +128,9 @@ jobs:
           sudo apt-get install -y imagemagick
           mkdir -p frontend/mobile/icons
           cat > frontend/mobile/kaladrishti-adaptive-foreground.svg <<'EOF'
-          <svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 432 432">
-            <g transform="translate(86.4 86.4) scale(0.52)">
-              <path d="M170 512 Q512 215 854 512 Q512 809 170 512Z" fill="none" stroke="#E8B84F" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 1024 1024">
+            <g transform="translate(90 90) scale(0.82)">
+              <path d="M170 512 Q512 215 854 512 Q512 809 170 512Z" fill="none" stroke="#E8B84F" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
               <circle cx="512" cy="512" r="112" fill="#E8B84F"/>
               <circle cx="512" cy="512" r="43" fill="#080B1B"/>
             </g>
