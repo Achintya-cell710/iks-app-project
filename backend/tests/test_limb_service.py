@@ -19,9 +19,9 @@ def test_yoga_karana_and_tithi_transitions_are_composed():
     assert result.current_tithi_index==2
     assert result.current_karana_index==3
     assert result.current_karana_name=="Balava"
-    assert result.current_yoga_index==17
+    assert result.tropical_yoga_index==17
     assert result.next_tithi_boundary.to_index==3
     assert result.next_karana_boundary.to_index==4
-    assert result.next_yoga_boundary.to_index==18
+    assert result.next_tropical_yoga_boundary.to_index==18
     assert abs((result.next_karana_boundary.instant_utc-(START+timedelta(hours=14))).total_seconds())<=1
     assert abs((result.next_yoga_boundary.instant_utc-(START+timedelta(hours=22+8/21))).total_seconds())<=1
