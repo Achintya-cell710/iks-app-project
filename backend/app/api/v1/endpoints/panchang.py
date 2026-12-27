@@ -93,3 +93,58 @@ def astronomy_engine_status():
         "calculations_activated": False,
         "activation_note": "Panchang calculations remain gated until a convention profile is approved.",
     }
+
+
+@router.get("/panchang/preview", summary="Preview Panchang calculations (non-production)")
+def preview_panchang(
+    date: Date = Query(...),
+    latitude: float = Query(..., ge=-90, le=90),
+    longitude: float = Query(..., ge=-180, le=180),
+    timezone: str = Query(...),
+    at: datetime = Query(...),
+    ayanamsha_deg: float = Query(..., ge=-360, le=360),
+):
+    """Run explicitly labelled preview calculations; never represents approval."""
+    from math import isfinite
+    from app.astronomy.factory import get_astronomy_provider
+    from app.core.config import get_settings
+    from app.calculations.complete_limb_service import calculate_complete_limbs
+    from app.calculations.response_assembler import assemble_calculation_metadata
+    from app.calculations.vara import vara_at_sunrise
+    settings = get_settings()
+    if not settings.panchang_preview_enabled:
+        return error_response(404, "PREVIEW_DISABLED", "Panchang preview is disabled.")
+    if at.tzinfo is None or at.utcoffset() is None:
+        return error_response(400, "INVALID_TIMESTAMP", "Timestamp must include a UTC offset.")
+    try:
+        zone = ZoneInfo(timezone)
+    except (ZoneInfoNotFoundError, ValueError):
+        return error_response(400, "INVALID_TIME_ZONE", "A valid IANA timezone is required.")
+    if at.astimezone(zone).utcoffset() != at.utcoffset():
+        return error_response(400, "TIMESTAMP_OFFSET_MISMATCH", "Timestamp offset does not match the IANA timezone.")
+    if not isfinite(ayanamsha_deg):
+        return error_response(400, "INVALID_AYANAMSHA", "A finite explicit preview offset is required.")
+    provider = get_astronomy_provider()
+    if provider is None:
+        return error_response(503, "ASTRONOMY_PROVIDER_UNAVAILABLE", "Verified ephemeris provider is not configured.")
+    try:
+        result = calculate_complete_limbs(
+            provider, local_date=date, latitude_deg=latitude, longitude_deg=longitude,
+            timezone_name=timezone, at_utc=at,
+            ayanamsha_at=lambda _instant: ayanamsha_deg,
+        )
+        vara = vara_at_sunrise(date, timezone)
+        payload = assemble_calculation_metadata(
+            result, vara, local_date=date, timezone_name=timezone,
+            latitude_deg=latitude, longitude_deg=longitude,
+            convention_profile_id="preview-only",
+            ayanamsha_name=f"explicit-preview-offset-{ayanamsha_deg:g}-degrees",
+        )
+        payload["convention"]["status"] = "preview_only_unapproved"
+        payload["warnings"] = [
+            {"code": "PREVIEW_ONLY", "message": "Not an approved Panchang profile; do not use for religious observance or production display."},
+            {"code": "EXPLICIT_AYANAMSHA_OFFSET", "message": "The supplied constant offset is for software integration testing only; it is not a validated ayanamsha model."},
+        ]
+        return payload
+    except (ValueError, OSError, RuntimeError) as exc:
+        return error_response(503, "CALCULATION_UNAVAILABLE", "Preview calculation could not be completed.", {"reason": str(exc)})
