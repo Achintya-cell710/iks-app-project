@@ -17,7 +17,7 @@ class FixtureProvider:
 def test_preview_returns_all_limbs_and_is_explicitly_unapproved(monkeypatch):
  from app.astronomy import factory
  monkeypatch.setattr(factory,"get_astronomy_provider",lambda:FixtureProvider())
- monkeypatch.setattr("app.api.v1.endpoints.panchang.get_settings",
+ monkeypatch.setattr("app.core.config.get_settings",
   lambda:Settings(panchang_preview_enabled=True))
  client=TestClient(create_app(Settings()))
  response=client.get("/api/v1/panchang/preview",params={
@@ -37,7 +37,7 @@ def test_preview_returns_all_limbs_and_is_explicitly_unapproved(monkeypatch):
  assert len(body["warnings"])==2
 
 def test_preview_disabled_by_default(monkeypatch):
- monkeypatch.setattr("app.api.v1.endpoints.panchang.get_settings",
+ monkeypatch.setattr("app.core.config.get_settings",
   lambda:Settings(panchang_preview_enabled=False))
  response=TestClient(create_app(Settings())).get("/api/v1/panchang/preview",params={
   "date":"2027-01-01","latitude":18.52,"longitude":73.85,
