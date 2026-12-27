@@ -44,7 +44,12 @@ function validateRequest(input, preview = false) {
 }
 
 async function requestJson(url, fetchImpl) {
-  const response = await fetchImpl(url, { headers: { Accept: "application/json" } });
+  let response;
+  try {
+    response = await fetchImpl(url, { headers: { Accept: "application/json" } });
+  } catch (cause) {
+    throw new PanchangApiError(null, "NETWORK_ERROR", "Could not connect to the Panchang API.", { cause: cause?.message || "network failure" });
+  }
   let body;
   try { body = await response.json(); }
   catch { throw new PanchangApiError(response.status, "INVALID_API_RESPONSE", "The Panchang API returned invalid JSON."); }
