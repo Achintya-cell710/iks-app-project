@@ -2,9 +2,9 @@
 from datetime import date as Date, datetime, timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from fastapi import APIRouter, Query
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from app.api.v1.errors import error_response
-from app.schemas.panchang import ConventionsResponse
+from app.schemas.panchang import ConventionsResponse, PanchangResponse
 
 router = APIRouter()
 
@@ -38,7 +38,7 @@ def list_conventions() -> ConventionsResponse:
     # No profile is approved yet. Never infer or silently choose one.
     return ConventionsResponse(profiles=[])
 
-@router.get("/panchang", response_model=None, responses={
+@router.get("/panchang", response_model=PanchangResponse, responses={
     400: {"description": "Invalid request", "content": {"application/json": {"example": {"error": {"code": "INVALID_DATE", "message": "Request validation failed.", "details": {}}}}}},
     404: {"description": "Unknown convention profile"},
     409: {"description": "No approved convention profile"},
@@ -52,8 +52,15 @@ def get_panchang(
     at: datetime = Query(...),
     profile_id: str | None = Query(default=None),
 ):
-    query = PanchangQuery(date=date, latitude=latitude, longitude=longitude,
-                          timezone=timezone, at=at, profile_id=profile_id)
+    try:
+        query = PanchangQuery(date=date, latitude=latitude, longitude=longitude,
+                              timezone=timezone, at=at, profile_id=profile_id)
+    except ValidationError as exc:
+        issues = [{"field": ".".join(str(p) for p in item.get("loc", [])),
+                   "message": item.get("msg", "Invalid value")} for item in exc.errors()]
+        first = issues[0] if issues else {"field": "request", "message": "Invalid request"}
+        code = "INVALID_TIME_ZONE" if first["field"] == "timezone" else "INVALID_TIMESTAMP"
+        return error_response(400, code, "Request validation failed.", {"fields": issues})
     zone = ZoneInfo(query.timezone)
     local_offset = query.at.astimezone(zone).utcoffset()
     supplied_offset = query.at.utcoffset()
