@@ -24,4 +24,18 @@ def test_position_request_requires_utc_offset() -> None:
 
 def test_from_file_requires_preprovisioned_kernel(tmp_path) -> None:
     with pytest.raises(FileNotFoundError, match="Ephemeris file does not exist"):
-        SkyfieldAstronomyProvider.from_file(tmp_path / "de440s.bsp")
+        SkyfieldAstronomyProvider.from_file(tmp_path / "de440s.bsp", "0" * 64)
+
+
+def test_from_file_requires_trusted_sha256(tmp_path) -> None:
+    kernel = tmp_path / "de440s.bsp"
+    kernel.write_bytes(b"not a real ephemeris")
+    with pytest.raises(ValueError, match="SHA-256 checksum is required"):
+        SkyfieldAstronomyProvider.from_file(kernel, "not-a-checksum")
+
+
+def test_from_file_rejects_checksum_mismatch_before_loading(tmp_path) -> None:
+    kernel = tmp_path / "de440s.bsp"
+    kernel.write_bytes(b"not a real ephemeris")
+    with pytest.raises(ValueError, match="checksum mismatch"):
+        SkyfieldAstronomyProvider.from_file(kernel, "0" * 64)
