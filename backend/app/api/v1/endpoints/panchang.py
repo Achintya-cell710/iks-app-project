@@ -4,7 +4,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from fastapi import APIRouter, Query
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from app.api.v1.errors import error_response
-from app.schemas.panchang import ConventionsResponse, PanchangResponse
+from app.schemas.panchang import ConventionsResponse, PanchangResponse, PanchangPreviewResponse
 
 router = APIRouter()
 
@@ -95,7 +95,7 @@ def astronomy_engine_status():
     }
 
 
-@router.get("/panchang/preview", summary="Preview Panchang calculations (non-production)")
+@router.get("/panchang/preview", response_model=PanchangPreviewResponse, summary="Preview Panchang calculations (non-production)")
 def preview_panchang(
     date: Date = Query(...),
     latitude: float = Query(..., ge=-90, le=90),
