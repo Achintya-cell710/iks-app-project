@@ -77,6 +77,8 @@ def next_equal_arc_boundary(
     while right - left > tolerance:
         mid = left + (right - left) / 2
         mid_angle = float(longitude_at(mid)) % 360.0
+        if not math.isfinite(mid_angle):
+            raise ValueError("longitude must be finite")
         phase = lo_phase + forward_delta(lo_angle, mid_angle)
         if phase >= target_delta:
             right = mid
