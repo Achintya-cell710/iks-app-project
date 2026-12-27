@@ -8,6 +8,7 @@ on:
       - 'index.html'
       - 'js/**'
       - 'tests/**'
+      - 'assets/panchang-api-client.js'
       - '.github/workflows/frontend-tests.yml'
   push:
     branches:
