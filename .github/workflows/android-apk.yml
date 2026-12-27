@@ -13,6 +13,7 @@ on:
       - ".github/workflows/android-apk.yml"
   pull_request:
     branches:
+      - main
       - feature/frontend-react-owned
     paths:
       - "frontend/**"
@@ -75,8 +76,25 @@ jobs:
           cp website/manifest.json frontend/dist/manifest.json
           cp -R website/assets frontend/dist/assets
           cp -R website/data frontend/dist/data
+          cp -R website/js frontend/dist/js
           test -f frontend/dist/assets/utsav-darshan.js
+          test -f frontend/dist/assets/kaladrishti-golden-eye.svg
           test -f frontend/dist/data/utsav-maharashtra-2027.json
+          test -f frontend/dist/data/utsav-hindi-delhi-2027.json
+          test -f frontend/dist/data/utsav-kannada-bengaluru-2027.json
+          test -f frontend/dist/data/utsav-tamil-chennai-2027.json
+          test -f frontend/dist/data/utsav-telugu-hyderabad-2027.json
+          test -f frontend/dist/data/utsav-telugu-vijayawada-2027.json
+          test -f frontend/dist/data/utsav-malayalam-thiruvananthapuram-2027.json
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          for name in ("index.html", "manifest.json"):
+              src = Path("website") / name
+              dst = Path("frontend/dist") / name
+              assert hashlib.sha256(src.read_bytes()).digest() == hashlib.sha256(dst.read_bytes()).digest(), f"{name} differs from main website"
+          print("Website entry point and manifest match main byte-for-byte.")
+          PY
 
       - name: Install Capacitor 8 toolchain
         working-directory: frontend
@@ -104,6 +122,60 @@ jobs:
         working-directory: frontend
         run: npx cap add android
 
+      - name: Generate KalaDrishti launcher icon assets
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("website/assets/kaladrishti-golden-eye.svg").read_text()
+          # Reuse the approved eye artwork while making a transparent adaptive-icon foreground.
+          foreground = re.sub(r'<rect[^>]*/>', '', source, count=1)
+          Path("frontend/mobile/kaladrishti-eye-foreground.svg").write_text(foreground)
+          PY
+          mkdir -p frontend/mobile/icons
+          convert -background none frontend/mobile/kaladrishti-eye-foreground.svg -resize 432x432 frontend/mobile/icons/ic_launcher_foreground.png
+          convert website/assets/kaladrishti-golden-eye.svg -resize 192x192 frontend/mobile/icons/ic_launcher.png
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          root = Path("frontend/android/app/src/main/res")
+          legacy = {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}
+          foreground = {"mdpi":108,"hdpi":162,"xhdpi":216,"xxhdpi":324,"xxxhdpi":432}
+          for density,size in legacy.items():
+              folder = root / f"mipmap-{density}"
+              folder.mkdir(parents=True,exist_ok=True)
+              # ImageMagick is used below to create correctly sized density assets.
+          PY
+          for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
+            set -- $spec
+            mkdir -p "frontend/android/app/src/main/res/mipmap-$1"
+            convert frontend/mobile/icons/ic_launcher.png -resize "$2x$2" "frontend/android/app/src/main/res/mipmap-$1/ic_launcher.png"
+            convert frontend/mobile/icons/ic_launcher.png -resize "$2x$2" "frontend/android/app/src/main/res/mipmap-$1/ic_launcher_round.png"
+          done
+          for spec in "mdpi 108" "hdpi 162" "xhdpi 216" "xxhdpi 324" "xxxhdpi 432"; do
+            set -- $spec
+            convert frontend/mobile/icons/ic_launcher_foreground.png -resize "$2x$2" "frontend/android/app/src/main/res/mipmap-$1/ic_launcher_foreground.png"
+          done
+          mkdir -p frontend/android/app/src/main/res/mipmap-anydpi-v26 frontend/android/app/src/main/res/values
+          cat > frontend/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background" />
+              <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+          </adaptive-icon>
+          EOF
+          cat > frontend/android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background" />
+              <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+          </adaptive-icon>
+          EOF
+          cat > frontend/android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
+          <resources><color name="ic_launcher_background">#080B1B</color></resources>
+          EOF
+
+
       - name: Declare Android location permissions
         run: |
           python - <<'PY'
@@ -127,6 +199,27 @@ jobs:
       - name: Assemble debug APK
         working-directory: frontend/android
         run: ./gradlew --no-daemon assembleDebug
+
+      - name: Verify APK contains the current website baseline and KalaDrishti icon
+        working-directory: frontend/android
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          unzip -l "$APK" > /tmp/apk-files.txt
+          grep -q 'assets/public/index.html' /tmp/apk-files.txt
+          grep -q 'assets/public/manifest.json' /tmp/apk-files.txt
+          grep -q 'assets/public/assets/utsav-darshan.js' /tmp/apk-files.txt
+          grep -q 'assets/public/assets/kaladrishti-golden-eye.svg' /tmp/apk-files.txt
+          grep -q 'assets/public/data/utsav-maharashtra-2027.json' /tmp/apk-files.txt
+          grep -q 'assets/public/data/utsav-hindi-delhi-2027.json' /tmp/apk-files.txt
+          grep -q 'assets/public/data/utsav-kannada-bengaluru-2027.json' /tmp/apk-files.txt
+          grep -q 'assets/public/data/utsav-tamil-chennai-2027.json' /tmp/apk-files.txt
+          grep -q 'assets/public/data/utsav-telugu-hyderabad-2027.json' /tmp/apk-files.txt
+          grep -q 'assets/public/data/utsav-telugu-vijayawada-2027.json' /tmp/apk-files.txt
+          grep -q 'assets/public/data/utsav-malayalam-thiruvananthapuram-2027.json' /tmp/apk-files.txt
+          grep -q 'res/mipmap-hdpi/ic_launcher.png' /tmp/apk-files.txt
+          grep -q 'res/mipmap-hdpi/ic_launcher_foreground.png' /tmp/apk-files.txt
+          echo "APK contains website shell, all regional calendar packs, golden-eye artwork, and launcher icon resources."
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v6
