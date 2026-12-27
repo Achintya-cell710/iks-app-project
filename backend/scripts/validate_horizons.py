@@ -12,22 +12,40 @@ TARGETS = {"sun": "10", "moon": "301"}
 DEFAULT_EPOCHS = ("2026-12-13T00:00:00Z", "2027-03-20T12:00:00Z", "2027-06-21T12:00:00Z", "2027-09-22T12:00:00Z", "2027-12-21T12:00:00Z")
 
 def parse_horizons_result(payload: dict) -> tuple[float, float]:
+    """Parse quantity-31 values by named CSV columns, never positional guesses."""
+    import csv
     if payload.get("error"):
         raise RuntimeError(f"Horizons API error: {payload['error']}")
-    match = re.search(r"\$\$SOE\s*(.*?)\s*\$\$EOE", payload.get("result", ""), re.S)
+    result = payload.get("result", "")
+    match = re.search(r"\\$\\$SOE\\s*(.*?)\\s*\\$\\$EOE", result, re.S)
     if not match:
         raise RuntimeError("Horizons response did not contain an ephemeris data block")
-    rows = [line.strip() for line in match.group(1).splitlines() if line.strip()]
+    header_text = result[:match.start()]
+    header_lines = [line for line in header_text.splitlines() if line.strip()]
+    header = next((line for line in reversed(header_lines)
+                   if "ObsEcLon" in line and "ObsEcLat" in line), None)
+    if header is None:
+        raise RuntimeError("Horizons response is missing named ObsEcLon/ObsEcLat CSV columns")
+    columns = [value.strip() for value in next(csv.reader([header]))]
+    try:
+        lon_index = next(i for i, value in enumerate(columns) if "ObsEcLon" in value)
+        lat_index = next(i for i, value in enumerate(columns) if "ObsEcLat" in value)
+    except StopIteration as exc:
+        raise RuntimeError("Horizons CSV header does not identify ecliptic longitude and latitude") from exc
+    rows = [line for line in match.group(1).splitlines() if line.strip()]
     if not rows:
         raise RuntimeError("Horizons response contained no ephemeris rows")
-    fields = [part.strip() for part in rows[0].split(",")]
-    numeric = []
-    for field in fields[1:]:
-        try: numeric.append(float(field))
-        except ValueError: continue
-    if len(numeric) < 2 or not all(math.isfinite(v) for v in numeric[:2]):
-        raise RuntimeError(f"Could not parse Horizons longitude/latitude row: {rows[0]}")
-    return numeric[0] % 360.0, numeric[1]
+    values = next(csv.reader([rows[0]]))
+    if max(lon_index, lat_index) >= len(values):
+        raise RuntimeError("Horizons CSV row does not match its header")
+    try:
+        longitude = float(values[lon_index].strip())
+        latitude = float(values[lat_index].strip())
+    except ValueError as exc:
+        raise RuntimeError("Horizons CSV ecliptic coordinates are not numeric") from exc
+    if not math.isfinite(longitude) or not math.isfinite(latitude):
+        raise RuntimeError("Horizons CSV ecliptic coordinates are not finite")
+    return longitude % 360.0, latitude
 
 def horizons_position(target: str, instant: datetime) -> tuple[float, float]:
     stop = instant + timedelta(minutes=1)
