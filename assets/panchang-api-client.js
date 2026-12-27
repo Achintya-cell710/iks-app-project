@@ -17,7 +17,7 @@ export class PanchangApiError extends Error {
 
 function validateRequest(input, preview = false) {
   if (!input || typeof input !== "object") throw new TypeError("Panchang request must be an object");
-  const { date, latitude, longitude, timezone, at } = input;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) ||
   if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(date)) ||
       Number.isNaN(Date.parse(date + "T00:00:00Z")) ||
       new Date(date + "T00:00:00Z").toISOString().slice(0, 10) !== date) {
