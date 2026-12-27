@@ -39,7 +39,8 @@ def test_preview_returns_503_without_provider(monkeypatch):
 
 def test_preview_rejects_out_of_range_coordinates(monkeypatch):
  r=preview_client(monkeypatch,FixtureProvider()).get(BASE+"/preview",params={**VALID,"latitude":91})
- assert r.status_code==422
+ assert r.status_code==400
+ assert r.json()["error"]["code"]=="INVALID_LATITUDE"
 
 def test_production_endpoint_remains_closed_even_with_preview_enabled(monkeypatch):
  monkeypatch.setattr("app.core.config.get_settings",lambda:Settings(panchang_preview_enabled=True))
