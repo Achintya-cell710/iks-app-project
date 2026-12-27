@@ -12,6 +12,7 @@ on:
   push:
     branches:
       - feature/ui-current-udaya-panchang
+      - test/panchang-api-client-module
     paths:
       - 'index.html'
       - 'js/**'
