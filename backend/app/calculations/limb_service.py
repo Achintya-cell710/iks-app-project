@@ -21,11 +21,11 @@ class ExtendedLimbCalculation:
     udaya_tithi_index: int
     sunset_tithi_index: int
     next_sunrise_tithi_index: int
-    current_yoga_index: int
+    tropical_yoga_index: int
     current_karana_index: int
     current_karana_name: str
     next_tithi_boundary: TithiBoundary
-    next_yoga_boundary: AngularBoundary
+    next_tropical_yoga_boundary: AngularBoundary
     next_karana_boundary: AngularBoundary
     sunrise_utc: datetime
     sunset_utc: datetime
@@ -57,8 +57,8 @@ def calculate_extended_limbs(provider: AstronomyProvider, *, local_date: date,
         udaya_tithi_index=day.udaya_tithi_index,
         sunset_tithi_index=day.sunset_tithi_index,
         next_sunrise_tithi_index=day.next_sunrise_tithi_index,
-        current_yoga_index=current_yoga,current_karana_index=current_karana,
+        tropical_yoga_index=current_yoga,current_karana_index=current_karana,
         current_karana_name=karana_name_from_index(current_karana),
-        next_tithi_boundary=tithi_boundary,next_yoga_boundary=yoga_boundary,
+        next_tithi_boundary=tithi_boundary,next_tropical_yoga_boundary=yoga_boundary,
         next_karana_boundary=karana_boundary,sunrise_utc=solar.sunrise_utc,
         sunset_utc=solar.sunset_utc,next_sunrise_utc=solar.next_sunrise_utc)
