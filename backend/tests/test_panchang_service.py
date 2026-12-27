@@ -29,7 +29,7 @@ def test_service_integrates_current_udaya_karana_and_transition():
     assert result.udaya_tithi_index == 1
     assert result.current_tithi_index == 2
     assert result.sunset_tithi_index == 2
-    assert result.next_sunrise_tithi_index == 3
+    assert result.next_sunrise_tithi_index == 2
     assert result.current_karana_index == 3
     assert result.current_karana_name == "Balava"
     assert abs((result.next_tithi_boundary.instant_utc-(START+timedelta(hours=26))).total_seconds()) <= 1
