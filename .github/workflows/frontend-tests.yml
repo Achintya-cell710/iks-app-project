@@ -38,3 +38,5 @@ jobs:
           node-version: '22'
       - name: Run frontend tests
         run: node --test tests/panchang-api.test.js tests/panchang-api-client.test.mjs
+
+# Client tests are also triggered by isolated module changes.
