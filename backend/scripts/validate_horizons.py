@@ -20,10 +20,8 @@ def parse_horizons_result(payload: dict) -> tuple[float, float]:
     match = re.search(r"\\$\\$SOE\\s*(.*?)\\s*\\$\\$EOE", result, re.S)
     if not match:
         raise RuntimeError("Horizons response did not contain an ephemeris data block")
-    header_text = result[:match.start()]
-    header_lines = [line for line in header_text.splitlines() if line.strip()]
-    header = next((line for line in reversed(header_lines)
-                   if "ObsEcLon" in line and "ObsEcLat" in line), None)
+    header_lines = [line for line in result[:match.start()].splitlines() if line.strip()]
+    header = next((line for line in reversed(header_lines) if "ObsEcLon" in line and "ObsEcLat" in line), None)
     if header is None:
         raise RuntimeError("Horizons response is missing named ObsEcLon/ObsEcLat CSV columns")
     columns = [value.strip() for value in next(csv.reader([header]))]
@@ -39,8 +37,7 @@ def parse_horizons_result(payload: dict) -> tuple[float, float]:
     if max(lon_index, lat_index) >= len(values):
         raise RuntimeError("Horizons CSV row does not match its header")
     try:
-        longitude = float(values[lon_index].strip())
-        latitude = float(values[lat_index].strip())
+        longitude, latitude = float(values[lon_index].strip()), float(values[lat_index].strip())
     except ValueError as exc:
         raise RuntimeError("Horizons CSV ecliptic coordinates are not numeric") from exc
     if not math.isfinite(longitude) or not math.isfinite(latitude):
