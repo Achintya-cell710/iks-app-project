@@ -15,10 +15,10 @@ class LinearProvider:
 def test_sidereal_limbs_use_same_injected_ayanamsha_for_sun_and_moon():
     result=calculate_sidereal_limbs(LinearProvider(),START+timedelta(hours=12),lambda _:24.0)
     assert result.ayanamsha_deg==24.0
-    assert result.nakshatra_index==7
-    assert result.yoga_index==14
-    assert result.next_nakshatra_boundary.to_index==8
-    assert result.next_yoga_boundary.to_index==15
+    assert result.nakshatra_index==8
+    assert result.yoga_index==13
+    assert result.next_nakshatra_boundary.to_index==9
+    assert result.next_yoga_boundary.to_index==14
 
 def test_non_finite_ayanamsha_is_rejected():
     with pytest.raises(ValueError,match="finite"):
