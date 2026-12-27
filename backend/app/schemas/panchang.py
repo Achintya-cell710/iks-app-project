@@ -86,3 +86,53 @@ class ConventionProfile(BaseModel):
 class ConventionsResponse(BaseModel):
     contract_version: Literal["v1"] = "v1"
     profiles: list[ConventionProfile] = Field(default_factory=list)
+
+
+class PreviewLocation(BaseModel):
+    latitude: float
+    longitude: float
+
+class PreviewConvention(BaseModel):
+    profile_id: str
+    ayanamsha: str
+    status: Literal["preview_only_unapproved"]
+
+class PreviewSolarEvents(BaseModel):
+    sunrise: str
+    sunset: str
+    next_sunrise: str
+
+class PreviewCurrentLimbs(BaseModel):
+    tithi_index: int = Field(ge=1, le=30)
+    karana_index: int = Field(ge=1, le=60)
+    karana_name: str
+    nakshatra_index: int = Field(ge=1, le=27)
+    yoga_index: int = Field(ge=1, le=27)
+    vara_index: int = Field(ge=1, le=7)
+    vara_name: str
+
+class PreviewUdaya(BaseModel):
+    tithi_index: int = Field(ge=1, le=30)
+
+class PreviewTransition(BaseModel):
+    limb: Literal["tithi", "nakshatra", "yoga", "karana"]
+    from_index: int = Field(ge=1)
+    to_index: int = Field(ge=1)
+    at: str
+
+class PreviewWarning(BaseModel):
+    code: str
+    message: str
+
+class PanchangPreviewResponse(BaseModel):
+    """Non-production calculation preview; never an approved Panchang result."""
+    contract_version: Literal["v1"] = "v1"
+    date: Date
+    timezone: str
+    location: PreviewLocation
+    convention: PreviewConvention
+    solar_events: PreviewSolarEvents
+    current: PreviewCurrentLimbs
+    udaya: PreviewUdaya
+    transitions: list[PreviewTransition]
+    warnings: list[PreviewWarning]
