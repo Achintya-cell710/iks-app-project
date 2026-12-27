@@ -20,8 +20,7 @@ function validateRequest(input, preview = false) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) ||
   if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(date)) ||
       Number.isNaN(Date.parse(date + "T00:00:00Z")) ||
-      new Date(date + "T00:00:00Z").toISOString().slice(0, 10) !== date) {
-    throw new TypeError("date must be a real calendar date in YYYY-MM-DD format");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) ||
   }
   if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) throw new TypeError("latitude must be between -90 and 90");
   if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) throw new TypeError("longitude must be between -180 and 180");
