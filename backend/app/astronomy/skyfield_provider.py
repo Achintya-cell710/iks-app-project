@@ -4,6 +4,8 @@ The adapter never downloads ephemeris data. Provision and verify the .bsp file
 outside the application process, then pass its local path to from_file().
 """
 from datetime import date, datetime, time, timedelta, timezone
+import hashlib
+import hmac
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -35,16 +37,38 @@ class SkyfieldAstronomyProvider:
         self._sun = ephemeris["sun"]
         self._moon = ephemeris["moon"]
 
+    @staticmethod
+    def sha256_file(path: Path) -> str:
+        """Return the SHA-256 digest of a local ephemeris file."""
+        digest = hashlib.sha256()
+        with path.open("rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+
     @classmethod
-    def from_file(cls, ephemeris_path: str | Path):
-        """Load an already-downloaded local BSP file; never access the network."""
-        from skyfield.api import load, load_file
+    def from_file(cls, ephemeris_path: str | Path, expected_sha256: str):
+        """Load a pre-provisioned BSP only after a caller-supplied digest matches.
+
+        The expected digest must come from an independently authenticated
+        manifest/configuration. This method never downloads data or chooses
+        a checksum on the caller's behalf.
+        """
+        import re
 
         path = Path(ephemeris_path).expanduser()
         if path.name.lower() != "de440s.bsp":
             raise ValueError("The planning adapter requires the explicitly named de440s.bsp kernel.")
         if not path.is_file():
             raise FileNotFoundError(f"Ephemeris file does not exist: {path}")
+        if not isinstance(expected_sha256, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", expected_sha256):
+            raise ValueError("A trusted 64-character SHA-256 checksum is required.")
+        actual_sha256 = cls.sha256_file(path)
+        if not hmac.compare_digest(actual_sha256.lower(), expected_sha256.lower()):
+            raise ValueError("DE440s SHA-256 checksum mismatch; refusing to load ephemeris.")
+
+        from skyfield.api import load, load_file
+
         ephemeris = load_file(str(path))
         timescale = load.timescale(builtin=True)
         return cls(ephemeris, timescale)
