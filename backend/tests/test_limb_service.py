@@ -24,4 +24,4 @@ def test_yoga_karana_and_tithi_transitions_are_composed():
     assert result.next_karana_boundary.to_index==4
     assert result.next_tropical_yoga_boundary.to_index==18
     assert abs((result.next_karana_boundary.instant_utc-(START+timedelta(hours=14))).total_seconds())<=1
-    assert abs((result.next_yoga_boundary.instant_utc-(START+timedelta(hours=22+8/21))).total_seconds())<=1
+    assert abs((result.next_tropical_yoga_boundary.instant_utc-(START+timedelta(hours=22+8/21))).total_seconds())<=1
