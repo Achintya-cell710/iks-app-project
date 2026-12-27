@@ -8,6 +8,7 @@ on:
       - 'index.html'
       - 'js/**'
       - 'tests/**'
+      - 'assets/panchang-api-client.js'
       - '.github/workflows/frontend-tests.yml'
   push:
     branches:
@@ -34,4 +35,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run frontend tests
-        run: node --test tests/panchang-api.test.js
+        run: node --test tests/panchang-api.test.js tests/panchang-api-client.test.mjs
