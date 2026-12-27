@@ -77,3 +77,19 @@ def get_panchang(
     return error_response(409, "CONVENTION_NOT_APPROVED",
         "No Panchang convention profile is approved for calculation. No values were generated.",
         {"available_profiles": []})
+
+
+@router.get("/panchang/engine-status", summary="Report astronomy engine readiness")
+def astronomy_engine_status():
+    """Expose safe readiness diagnostics; never expose local paths or checksums."""
+    from app.astronomy.factory import astronomy_provider_status
+    status = astronomy_provider_status()
+    return {
+        "provider_enabled": status.enabled,
+        "provider_available": status.available,
+        "provider": status.provider,
+        "ephemeris": status.ephemeris,
+        "reason": status.reason,
+        "calculations_activated": False,
+        "activation_note": "Panchang calculations remain gated until a convention profile is approved.",
+    }
