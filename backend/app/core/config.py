@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     astronomy_ephemeris_path: str | None = None
     astronomy_ephemeris_sha256: str | None = None
     astronomy_provider_enabled: bool = False
+    panchang_preview_enabled: bool = False
 
     model_config = SettingsConfigDict(
         env_file=".env",
