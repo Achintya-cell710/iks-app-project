@@ -22,8 +22,23 @@ function validateRequest(input, preview = false) {
   if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) throw new TypeError("latitude must be between -90 and 90");
   if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) throw new TypeError("longitude must be between -180 and 180");
   if (typeof timezone !== "string" || !timezone.trim()) throw new TypeError("timezone must be an IANA timezone name");
+  try { new Intl.DateTimeFormat("en", { timeZone: timezone }); }
+  catch { throw new TypeError("timezone must be a valid IANA timezone name"); }
   if (typeof at !== "string" || !/(Z|[+-]\d{2}:\d{2})$/.test(at) || Number.isNaN(Date.parse(at))) {
     throw new TypeError("at must be an ISO-8601 timestamp with an explicit UTC offset");
+  }
+  const instant = new Date(at);
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: timezone, timeZoneName: "longOffset", hour: "2-digit"
+  }).formatToParts(instant);
+  const zoneOffset = parts.find(part => part.type === "timeZoneName")?.value;
+  if (zoneOffset && zoneOffset !== "GMT" && zoneOffset !== "GMT" + at.slice(-6)) {
+    const supplied = at.slice(-6);
+    const normalized = zoneOffset.replace("GMT", "");
+    const expected = normalized === "" ? "+00:00" : normalized;
+    if (expected !== supplied) throw new TypeError("at offset must match the supplied IANA timezone");
+  } else if (zoneOffset === "GMT" && at.slice(-6) !== "+00:00" && at.slice(-6) !== "-00:00") {
+    throw new TypeError("at offset must match the supplied IANA timezone");
   }
   if (preview && !Number.isFinite(input.ayanamsha_deg)) throw new TypeError("preview requires an explicit finite ayanamsha_deg");
 }
