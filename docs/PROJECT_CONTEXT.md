@@ -33,7 +33,7 @@ The app's central idea is to explore Indian astronomy and the Indian calendrical
 These are working role suggestions, not immutable assignments:
 
 1. **Backend / technical lead:** Python API, data model, calculation engine, integration and architecture.
-2. **Frontend developer:** React or React Native application.
+2. **Frontend developer:** HTML/CSS/JavaScript application, responsive behaviour, browser integration and Capacitor Android packaging.
 3. **UI/UX and visualisation:** Figma, interface design, charts/visualisations, frontend support.
 4. **IKS research and documentation:** Panchang concepts, nakshatras, historical astronomers, references and project report.
 
@@ -168,27 +168,27 @@ Keep a clear distinction between historical Indian astronomical models and moder
 - Add tests for calculation functions and API behaviour.
 - Do not merge into `main` until the team has reviewed and tested the branch.
 
-## 7. Suggested next milestones
+## 7. Remaining milestones
 
-1. Agree and document the Panchang calculation conventions and trusted validation reference cases with the team (including ayanamsha, sidereal coordinate frame, ephemeris, location/time-zone handling, sunrise convention and regional variation).
-2. Review and implement the traditional Karana name sequence as a separate mapping with unit tests.
-3. Select an ephemeris library, review its licence and accuracy/coverage, then implement solar/lunar positions.
-4. Validate calculated longitudes and Panchang boundaries against approved reference cases.
-5. Build a sunrise-aware daily Panchang service with explicit location/time-zone conventions.
-6. Add API schemas/routes and integration tests.
-7. Agree and version the API contract with the frontend teammate.
+1. Complete independent validation of the astronomy provider and secure, documented DE440s provisioning/checksum for the deployment environment.
+2. Obtain explicit decisions for ayanamsha/sidereal convention, sunrise definition, Hora duration and regional observance assumptions.
+3. Complete the missing 2027 IMD/PAC station references and independent Kalnirnay row-by-row verification.
+4. Keep the production Panchang route fail-closed until the above decisions and validation evidence are accepted.
+5. Integrate the isolated frontend API client only after the production convention profile and API response semantics are approved.
+6. Run end-to-end browser and physical-device checks, including 60/90/120/144Hz performance, reduced-motion behaviour, location permissions and regional calendar selection.
+7. Reconcile Render deployment branches/configuration with the approved main baseline only after release readiness is established.
 
 ## Visual design reference
 
-The project lead supplied an HTML prototype named `kaladrishti.html` as the desired visual direction. The reference is mobile-first and uses a deep cosmic indigo background, saffron/gold/cyan accents, glass-like cards, Devanagari branding, and four main tabs: Today, Sky, Calendar and Learn. The detailed design handoff and prototype limitations are documented in [`design/REFERENCE_DESIGN.md`](../design/REFERENCE_DESIGN.md).
+The project lead supplied `kaladrishti.html` as the original visual direction. Its design language and prototype limitations are documented in [`design/REFERENCE_DESIGN.md`](../design/REFERENCE_DESIGN.md). The approved KalaDrishti UI is now implemented on `main`; preserve its screens, navigation, logo, welcome animation and visual system. Do not restart visual exploration or replace the current frontend architecture without an explicit project decision.
 
-Member 3 (UI/UX) is authorised to begin visual exploration and wireframes from this reference. This does not approve final screens or production content. The HTML prototype's approximate astronomical values, location chip and educational claims are not production-ready; use Member 4's reviewed research and the approved backend/API contract for final content and behaviour. Frontend implementation remains gated on approved UI/UX and API handoff.
+The prototype's approximate astronomical values and fixed city list are not authoritative. Use reviewed IKS research and the approved backend/API contract for final Panchang content and behaviour. Responsive browser and physical-device verification remains a separate quality task.
 
 ## Cross-workstream coordination and quality gates
 
 All backend, UI/UX, frontend and integration work must follow [docs/DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md). The current branch-by-branch progress and accepted/pending checkpoints are tracked in [docs/WORKSTREAM_STATUS.md](WORKSTREAM_STATUS.md).
 
-The rule is to stop at an incomplete gate. A change being committed is not the same as being locally tested, and a test passing is not the same as user/team acceptance. Do not start dependent implementation until required code, design, contract or test evidence has been supplied and the user explicitly confirms the gate is accepted.
+Proceed autonomously within the project lead's explicitly delegated scope: routine implementation, testing, debugging and low-risk fixes should not require repeated check-ins. A change being committed is not the same as being tested, and a passing test is not the same as domain or release approval. Hard gates remain mandatory for scientific convention choices, authoritative Panchang output, unresolved ritual/observance rules, and production release/deployment.
 
 Separate ChatGPT conversations are not automatically joined. Each new workstream conversation must read the shared project context, workflow and status tracker, inspect the latest repository state, identify its workstream and branch, and hand off changes/evidence through GitHub. The repository documents and commits/PRs provide continuity between conversations.
 
