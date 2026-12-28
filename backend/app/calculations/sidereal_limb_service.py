@@ -5,7 +5,7 @@ approved-at-deployment sidereal offset provider. The API remains gated
 until the project approves a named convention profile.
 """
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import math
 from typing import Callable
 
@@ -36,6 +36,8 @@ def calculate_sidereal_limbs(
     """Calculate sidereal limbs with an explicitly injected ayanamsha model."""
     if at_utc.tzinfo is None or at_utc.utcoffset() is None:
         raise ValueError("at_utc must be timezone-aware")
+    start = at_utc.astimezone(timezone.utc)
+
     def sidereal_positions(instant: datetime) -> tuple[float, float, float]:
         positions = provider.apparent_geocentric_ecliptic_longitudes(instant)
         offset = float(ayanamsha_at(instant))
@@ -46,16 +48,16 @@ def calculate_sidereal_limbs(
             normalize_degrees(positions.moon_longitude_deg - offset),
             offset % 360.0,
         )
-    sun, moon, offset = sidereal_positions(at_utc)
+    sun, moon, offset = sidereal_positions(start)
     nak = nakshatra_index(moon)
     yoga = yoga_index(sun, moon)
     next_nak = next_equal_arc_boundary(
         lambda instant: sidereal_positions(instant)[1],
-        at_utc, segment_count=27, scan_step=scan_step, tolerance=tolerance,
+        start, segment_count=27, scan_step=scan_step, tolerance=tolerance,
     )
     next_yoga = next_equal_arc_boundary(
         lambda instant: sum(sidereal_positions(instant)[:2]) % 360.0,
-        at_utc, segment_count=27, scan_step=scan_step, tolerance=tolerance,
+        start, segment_count=27, scan_step=scan_step, tolerance=tolerance,
     )
     return SiderealLimbCalculation(
         nakshatra_index=nak,
