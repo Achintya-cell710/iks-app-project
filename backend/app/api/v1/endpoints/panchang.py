@@ -109,6 +109,7 @@ def preview_panchang(
     from app.astronomy.factory import get_astronomy_provider
     from app.core.config import get_settings
     from app.calculations.complete_limb_service import calculate_complete_limbs
+    from app.calculations.sunrise_tithi import SunriseDayIntervalError
     from app.calculations.response_assembler import assemble_calculation_metadata
     from app.calculations.vara import vara_at_sunrise
     settings = get_settings()
@@ -146,5 +147,9 @@ def preview_panchang(
             {"code": "EXPLICIT_AYANAMSHA_OFFSET", "message": "The supplied constant offset is for software integration testing only; it is not a validated ayanamsha model."},
         ]
         return payload
+    except SunriseDayIntervalError as exc:
+        return error_response(400, "TIMESTAMP_OUTSIDE_PANCHANG_DAY",
+            "The requested timestamp must fall between sunrise on the requested date and the following sunrise.",
+            {"sunrise_utc": exc.sunrise_utc.isoformat(), "next_sunrise_utc": exc.next_sunrise_utc.isoformat()})
     except (ValueError, OSError, RuntimeError) as exc:
         return error_response(503, "CALCULATION_UNAVAILABLE", "Preview calculation could not be completed.", {"reason": str(exc)})

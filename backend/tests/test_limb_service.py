@@ -25,3 +25,23 @@ def test_yoga_karana_and_tithi_transitions_are_composed():
     assert result.next_tropical_yoga_boundary.to_index==18
     assert abs((result.next_karana_boundary.instant_utc-(START+timedelta(hours=14))).total_seconds())<=1
     assert abs((result.next_tropical_yoga_boundary.instant_utc-(START+timedelta(hours=22+8/21))).total_seconds())<=1
+
+
+def test_rejects_instant_before_requested_sunrise():
+    import pytest
+    with pytest.raises(ValueError, match="half-open interval"):
+        calculate_extended_limbs(LinearProvider(), local_date=date(2027,1,1),
+            latitude_deg=18.52, longitude_deg=73.85, timezone_name="Asia/Kolkata",
+            at_utc=START-timedelta(seconds=1))
+
+
+def test_accepts_sunrise_and_rejects_next_sunrise_boundary():
+    import pytest
+    at_sunrise = calculate_extended_limbs(LinearProvider(), local_date=date(2027,1,1),
+        latitude_deg=18.52, longitude_deg=73.85, timezone_name="Asia/Kolkata",
+        at_utc=START)
+    assert at_sunrise.current_tithi_index == 1
+    with pytest.raises(ValueError, match="half-open interval"):
+        calculate_extended_limbs(LinearProvider(), local_date=date(2027,1,1),
+            latitude_deg=18.52, longitude_deg=73.85, timezone_name="Asia/Kolkata",
+            at_utc=START+timedelta(days=1))
