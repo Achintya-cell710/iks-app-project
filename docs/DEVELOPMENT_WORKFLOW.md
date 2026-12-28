@@ -10,9 +10,11 @@ We will work deliberately, not rush from one feature to the next. Each stage has
 
 1. Its required artifact/code has been added to the correct repository branch.
 2. The specified checks have actually been run and their results are available.
-3. The user has reviewed the result and explicitly confirmed that the stage is accepted.
+3. The user has reviewed the result and explicitly confirmed that the stage is accepted, or has explicitly delegated autonomous execution for that defined engineering scope.
 
-**If any requirement is missing, stop at that gate.** Explain exactly what is missing, give only the next useful action, and wait for the user's confirmation or test output. Do not silently assume success, skip the gate, or start dependent implementation.
+**Delegated autonomy:** when the project lead explicitly asks the assistant to proceed end-to-end without routine check-ins, the assistant may implement, test, debug, open/merge focused PRs and maintain project documentation within that scope. This does not authorize choosing unresolved scientific/ritual conventions, claiming authoritative Panchang output, or performing production release/deployment before those hard gates are accepted.
+
+**If any requirement is missing, stop at that gate.** Explain exactly what is missing. Routine engineering work may continue under explicit delegation; domain decisions and production release still require the appropriate project approval.
 
 A file existing on GitHub is not proof that it works locally. A command being suggested is not proof that it was run. Clearly distinguish:
 - **Added:** committed to a branch.
@@ -61,7 +63,7 @@ Do not push unfinished work to `main`. Do not merge or overwrite another workstr
 
 **Required:** repository access, working feature branch, documented local setup, dependencies installed and baseline checks run.
 
-**Current project state (2026-12-28):** `main` is the definitive baseline. Frontend CI passed 25 Node tests, Android APK workflow run #129 passed packaging and APK verification, and backend CI passed 120 tests on the latest backend error-path suite. Use the current `docs/WORKSTREAM_STATUS.md` for the full evidence and open blockers.
+**Current project state (2026-12-28):** `main` is the definitive baseline. Frontend CI run #91 passed 31 Node tests; Android APK run #131 built the current main website and PR #101 run #132 passed explicit packaged asset verification; backend CI passed 120 tests on the latest backend error-path suite. Use `docs/WORKSTREAM_STATUS.md` for full evidence and open blockers.
 
 **Stop condition:** never describe code as locally tested unless it was run in a local environment. Use current CI evidence for repository verification, and record the exact commit/run that passed.
 
@@ -133,7 +135,7 @@ Implement one complete feature at a time, preferably Daily Panchang:
 
 Implement only approved screens and consume the agreed API contract. Keep view components, API client and presentation data concerns separated. Include loading, error, empty and success states.
 
-**Current status:** the website baseline is implemented on `main`; frontend CI passed 25 Node tests and Android APK workflow run #129 passed packaging and resource verification. The API client remains intentionally unconnected until the production calculation conventions are approved.
+**Current status:** the website baseline is implemented on `main`; frontend CI passed 31 Node tests, Android APK run #131 built the main website, and PR #101 run #132 explicitly verified the packaged frame-pacer and full-logo assets. The API client remains intentionally unconnected until production calculation conventions are approved.
 
 **Acceptance evidence:** frontend builds/runs locally, lint/tests pass where configured, screens match the approved design, and API calls use the agreed schema.
 
@@ -160,7 +162,7 @@ Required: reviewed pull requests, no secrets committed, setup instructions teste
 
 **Current status:** not release-ready. GitHub Pages and the Android debug APK build passed, but scientific conventions, independent Panchang reference validation, deployment alignment and physical-device testing remain open.
 
-Do not deploy, merge to `main`, or call the MVP release-ready until this gate is accepted.
+Do not perform a production release/deployment or call the MVP release-ready until this gate is accepted. Merges to `main` may proceed under explicit delegated engineering authority after focused tests pass; that does not waive scientific, domain or release gates.
 
 ## 5. Handoff checklist for every workstream
 
@@ -181,12 +183,12 @@ The receiving workstream must inspect the actual repository files and commit sta
 Paste this at the start of each new backend, frontend or UI/UX conversation:
 
 > You are working on the IKS App Project. First read:
-> - https://github.com/Achintya-cell710/iks-app-project/blob/feature/backend-setup/docs/PROJECT_CONTEXT.md
-> - https://github.com/Achintya-cell710/iks-app-project/blob/feature/backend-setup/docs/DEVELOPMENT_WORKFLOW.md
-> - https://github.com/Achintya-cell710/iks-app-project/blob/feature/backend-setup/docs/WORKSTREAM_STATUS.md
+> - https://github.com/Achintya-cell710/iks-app-project/blob/main/docs/PROJECT_CONTEXT.md
+> - https://github.com/Achintya-cell710/iks-app-project/blob/main/docs/DEVELOPMENT_WORKFLOW.md
+> - https://github.com/Achintya-cell710/iks-app-project/blob/main/docs/WORKSTREAM_STATUS.md
 >
-> Identify this conversation's workstream (backend, frontend, UI/UX or integration). Inspect the latest repository state and the relevant feature branch before suggesting or making changes. Follow the stage gates exactly. Do not skip ahead. If an upstream artifact, code change, test result or user approval is missing, stop at that gate, explain the missing requirement and wait for confirmation. Never claim a test passed unless its result has actually been observed. Update the shared status and handoff documents when a gate changes.
+> Identify this conversation's workstream (backend, frontend, UI/UX or integration). Inspect the latest repository state and the relevant feature branch before suggesting or making changes. Follow the stage gates exactly. Do not skip ahead. If an upstream artifact, code change or test result is missing, stop at that gate and explain the missing requirement. Routine engineering can proceed under explicit delegation; unresolved scientific conventions and production release still require project-lead approval. Never claim a test passed unless its result has actually been observed. Update the shared status and handoff documents when a gate changes.
 
-## 7. User approval is the release signal
+## 7. User approval is the domain and release signal
 
-Assistant recommendations, generated files, CI status or a teammate's statement do not replace the user's explicit gate confirmation. Ask the user to share the relevant code, test output, design or API result when it is needed. Only then mark the gate accepted and continue.
+Assistant recommendations, generated files, CI status or a teammate's statement do not replace project-lead approval for scientific conventions, authoritative Panchang output, ritual/observance rules or production release. Explicitly delegated engineering authority may cover routine implementation, tests, debugging, focused PR merges and documentation, but never silently supplies those domain decisions.

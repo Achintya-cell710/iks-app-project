@@ -7,14 +7,21 @@
 
 ## Current verified snapshot — 2026-12-28
 
-- `main` is the definitive baseline. The current website, logo, welcome animation, location flow and Utsav regional-calendar module are implemented there.
-- The 120Hz starfield pacing fix is merged in PR #96. The regression suite covers 60, 120, 144, 165 and 240Hz frame cadences; actual device profiling remains outstanding.
-- Frontend CI run #83 passed 25 Node tests on the current main push. Android APK workflow run #129 passed assembly and packaged-resource verification; the artifact is `kaladrishti-debug-apk-r2`.
-- Backend CI run #132 passed 120 tests on the latest backend error-path suite. The API contract and calculation services are implemented, but the production Panchang endpoint remains fail-closed.
+- `main` is the definitive baseline; current baseline commit is `4b16fe49692a28da0cc37a2df05cb1da6a52184c`.
+- The approved KalaDrishti website, logo, welcome animation, location flow and Utsav regional-calendar module are implemented on `main`.
+- PR #96 added the 120Hz elapsed-time frame pacer; PR #98 extended regression coverage to 60/90/120/144/165/240Hz; PR #100 reduced mobile glass blur and interaction repaint cost. Actual physical-device profiling remains outstanding.
+- Frontend CI run #91 passed **31 Node tests** (0 failures), including 8 frame-pacer tests and app-shell asset/script checks.
+- Android APK workflow run #131 built the current main website successfully. PR #101 run #132 passed explicit extraction checks for `assets/frame-pacer.js` and `assets/kaladrishti-full-logo.svg` from the APK. Main push run #133 also passed, including explicit packaged frame-pacer/full-logo extraction checks and artifact upload. Artifact name: `kaladrishti-debug-apk-r2`.
+- GitHub Pages deployment run #128 succeeded after the latest main update.
+- Backend CI for PR #90 passed **120 tests** (0 failures; one non-fatal Starlette/httpx deprecation warning). The v1 API contract and calculation services are implemented, but the production Panchang endpoint remains fail-closed.
 - `assets/panchang-api-client.js` is deliberately not imported by `index.html`. Do not connect it to production UI until the scientific conventions and independent reference-validation gates are approved.
+- The stale registration for a nonexistent `sw.js` was removed. No service worker/offline cache is currently shipped.
+- The curated city list is prototype coverage, not nationwide coverage. Manual coordinates do not currently carry an IANA timezone/country and fall back to the device timezone unless one is supplied; this is only safe for India coordinates on an IST device, not a global guarantee. The frontend NOAA-style solar-time approximation is not authoritative Panchang data.
 - Skyfield + JPL DE440s is the documented technical candidate, not a complete convention approval. Ayanamsha, sunrise definition and Hora duration remain unresolved.
-- Render's Panchang API service currently tracks `feature/current-panchang-api-refresh` with automatic deploy disabled. The Utsav preview service tracks `feature/utsav-darshan-maharashtra`. These deployment branches have not been changed as part of the 2026-12-28 performance pass.
-- Gate 1 research was accepted on 2026-12-13. Remaining research includes 2027 IMD solar references, independent Kalnirnay transcription review and Acharya/regional review of observance interpretation.
+- Official IMD's Indian Astronomical Ephemeris page links the 2027 download and describes Part III as sunrise/sunset and moonrise/moonset tables; it specifies J2000.5 reference epoch and terrestrial-time argument. The PAC station-wise SMRS index still lists coverage only through 31 December 2026. Inspect exact IAE 2027 city coverage; do not treat this as proof of 2027+ station-wise local data availability.
+- Render's Panchang API service tracks `feature/current-panchang-api-refresh` with auto-deploy disabled; its branch is diverged from main (95 commits ahead, 161 behind). The Utsav preview service tracks `feature/utsav-darshan-maharashtra`, which is 123 commits behind main with no unique commits. Neither Render service was changed; do not switch/rebase the API branch blindly.
+- Gate 1 research was accepted on 2026-12-13. Remaining research includes 2027 station-specific solar references, independent Kalnirnay transcription review and Acharya/regional review of observance interpretation.
+
 
 ## 1. Project overview
 
