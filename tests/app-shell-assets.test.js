@@ -39,11 +39,11 @@ test("inline application scripts parse successfully", () => {
 });
 
 test("selection feedback uses an in-control pulse instead of a pointer focus box", () => {
-  assert.match(html, /:focus:not\\(:focus-visible\\)\\{outline:none!important\\}/);
-  assert.match(html, /\\.kd-selection-wave\\{[^}]*animation:kd-selection-wave/);
-  assert.match(html, /@keyframes kd-selection-wave/);
-  assert.match(html, /prefers-reduced-motion:reduce\\)\\{\\.kd-selection-wave/);
-  assert.match(html, /installSelectionFeedback/);
-  assert.match(html, /addEventListener\\('pointerdown'/);
-  assert.match(html, /addEventListener\\('keydown'/);
+  assert.ok(html.includes('button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none!important}'));
+  assert.ok(html.includes('animation:kd-selection-wave 480ms'));
+  assert.ok(html.includes('@keyframes kd-selection-wave'));
+  assert.ok(html.includes('@media(prefers-reduced-motion:reduce){.kd-selection-wave'));
+  assert.ok(html.includes('installSelectionFeedback'));
+  assert.ok(html.includes("addEventListener('pointerdown'"));
+  assert.ok(html.includes("addEventListener('keydown'"));
 });
