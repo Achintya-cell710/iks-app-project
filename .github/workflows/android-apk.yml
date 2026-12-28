@@ -78,6 +78,8 @@ jobs:
           cp -R website/data frontend/dist/data
           cp -R website/js frontend/dist/js
           test -f frontend/dist/assets/utsav-darshan.js
+          test -f frontend/dist/assets/frame-pacer.js
+          test -f frontend/dist/assets/kaladrishti-full-logo.svg
           test -f frontend/dist/assets/kaladrishti-golden-eye.svg
           test -f frontend/dist/data/utsav-maharashtra-2027.json
           test -f frontend/dist/data/utsav-hindi-delhi-2027.json
@@ -206,6 +208,8 @@ jobs:
           verify_asset assets/public/index.html
           verify_asset assets/public/manifest.json
           verify_asset assets/public/assets/utsav-darshan.js
+          verify_asset assets/public/assets/frame-pacer.js
+          verify_asset assets/public/assets/kaladrishti-full-logo.svg
           verify_asset assets/public/assets/kaladrishti-golden-eye.svg
           verify_asset assets/public/data/utsav-maharashtra-2027.json
           verify_asset assets/public/data/utsav-hindi-delhi-2027.json
