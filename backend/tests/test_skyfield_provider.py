@@ -39,3 +39,22 @@ def test_from_file_rejects_checksum_mismatch_before_loading(tmp_path) -> None:
     kernel.write_bytes(b"not a real ephemeris")
     with pytest.raises(ValueError, match="checksum mismatch"):
         SkyfieldAstronomyProvider.from_file(kernel, "0" * 64)
+
+
+def test_unexpected_position_calculation_error_is_not_misreported_as_coverage() -> None:
+    from types import SimpleNamespace
+
+    provider = object.__new__(SkyfieldAstronomyProvider)
+    provider._timescale = SimpleNamespace(from_datetime=lambda _instant: object())
+
+    def fail_at(_time):
+        raise RuntimeError("unexpected provider defect")
+
+    provider._earth = SimpleNamespace(at=fail_at)
+    provider._sun = object()
+    provider._moon = object()
+
+    with pytest.raises(RuntimeError, match="unexpected provider defect"):
+        provider.apparent_geocentric_ecliptic_longitudes(
+            datetime(2026, 12, 18, 6, 0, tzinfo=timezone.utc)
+        )
