@@ -47,3 +47,15 @@ test("selection feedback uses an in-control pulse instead of a pointer focus box
   assert.ok(html.includes("addEventListener('pointerdown'"));
   assert.ok(html.includes("addEventListener('keydown'"));
 });
+
+
+test("tablet city search keeps the search view in normal flow and refreshes results on viewport/input changes", () => {
+  assert.ok(html.includes(".sheet.search-open{height:auto;max-height:calc(var(--vvh,100dvh) - 16px);min-height:0;overflow-y:auto}"));
+  assert.ok(html.includes(".sheet.search-open #v-search:not([hidden]){display:block;height:auto;min-height:0;overflow:visible}"));
+  assert.ok(html.includes("max-height:min(220px,calc(var(--vvh,100dvh) - 190px))"));
+  assert.ok(html.includes(".sw.keyboard-open{top:var(--vvtop,0px);bottom:auto;height:var(--vvh,100dvh)"));
+  assert.ok(html.includes("addEventListener('search',e=>rs(e.target.value))"));
+  assert.ok(html.includes("addEventListener('keyup',e=>{if(e.key==='Backspace'||e.key==='Delete'||e.key.length===1)rs(e.target.value)}"));
+  assert.ok(html.includes("visualViewport.addEventListener('resize',()=>{if(!SW.hidden"));
+  assert.ok(html.includes("requestAnimationFrame(()=>{syncSheetViewport();rs(q.value)})"));
+});
