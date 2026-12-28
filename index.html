@@ -404,6 +404,13 @@ main{padding:34px clamp(28px,4vw,48px) 24px}
 button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 @media(max-width:767px){.nav{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.nav button,.mm button,.cell,.utsav-item,.utsav-filters button,.seg button,.chip,.btn{transition:none!important}.nav button:active,.mm button:active,.cell:active,.utsav-item:active,.utsav-filters button:active,.seg button:active,.chip:active,.btn:active{transform:none}}
+/* Selection feedback: replace the browser's pointer-focus rectangle with an in-control pulse. */
+button,a,[role="button"],input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible){outline:none!important}
+.kd-selection-wave{position:absolute;left:var(--kd-wave-x,50%);top:var(--kd-wave-y,50%);width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;pointer-events:none;z-index:2;background:radial-gradient(circle,rgba(255,201,60,.58) 0%,rgba(179,136,255,.34) 42%,rgba(179,136,255,0) 74%);animation:kd-selection-wave 480ms cubic-bezier(.16,.72,.24,1) both}
+@keyframes kd-selection-wave{0%{opacity:0;transform:scale(.18)}18%{opacity:.9}100%{opacity:0;transform:scale(4.8)}}
+@media(prefers-reduced-motion:reduce){.kd-selection-wave{display:none!important}}
+
 
 /* Lower the cost of glass surfaces on touch and compact devices. */
 @media (max-width:767px), (pointer:coarse){
@@ -1197,6 +1204,38 @@ $('#locb').onclick=()=>show(saved&&saved.name||$('#loct').textContent!=='Set loc
 function intro(){if(introDone)return;introDone=true;if(!(saved&&saved.name))show('intro')}
 today();cal();lab();
 setInterval(()=>{now=new Date();today();cal();},60000);
+// Soft in-control selection pulse; pointer focus stays clean while keyboard focus remains visible.
+(function installSelectionFeedback(){
+  const interactive='button,a,[role="button"],.term-link,[data-nak]';
+  const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  function pulse(target,x,y){
+    if(!target||target.matches(':disabled,[aria-disabled="true"]')||(reduceMotion&&reduceMotion.matches))return;
+    const rect=target.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    if(getComputedStyle(target).position==='static')target.style.position='relative';
+    const old=target.querySelector(':scope > .kd-selection-wave');
+    if(old)old.remove();
+    const wave=document.createElement('span');
+    wave.className='kd-selection-wave';
+    wave.setAttribute('aria-hidden','true');
+    wave.style.setProperty('--kd-wave-x',Math.max(0,Math.min(rect.width,x-rect.left))+'px');
+    wave.style.setProperty('--kd-wave-y',Math.max(0,Math.min(rect.height,y-rect.top))+'px');
+    target.appendChild(wave);
+    wave.addEventListener('animationend',()=>wave.remove(),{once:true});
+  }
+  document.addEventListener('pointerdown',event=>{
+    if(event.button!==0||event.isPrimary===false)return;
+    const target=event.target.closest(interactive);
+    if(target)pulse(target,event.clientX,event.clientY);
+  },{passive:true});
+  document.addEventListener('keydown',event=>{
+    if(event.repeat||(event.key!=='Enter'&&event.key!==' '))return;
+    const target=event.target.closest(interactive);
+    if(!target||target.tagName==='A'&&event.key===' ')return;
+    const rect=target.getBoundingClientRect();
+    pulse(target,rect.left+rect.width/2,rect.top+rect.height/2);
+  });
+})();
 // No service worker is shipped yet; avoid registering a missing sw.js resource.
 </script>
 <script src="assets/utsav-darshan.js?v=20261226-touch-polish"></script>
