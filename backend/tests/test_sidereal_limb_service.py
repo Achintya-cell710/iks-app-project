@@ -27,3 +27,16 @@ def test_non_finite_ayanamsha_is_rejected():
 def test_naive_instant_is_rejected():
     with pytest.raises(ValueError,match="timezone-aware"):
         calculate_sidereal_limbs(LinearProvider(),datetime(2027,1,1),lambda _:24.0)
+
+
+def test_non_utc_instant_is_normalized_before_provider_calls():
+    local = START.astimezone(timezone(timedelta(hours=5, minutes=30)))
+
+    class UtcOnlyProvider:
+        def apparent_geocentric_ecliptic_longitudes(self, instant_utc):
+            assert instant_utc.utcoffset() == timedelta(0)
+            return LinearProvider().apparent_geocentric_ecliptic_longitudes(instant_utc)
+
+    result = calculate_sidereal_limbs(UtcOnlyProvider(), local, lambda _: 24.0)
+    assert result.ayanamsha_deg == 24.0
+    assert result.nakshatra_index == 8
