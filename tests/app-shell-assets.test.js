@@ -14,21 +14,21 @@ test("all local HTML src and href assets exist", () => {
     .filter((value) => !/^(?:[a-z]+:|#|\/|data:)/i.test(value));
   for (const reference of references) {
     const localPath = decodeURIComponent(reference.split(/[?#]/, 1)[0]);
-    assert.ok(fs.existsSync(path.join(root, localPath)), \`Missing local asset: \${reference}\`);
+    assert.ok(fs.existsSync(path.join(root, localPath)), "Missing local asset: " + reference);
   }
 });
 
 test("every declared manifest icon exists", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   for (const icon of manifest.icons || []) {
-    assert.ok(fs.existsSync(path.join(root, icon.src)), \`Missing manifest icon: \${icon.src}\`);
+    assert.ok(fs.existsSync(path.join(root, icon.src)), "Missing manifest icon: " + icon.src);
   }
 });
 
 test("every registered service worker points to an existing file", () => {
   const registrations = [...html.matchAll(/serviceWorker\.register\(["']([^"']+)["']/g)];
   for (const registration of registrations) {
-    assert.ok(fs.existsSync(path.join(root, registration[1])), \`Missing service worker: \${registration[1]}\`);
+    assert.ok(fs.existsSync(path.join(root, registration[1])), "Missing service worker: " + registration[1]);
   }
 });
 
