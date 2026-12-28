@@ -15,7 +15,7 @@
 |---|---|---|
 | Frontend and approved UI | Implemented on `main` | Single-page KalaDrishti website with the approved visual baseline, welcome sequence, location selection, calendar, astronomy/learning screens and regional Utsav module. Do not replace the design without a project decision. |
 | 120Hz performance | Implemented and merged | PR #96 adds a 120Hz elapsed-time frame pacer, live reduced-motion handling and refresh-rate regression tests. CI passed on the final PR revision. Device-level profiling on physical 60/90/120/144Hz hardware is still outstanding. |
-| Frontend CI | Passing | Main push workflow run #129 passed **25 Node tests**, including 6 frame-pacer tests. The workflow now runs on pushes to `main`. |
+| Frontend CI | Passing | Main push workflow run #83 passed **25 Node tests**, including 6 frame-pacer tests. The workflow now runs on pushes to `main`. |
 | Android packaging | Passing | Android APK workflow run #129 passed all build and APK verification steps. The APK contains the current main website baseline, regional datasets and approved launcher resources. Artifact: `kaladrishti-debug-apk-r2`. |
 | Backend API and calculation layers | Implemented behind gates | Versioned v1 contract, calculation services, response assembly, preview endpoint, validation and fail-closed production route are present on `main`. Backend CI passed **120 tests** on the latest backend error-path suite (PR #90). |
 | Frontend/API integration | Intentionally isolated | `assets/panchang-api-client.js` is hardened and tested but is not imported by `index.html`. Do not connect it to production UI until convention and validation gates are accepted. |
@@ -58,10 +58,10 @@
 ## Verification record — 2026-12-28
 
 - PR #96 merged into `main`; frontend test workflow passed on the final PR revision.
-- Main frontend test workflow run #129: **25 passed, 0 failed**.
+- Main frontend test workflow run #83: **25 passed, 0 failed**.
 - Main Android APK workflow run #129: **success**, including APK assembly, packaged asset verification, launcher resource verification and artifact upload.
 - GitHub Pages build and deployment after the main update: **success**.
-- Backend API test workflow for PR #90: **120 passed, 1 non-fatal Starlette/httpx deprecation warning**.
+- Backend API test workflow run #132 for PR #90: **120 passed, 1 non-fatal Starlette/httpx deprecation warning**.
 - Panchang API client remains isolated; no production API activation or Render deployment was performed.
 - PR #91 was closed as superseded by merged PR #92.
 
