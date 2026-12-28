@@ -7,7 +7,7 @@
 ## Overall status
 
 **Current baseline:** `main`  
-**Baseline commit:** `3233e19da5afe9df7bda81ebb327c3d9eda102c5`  
+**Baseline commit:** `547ede02014c7effcac7da233e5220010019ddf6`  
 **Latest performance changes:** PRs [#96](https://github.com/Achintya-cell710/iks-app-project/pull/96), [#98](https://github.com/Achintya-cell710/iks-app-project/pull/98), [#100](https://github.com/Achintya-cell710/iks-app-project/pull/100) and [#103](https://github.com/Achintya-cell710/iks-app-project/pull/103), all merged.  
 **Release posture:** the website and Android debug package build successfully, but authoritative Panchang production output remains blocked on scientific convention approval and independent reference validation.
 
@@ -17,7 +17,7 @@
 | 120Hz performance | Implemented and merged | PR #96 adds a 120Hz elapsed-time frame pacer; PR #98 expands the matrix to 60/90/120/144/165/240Hz; PR #100 reduces mobile glass blur and interaction repaint work. CI passed. Device-level profiling on physical hardware is still outstanding. |
 | Frontend CI | Passing | Main push workflow run #93 passed **32 Node tests**, including frame-pacer, API-client and app-shell/selection-feedback regression checks. The workflow now runs on pushes to `main`. |
 | Android packaging | Passing | Android APK workflow run #131 built the current main website baseline successfully. PR #101 Android run #132 passed the strengthened APK checks, explicitly extracting `assets/frame-pacer.js` and `assets/kaladrishti-full-logo.svg` from the APK. Artifact: `kaladrishti-debug-apk-r2`. Main push run #134 also passed, including the explicit packaged website/icon verification checks. |
-| Backend API and calculation layers | Implemented behind gates | Versioned v1 contract, calculation services, response assembly, preview endpoint, validation and fail-closed production route are present on `main`. Backend CI passed **120 tests** on the latest backend error-path suite (PR #90). |
+| Backend API and calculation layers | Implemented behind gates | Versioned v1 contract, calculation services, response assembly, preview endpoint, validation and fail-closed production route are present on `main`. Backend CI passed **122 tests** on the latest backend error-path suite (PR #90). |
 | Frontend/API integration | Intentionally isolated | `assets/panchang-api-client.js` is hardened and tested but is not imported by `index.html`. Do not connect it to production UI until convention and validation gates are accepted. |
 | Astronomy conventions | Pending approval | Skyfield + JPL DE440s is documented as a technical candidate. Ayanamsha and sunrise definition remain unapproved; preview output is explicitly non-authoritative. |
 | IKS research and references | Partially complete | Gate 1 research handoff was approved on 2026-12-13. IMD 2027 solar references, Kalnirnay transcription verification, Purnima interpretation review and Hora duration decision remain open. The official IAE 2027 download is linked from IMD; PAC station-wise SMRS coverage still ends 31-Dec-2026. |
@@ -50,7 +50,7 @@
 | Sunrise definition | Pending | Approved horizon/refraction/location convention and independent station/date comparisons. |
 | Hora duration | Pending project decision | Choose and document the duration model before treating Hora times as authoritative. |
 | Maharashtra solar references | In progress, PRs #27/#28 | Official IAE 2027 download is linked and Part III covers sunrise/sunset tables, but the PAC station-wise SMRS index currently lists only 15-Dec-2025 through 31-Dec-2026. Inspect IAE 2027 city coverage and obtain/verify 2027+ station-specific references, provenance, reuse terms and tolerances. |
-| Kalnirnay 2027 reference | In progress, PR #29 | January 1–9 first transcription batch exists; second-person verification pending; no rows are production-verified. |
+| Kalnirnay 2027 reference | In progress, PR #29 | January 1–9 first transcription batch exists; second-person verification pending; no rows are production-verified. The research branch's structural validator now has automated tests; PR #29 remains draft. |
 | Purnima interpretation | Draft PR #26 | Acharya/regional review and concrete examples before any automated observance recommendation. |
 | Production API activation | Blocked | All convention decisions, independent reference validation, deployment configuration and explicit release acceptance. |
 
@@ -63,13 +63,13 @@
 5. Keep the API client isolated until the project has approved conventions and reference-validation evidence.
 6. Resolve the Render deployment drift only after reviewing service-specific branch history: the Utsav preview branch is 123 commits behind main with no unique commits; the Panchang API branch is diverged (95 commits ahead and 161 behind) and must not be switched/rebased blindly.
 
-## Verification record — 2026-12-28 (refreshed after PR #103)
+## Verification record — 2026-12-28 (refreshed after PR #106)
 
-- PRs #96, #98, #99, #100, #101 and #103 merged into `main`; PR #97 refreshed project documentation. PR #103 removes the pointer focus box while preserving keyboard focus and adds reduced-motion-aware animated selection feedback.
+- PRs #96, #98, #99, #100, #101, #103, #104, #105 and #106 merged into `main`. PR #103 removes the pointer focus box while preserving keyboard focus and adds reduced-motion-aware animated selection feedback. PR #104 refreshed project context; PR #105 preserves unexpected provider exceptions; PR #106 uses strict named-column Horizons CSV parsing.
 - Main frontend test workflow run #93: **32 passed, 0 failed**.
 - Main Android APK workflow run #134: **success**, including website/icon verification and artifact upload.
-- GitHub Pages build and deployment after PR #103 (run #130): **success**.
-- Backend API test workflow for PR #90: **120 passed, 1 non-fatal Starlette/httpx deprecation warning**.
+- GitHub Pages build and deployment after PR #106 (run #52335150529): **success**.
+- Backend API test workflow for PR #106: **122 passed, 1 non-fatal Starlette/httpx deprecation warning**. PR #105 added a regression test for unexpected astronomy-provider failures; PR #106 unified strict named-column JPL Horizons parsing.
 - App-shell integrity tests confirm all local HTML/manifest assets exist. The stale registration for nonexistent `sw.js` was removed; no service worker/offline cache is shipped. Panchang API client remains isolated; no production API activation or Render deployment was performed.
 - PR #91 was closed as superseded by merged PR #92.
 
