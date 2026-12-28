@@ -23,6 +23,13 @@
 | IKS research and references | Partially complete | Gate 1 research handoff was approved on 2026-12-13. IMD 2027 solar references, Kalnirnay transcription verification, Purnima interpretation review and Hora duration decision remain open. The official IAE 2027 download is linked from IMD; PAC station-wise SMRS coverage still ends 31-Dec-2026. |
 | Deployment alignment | Needs reconciliation | GitHub Pages deployment after PR #101 succeeded (workflow run #128). Render's Panchang API service still tracks `feature/current-panchang-api-refresh` with auto-deploy disabled; that branch is diverged from main (95 ahead, 161 behind). Utsav preview tracks `feature/utsav-darshan-maharashtra` (123 behind main, no unique commits). Neither Render service was changed by this pass. |
 
+## Known implementation limitations
+
+- No service worker or offline cache is shipped. The invalid registration for missing `sw.js` was removed rather than leaving a silent 404.
+- The city picker remains a curated prototype list, not nationwide place coverage.
+- Manual coordinates are saved without an IANA timezone/country. The current frontend falls back to the device timezone unless the location record carries one; this is suitable for India coordinates on an IST device but must be resolved before claiming globally correct coordinate-based solar/Hora times.
+- The frontend solar-time approximation is not a substitute for the approved astronomy provider or an authoritative Panchang result.
+
 ## Confirmed project decisions and hard constraints
 
 - `main` is the definitive development baseline. Make future changes on focused feature branches and merge only after tests pass.
