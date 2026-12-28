@@ -86,3 +86,14 @@ The local smoke tests and two-date USNO comparison recorded in that branch are p
 - IMD Rashtriya Panchang preface: https://packolkata.imd.gov.in/panchang/en/preface
 - IMD Rashtriya Panchang explanation: https://packolkata.imd.gov.in/panchang/en/explanation
 - Swiss Ephemeris licensing: https://www.astro.com/swisseph/swephinfo_p.htm
+
+
+## Official IMD reference availability — checked 28 December 2026
+
+The current official Positional Astronomy Centre pages expose two distinct reference products that should not be conflated:
+
+1. **Indian Astronomical Ephemeris 2027:** the IMD IAE page links an `IAE2027.zip` download and describes Part III as sunrise, sunset, moonrise and moonset tables. The page states that the standard reference-system epoch is J2000.5 and the ephemeris argument is terrestrial time. The download archive itself has not yet been inspected in this work session, so exact city coverage, table precision and the usable 2027 station list remain unverified.
+2. **Rashtriya Panchang, Saka 1948 / 2026–27:** the official PAC digital edition is available in 14 languages, including Marathi. Its preface describes daily sunrise, sunset, moonrise, moonset, Tithi, Nakshatra, Yoga and Karana information. The daily overview also publishes Lagna and local-midday values for Chennai, Delhi, Kolkata and Mumbai. It is a valuable official comparison source, but its metropolitan-city list does not establish Pune-specific solar timings.
+3. **PAC station-wise SMRS tables:** the separate station index currently states coverage from 15 December 2025 through 31 December 2026 and lists Pune and several Maharashtra stations. It does not establish 2027+ station-wise coverage.
+
+Consequently, the official 2026–27 Rashtriya Panchang can be used as an independent cross-check for the published convention and for its named metro locations, subject to reading the detailed methodology. It must not be relabelled as a Pune-specific dataset or treated as approval of KalaDrishti's selected regional observance rules. The 2027 IAE download must be inspected before claiming its city/date coverage. Preserve the distinction between an annual ephemeris, a national Panchang publication, and the PAC station-wise local solar tables.
