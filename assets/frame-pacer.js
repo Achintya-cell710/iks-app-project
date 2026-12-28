@@ -23,9 +23,13 @@
         }
         const delta = Math.max(0, Math.min(timestamp - previous, 1000));
         previous = timestamp;
+        if (delta >= interval) {
+          accumulated = 0;
+          return true;
+        }
         accumulated += delta;
         if (accumulated + 1e-6 < interval) return false;
-        accumulated %= interval;
+        accumulated = Math.max(0, accumulated - interval);
         return true;
       },
       reset() {
