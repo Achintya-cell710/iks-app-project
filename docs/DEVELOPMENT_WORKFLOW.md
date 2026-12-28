@@ -59,7 +59,7 @@ Do not push unfinished work to `main`. Do not merge or overwrite another workstr
 
 ### Gate 0 — Repository and environment readiness
 
-**Required:** correct private repository access, working feature branch, documented local setup, dependencies installed and baseline checks run.
+**Required:** repository access, working feature branch, documented local setup, dependencies installed and baseline checks run.
 
 **Current project state (2026-12-28):** `main` is the definitive baseline. Frontend CI passed 25 Node tests, Android APK workflow run #129 passed packaging and APK verification, and backend CI passed 120 tests on the latest backend error-path suite. Use the current `docs/WORKSTREAM_STATUS.md` for the full evidence and open blockers.
 
