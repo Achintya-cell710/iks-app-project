@@ -890,14 +890,15 @@ const splashTimer=setTimeout(go,reducedMotion?900:2600);
   let W=0,H=0,S=[],raf=0,visible=!document.hidden;
   const framePacer=window.KDFramePacer.create(120);
   const motionQuery=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
-  const motionOff=!!(motionQuery&&motionQuery.matches);
-  const smallScreen=window.matchMedia&&window.matchMedia('(max-width: 480px)').matches;
+  let motionOff=!!(motionQuery&&motionQuery.matches);
+  const smallScreenQuery=window.matchMedia&&window.matchMedia('(max-width: 480px)');
   function drawStars(t){
     x.clearRect(0,0,W,H);
     for(const q of S){x.globalAlpha=.2+.48*Math.abs(Math.sin(t/1200*q.s+q.p));x.fillStyle=q.r>.95?'#FFC93C':'#CFE8FF';x.beginPath();x.arc(q.x,q.y,q.r,0,6.3);x.fill()}
     x.globalAlpha=1;
   }
   function rs(){
+    const smallScreen=!!(smallScreenQuery&&smallScreenQuery.matches);
     const dpr=Math.min(window.devicePixelRatio||1,smallScreen?1:1.25);
     W=innerWidth;H=innerHeight;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
     c.style.width=W+'px';c.style.height=H+'px';x.setTransform(dpr,0,0,dpr,0,0);
@@ -916,7 +917,11 @@ const splashTimer=setTimeout(go,reducedMotion?900:2600);
   function stop(){if(raf){cancelAnimationFrame(raf);raf=0}framePacer.reset()}
   rs();addEventListener('resize',rs,{passive:true});
   document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(visible)start();else stop()});
-  if(motionQuery&&motionQuery.addEventListener)motionQuery.addEventListener('change',e=>{if(e.matches){stop();x.clearRect(0,0,W,H)}else start()});
+  if(motionQuery&&motionQuery.addEventListener)motionQuery.addEventListener('change',e=>{
+    motionOff=e.matches;
+    if(motionOff){stop();x.clearRect(0,0,W,H)}
+    else{rs();start()}
+  });
   start();
 })();
 
