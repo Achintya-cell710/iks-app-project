@@ -91,6 +91,7 @@ class SkyfieldAstronomyProvider:
         self, instant_utc: datetime
     ) -> GeocentricApparentEclipticLongitudes:
         self._require_utc_datetime(instant_utc)
+        from skyfield.errors import EphemerisRangeError
         from skyfield.framelib import ecliptic_frame
 
         try:
@@ -100,9 +101,9 @@ class SkyfieldAstronomyProvider:
             moon_apparent = earth_at.observe(self._moon).apparent()
             _, sun_longitude, _ = sun_apparent.frame_latlon(ecliptic_frame)
             _, moon_longitude, _ = moon_apparent.frame_latlon(ecliptic_frame)
-        except Exception as exc:
+        except EphemerisRangeError as exc:
             raise UnsupportedEphemerisDateError(
-                "The loaded ephemeris could not calculate the requested instant."
+                "The requested instant is outside the loaded ephemeris coverage."
             ) from exc
 
         return GeocentricApparentEclipticLongitudes(
@@ -152,6 +153,7 @@ class SkyfieldAstronomyProvider:
             raise ValueError("timezone_name must be a valid IANA timezone") from exc
 
         from skyfield.api import wgs84
+        from skyfield.errors import EphemerisRangeError
 
         observer = self._earth + wgs84.latlon(
             latitude_degrees=latitude_deg,
@@ -169,9 +171,9 @@ class SkyfieldAstronomyProvider:
             )
         except SolarEventUnavailableError:
             raise
-        except Exception as exc:
+        except EphemerisRangeError as exc:
             raise UnsupportedEphemerisDateError(
-                "The loaded ephemeris could not calculate solar events for the requested date."
+                "The requested date is outside the loaded ephemeris coverage."
             ) from exc
 
         if not sunrise < sunset < next_sunrise:
