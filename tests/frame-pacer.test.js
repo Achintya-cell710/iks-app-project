@@ -22,8 +22,16 @@ test("does not invent frames on a 60 Hz display", () => {
   assert.equal(countFrames(60), 60);
 });
 
+test("renders at the display limit on a 90 Hz device", () => {
+  assert.equal(countFrames(90), 90);
+});
+
 test("paces 144 Hz displays near 120 updates per second", () => {
   assert.equal(countFrames(144), 120);
+});
+
+test("paces 165 Hz displays near 120 updates per second", () => {
+  assert.equal(countFrames(165), 120);
 });
 
 test("paces 240 Hz displays near 120 updates per second", () => {
