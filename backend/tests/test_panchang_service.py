@@ -39,3 +39,10 @@ def test_service_rejects_naive_instant():
         PanchangCalculationService(LinearFixtureProvider()).calculate_tithi(
             local_date=date(2027,1,1),latitude_deg=18.52,longitude_deg=73.85,
             timezone_name="Asia/Kolkata",at_utc=datetime(2027,1,1))
+
+
+def test_service_rejects_instant_outside_sunrise_day():
+    with pytest.raises(ValueError, match="half-open interval"):
+        PanchangCalculationService(LinearFixtureProvider()).calculate_tithi(
+            local_date=date(2027,1,1),latitude_deg=18.52,longitude_deg=73.85,
+            timezone_name="Asia/Kolkata",at_utc=START-timedelta(seconds=1))
