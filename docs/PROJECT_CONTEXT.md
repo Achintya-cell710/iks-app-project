@@ -2,15 +2,27 @@
 
 > **Purpose:** This file is the durable project handoff for contributors and future AI-assisted work. Read it before proposing changes so new conversations do not restart from assumptions or contradict earlier decisions.
 >
-> **Last updated:** 2026-12-09
+> **Last updated:** 2026-12-28
+
+
+## Current verified snapshot — 2026-12-28
+
+- `main` is the definitive baseline. The current website, logo, welcome animation, location flow and Utsav regional-calendar module are implemented there.
+- The 120Hz starfield pacing fix is merged in PR #96. The regression suite covers 60, 120, 144, 165 and 240Hz frame cadences; actual device profiling remains outstanding.
+- Frontend CI passed 25 Node tests on the current main push. Android APK workflow run #129 passed assembly and packaged-resource verification; the artifact is `kaladrishti-debug-apk-r2`.
+- Backend CI passed 120 tests on the latest backend error-path suite. The API contract and calculation services are implemented, but the production Panchang endpoint remains fail-closed.
+- `assets/panchang-api-client.js` is deliberately not imported by `index.html`. Do not connect it to production UI until the scientific conventions and independent reference-validation gates are approved.
+- Skyfield + JPL DE440s is the documented technical candidate, not a complete convention approval. Ayanamsha, sunrise definition and Hora duration remain unresolved.
+- Render's Panchang API service currently tracks `feature/current-panchang-api-refresh` with automatic deploy disabled. The Utsav preview service tracks `feature/utsav-darshan-maharashtra`. These deployment branches have not been changed as part of the 2026-12-28 performance pass.
+- Gate 1 research was accepted on 2026-12-13. Remaining research includes 2027 IMD solar references, independent Kalnirnay transcription review and Acharya/regional review of observance interpretation.
 
 ## 1. Project overview
 
 - **Repository:** [Achintya-cell710/iks-app-project](https://github.com/Achintya-cell710/iks-app-project)
-- **Current working branch:** `feature/backend-setup`
+- **Current baseline branch:** `main` (develop on focused feature branches; do not use `main` for unfinished work).
 - **Default branch:** `main`
-- **Visibility:** Private
-- **Project name:** The repository is currently named `iks-app-project`. `Kaladrishti` was discussed as a possible app name, but it has not been confirmed as final.
+- **Visibility:** Public
+- **Project name / app branding:** The repository remains `iks-app-project`; the app UI and approved golden-eye branding use **KalaDrishti**.
 - **Project type:** First-year college Indian Knowledge System (IKS) team project.
 - **Team size:** Four people.
 
@@ -84,7 +96,7 @@ The backend scaffold has been committed to `feature/backend-setup`. It contains:
 - `backend/.env.example`: example local configuration.
 - `backend/README.md`: local setup instructions.
 
-### Verified local status (Windows PowerShell)
+### Historical local status (Windows PowerShell; initial scaffold)
 
 The developer successfully:
 
@@ -143,7 +155,7 @@ Keep a clear distinction between historical Indian astronomical models and moder
 ## 6. Repository and collaboration conventions
 
 - Keep `main` stable; do development on feature branches.
-- Current backend branch: `feature/backend-setup`.
+- Current baseline branch: `main`; use focused `feature/*`, `fix/*`, `perf/*` or `docs/*` branches for development.
 - Use small, descriptive commits.
 - Do not commit `.env`, credentials, API keys, local databases containing real user data, or virtual-environment folders.
 - Keep `.env.example` updated when configuration variables change.
@@ -178,7 +190,7 @@ Separate ChatGPT conversations are not automatically joined. Each new workstream
 
 When starting a new ChatGPT conversation about this project:
 
-1. Link this file: [docs/PROJECT_CONTEXT.md](https://github.com/Achintya-cell710/iks-app-project/blob/feature/backend-setup/docs/PROJECT_CONTEXT.md).
+1. Link this file: [docs/PROJECT_CONTEXT.md](https://github.com/Achintya-cell710/iks-app-project/blob/main/docs/PROJECT_CONTEXT.md).
 2. Ask the assistant to read it first and continue from the current repository state.
 3. State the specific task and the branch being used if it has changed.
 4. Ask the assistant to inspect the current repository before proposing edits.
