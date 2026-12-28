@@ -23,7 +23,7 @@ The photographed table header states that the Panchang follows the **North India
 - The photographs are not a verified city-specific sunrise/sunset dataset.
 
 ## Current status
-The 12 monthly source-photo slots have been indexed in `data/kalnirnay-2027-reference.json`. The monthly rows remain intentionally empty pending careful manual transcription and review. OCR can assist discovery but is not accepted as verified source data. No production code, API response, or live calendar has been changed.
+The 12 monthly source-photo slots have been indexed in `data/kalnirnay-2027-reference.json`. January 1–9 currently contain a first-pass transcription; all nine rows are explicitly marked as awaiting second-person review. The remaining January rows and all rows for February–December are pending transcription. No row is independently verified. OCR can assist discovery but is not accepted as verified source data. No production code, API response, or live calendar has been changed.
 
 ## Acceptance criteria
 - All 12 months represented.
