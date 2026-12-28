@@ -9,8 +9,8 @@
 
 - `main` is the definitive baseline. The current website, logo, welcome animation, location flow and Utsav regional-calendar module are implemented there.
 - The 120Hz starfield pacing fix is merged in PR #96. The regression suite covers 60, 120, 144, 165 and 240Hz frame cadences; actual device profiling remains outstanding.
-- Frontend CI passed 25 Node tests on the current main push. Android APK workflow run #129 passed assembly and packaged-resource verification; the artifact is `kaladrishti-debug-apk-r2`.
-- Backend CI passed 120 tests on the latest backend error-path suite. The API contract and calculation services are implemented, but the production Panchang endpoint remains fail-closed.
+- Frontend CI run #83 passed 25 Node tests on the current main push. Android APK workflow run #129 passed assembly and packaged-resource verification; the artifact is `kaladrishti-debug-apk-r2`.
+- Backend CI run #132 passed 120 tests on the latest backend error-path suite. The API contract and calculation services are implemented, but the production Panchang endpoint remains fail-closed.
 - `assets/panchang-api-client.js` is deliberately not imported by `index.html`. Do not connect it to production UI until the scientific conventions and independent reference-validation gates are approved.
 - Skyfield + JPL DE440s is the documented technical candidate, not a complete convention approval. Ayanamsha, sunrise definition and Hora duration remain unresolved.
 - Render's Panchang API service currently tracks `feature/current-panchang-api-refresh` with automatic deploy disabled. The Utsav preview service tracks `feature/utsav-darshan-maharashtra`. These deployment branches have not been changed as part of the 2026-12-28 performance pass.
