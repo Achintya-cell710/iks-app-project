@@ -63,7 +63,7 @@ Do not push unfinished work to `main`. Do not merge or overwrite another workstr
 
 **Current project state (2026-12-28):** `main` is the definitive baseline. Frontend CI passed 25 Node tests, Android APK workflow run #129 passed packaging and APK verification, and backend CI passed 120 tests on the latest backend error-path suite. Use the current `docs/WORKSTREAM_STATUS.md` for the full evidence and open blockers.
 
-**Stop condition:** do not treat the newest Yoga/Karana work as verified until the user pulls the latest branch and reports the expanded test result.
+**Stop condition:** never describe code as locally tested unless it was run in a local environment. Use current CI evidence for repository verification, and record the exact commit/run that passed.
 
 ### Gate 1 — Product scope and IKS requirements
 
