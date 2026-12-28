@@ -397,13 +397,22 @@ main{padding:34px clamp(28px,4vw,48px) 24px}
 
 /* Interaction polish: clear touch feedback, safe-area spacing and keyboard focus. */
 .nav button,.mm button,.cell,.utsav-item,.utsav-filters button,.seg button,.chip,.btn{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
-.nav button,.mm button,.cell,.utsav-item,.utsav-filters button,.seg button,.chip,.btn{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;}
+.nav button,.mm button,.cell,.utsav-item,.utsav-filters button,.seg button,.chip,.btn{transition:background-color .16s ease,border-color .16s ease,transform .16s ease;}
 .nav button:active,.mm button:active,.cell:active,.utsav-item:active,.utsav-filters button:active,.seg button:active,.chip:active,.btn:active{transform:scale(.985)}
 .nav button.on{background:rgba(179,136,255,.09)}
 .cell.sel{box-shadow:0 0 0 1px rgba(179,136,255,.22),0 0 18px rgba(179,136,255,.12)}
 button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
 @media(max-width:767px){.nav{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.nav button,.mm button,.cell,.utsav-item,.utsav-filters button,.seg button,.chip,.btn{transition:none!important}.nav button:active,.mm button:active,.cell:active,.utsav-item:active,.utsav-filters button:active,.seg button:active,.chip:active,.btn:active{transform:none}}
+
+/* Lower the cost of glass surfaces on touch and compact devices. */
+@media (max-width:767px), (pointer:coarse){
+  .chip,.card,.nav{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+  .sw,.nk-modal{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .chip,.card,.nav,.sw,.nk-modal{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 </style>
 </head>
 <body>
