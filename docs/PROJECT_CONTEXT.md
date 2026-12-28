@@ -66,17 +66,23 @@ Potential later additions include Sun/Moon position information, eclipses, regio
 - SQLite for early local prototyping, then PostgreSQL when the data model is ready.
 - SQLAlchemy and Alembic for database access and migrations.
 - Docker for reproducible deployment.
-- An astronomy/ephemeris library only after reviewing its licensing and validating its output.
+- A Skyfield 1.55 + JPL DE440s adapter is implemented behind explicit provisioning/checksum requirements; ephemeris provenance, ayanamsha and sunrise conventions remain gated.
 
 ### Frontend — not finalised
 
-React or React Native with Expo were discussed. The team should confirm web versus mobile before locking the integration contract.
+The current approved baseline is a mobile-first single-page HTML/CSS/JavaScript application. GitHub Pages publishes the website, and the Android debug package wraps the same website using Capacitor. Earlier React/React Native exploration branches are historical and must not replace the current baseline without a project decision.
 
 ## 4. Backend status
 
-### Current implementation
+### Current implementation — verified main baseline (2026-12-28)
 
-The backend scaffold has been committed to `feature/backend-setup`. It contains:
+The backend on `main` includes the versioned Panchang v1 contract, validation/error envelopes, isolated astronomy provider interfaces, Skyfield + DE440s adapter, calculation services for Tithi/Karana/Nakshatra/Yoga/Vara, transition searches, response assembly, a disabled-by-default preview route and regression tests. Production `/api/v1/panchang` remains fail-closed until an approved convention profile exists. Preview output is explicitly non-authoritative and must never be presented as production Panchang data.
+
+The latest backend CI evidence available in the repository is **120 tests passed** on the backend error-path suite (PR #90), with one non-fatal Starlette/httpx deprecation warning.
+
+### Historical initial scaffold notes
+
+The backend scaffold was first committed to `feature/backend-setup`. Its initial contents included:
 
 - `backend/app/main.py`: FastAPI application factory, root endpoint and optional CORS configuration.
 - `backend/app/core/config.py`: settings loaded from environment variables / `.env`.
@@ -98,9 +104,9 @@ The backend scaffold has been committed to `feature/backend-setup`. It contains:
 
 ### Historical local status (Windows PowerShell; initial scaffold)
 
-The developer successfully:
+The developer initially:
 
-1. Cloned the private repository.
+1. Cloned the repository.
 2. Checked out `feature/backend-setup`.
 3. Created and activated `backend/.venv`.
 4. Installed requirements using the official PyPI index.
