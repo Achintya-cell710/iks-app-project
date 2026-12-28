@@ -1,50 +1,73 @@
 # Workstream Status
 
-> Shared tracker for backend, UI/UX, frontend and integration. Update this file only when repository state or verification evidence changes.
+> Shared tracker for backend, UI/UX, frontend and integration. Update this file when repository state or verification evidence changes.
 >
-> Last updated: 2026-12-09
+> **Current snapshot:** 2026-12-28. This section supersedes the older status snapshots archived below.
 
 ## Overall status
 
-**Current phase:** Backend foundation and pure-function calculation test suite verified (26 tests passed). Member 4 (IKS Research / Content) is authorised to start Gate 1 research/specification. Backend implementation, UI/UX design and frontend implementation are waiting on their documented upstream gates.
+**Current baseline:** `main`  
+**Baseline commit:** `23849de7ec41c9055a59c7a5df0c3fea9badc6a8`  
+**Latest performance change:** PR [#96](https://github.com/Achintya-cell710/iks-app-project/pull/96), merged.  
+**Release posture:** the website and Android debug package build successfully, but authoritative Panchang production output remains blocked on scientific convention approval and independent reference validation.
 
-| Workstream | Branch | Status | Latest evidence / blocker |
-|---|---|---|---|
-| Backend foundation | `feature/backend-setup` | Locally verified | Original suite: **18 tests passed**. Swagger: `GET /` and `GET /api/v1/health` both returned HTTP 200. |
-| Panchang pure calculations | `feature/backend-setup` | Locally verified | User pulled the corrected Yoga wrap-around test and confirmed **26 tests passed**. Tithi, Nakshatra, Yoga and half-Tithi position (Karana index) have unit-tested pure functions. Astronomical positions, traditional Karana name mapping and date/location Panchang service remain unimplemented. |
-| IKS research / requirements (Member 4) | Research/specification workstream | **Ready to start — Gate 1** | Produce documented Panchang definitions, regional assumptions, sources, calculation convention options and trusted reference cases. Await user/team review and approval before downstream implementation. |
-| UI/UX (Member 3) | `feature/uiux-...` (create when started) | **Visual exploration authorised** | Project lead supplied `kaladrishti.html` design reference; `design/REFERENCE_DESIGN.md` records the visual language, screens and prototype limitations. Member 3 may start visual audit/wireframes now; final sign-off still depends on IKS content review, API contract alignment and explicit approval. |
-| Frontend | `feature/frontend-...` (create when started) | Not started | Wait for approved UI/UX handoff and API contract before dependent implementation/integration. |
-| Integration | `feature/integration-...` (create when needed) | Blocked | Requires an implemented frontend feature and matching backend API contract/endpoint. |
-
-## Current confirmed decisions
-
-- Repository: `Achintya-cell710/iks-app-project` (private).
-- Default branch: `main`; do not use for in-progress development.
-- Current working branch: `feature/backend-setup`.
-- Backend: Python + FastAPI; SQLite/PostgreSQL choice and database layer to be implemented when required.
-- Frontend framework and web/mobile packaging remain to be confirmed by the team.
-- The uploaded `kaladrishti.html` is the desired visual reference direction; see `design/REFERENCE_DESIGN.md`. The visual design still requires formal UI/UX refinement and approval.
-- The product name is shown as KalaDrishti in the visual reference; confirm before treating it as a final naming decision.
-
-## Immediate next action
-
-**Member 4 starts Gate 1.** Prepare the Panchang/IKS research specification: definitions and terminology, regional/tradition variations, candidate calculation conventions (ayanamsha and sidereal frame), sunrise/time-zone/location assumptions, candidate ephemerides and licence information to be checked by the backend lead, authoritative source references, and sample reference cases. Submit the written findings for user/team review. Do not start production date/location calculations, final UI designs or frontend integration until the relevant gates are approved.
-
-## Gate acceptance log
-
-| Gate | Acceptance evidence | Status |
+| Workstream | Current state | Latest evidence / blocker |
 |---|---|---|
-| Repository setup | Clone, feature branch checkout, virtual environment and dependencies ready | Passed |
-| Backend foundation | Original local suite: 18 passed; Swagger root and health both HTTP 200 | Passed |
-| Pure Panchang calculation suite | User confirmed corrected expanded Pytest output: **26 passed** | Passed |
-| Panchang conventions and IKS requirements | Written calculation specification, trusted reference cases and explicit user/team approval | Pending |
-| UI/UX visual exploration | Reference reviewed; design brief recorded; Member 3 starts exploration and wireframes | Ready to start / In progress |
-| Backend/API contract | Versioned schemas/examples and frontend agreement | Pending |
-| Frontend implementation | Approved design + API contract consumed, local checks passed | Pending |
-| End-to-end integration | Integrated test evidence and explicit user/team approval | Pending |
-| Release readiness | Clean setup, reviewed changes, known limitations and approval | Pending |
+| Frontend and approved UI | Implemented on `main` | Single-page KalaDrishti website with the approved visual baseline, welcome sequence, location selection, calendar, astronomy/learning screens and regional Utsav module. Do not replace the design without a project decision. |
+| 120Hz performance | Implemented and merged | PR #96 adds a 120Hz elapsed-time frame pacer, live reduced-motion handling and refresh-rate regression tests. CI passed on the final PR revision. Device-level profiling on physical 60/90/120/144Hz hardware is still outstanding. |
+| Frontend CI | Passing | Main push workflow run #129 passed **25 Node tests**, including 6 frame-pacer tests. The workflow now runs on pushes to `main`. |
+| Android packaging | Passing | Android APK workflow run #129 passed all build and APK verification steps. The APK contains the current main website baseline, regional datasets and approved launcher resources. Artifact: `kaladrishti-debug-apk-r2`. |
+| Backend API and calculation layers | Implemented behind gates | Versioned v1 contract, calculation services, response assembly, preview endpoint, validation and fail-closed production route are present on `main`. Backend CI passed **120 tests** on the latest backend error-path suite (PR #90). |
+| Frontend/API integration | Intentionally isolated | `assets/panchang-api-client.js` is hardened and tested but is not imported by `index.html`. Do not connect it to production UI until convention and validation gates are accepted. |
+| Astronomy conventions | Pending approval | Skyfield + JPL DE440s is documented as a technical candidate. Ayanamsha and sunrise definition remain unapproved; preview output is explicitly non-authoritative. |
+| IKS research and references | Partially complete | Gate 1 research handoff was approved on 2026-12-13. IMD 2027 solar references, Kalnirnay transcription verification, Purnima interpretation review and Hora duration decision remain open. |
+| Deployment alignment | Needs reconciliation | GitHub Pages deployment after PR #96 succeeded. Render's Panchang API service still tracks `feature/current-panchang-api-refresh` with auto-deploy disabled; Utsav preview tracks `feature/utsav-darshan-maharashtra`. Neither Render service was changed by this pass. |
 
+## Confirmed project decisions and hard constraints
+
+- `main` is the definitive development baseline. Make future changes on focused feature branches and merge only after tests pass.
+- Preserve the approved KalaDrishti UI, logo, welcome animation, location flow and regional calendar experience.
+- Keep production Panchang fail-closed. Never display preview calculations as authoritative.
+- No ayanamsha, sunrise threshold, Hora-duration model or regional observance rule may be silently selected.
+- The isolated frontend API client must remain unconnected until scientific conventions and independent reference validation are approved.
+- Treat printed Kalnirnay and IMD reference material as source evidence; do not infer observance dates from a Tithi end time alone.
+- A successful CI build proves the tested package/build path, not smooth animation on every physical device. Device profiling remains a separate verification task.
+
+## Open research and decision gates
+
+| Gate / item | Status | Required evidence |
+|---|---|---|
+| Gate 1 Panchang/Hora research | Approved 2026-12-13 | Research package accepted; individual unresolved conventions remain open. |
+| Gate B astronomy provider | Research recommendation submitted in draft PR #68 | Confirm provider provisioning/provenance and complete independent validation; no wholesale merge of the divergent provider branch. |
+| Ayanamsha and sidereal convention | Pending | Explicit project decision with documented tradition/reference basis. |
+| Sunrise definition | Pending | Approved horizon/refraction/location convention and independent station/date comparisons. |
+| Hora duration | Pending project decision | Choose and document the duration model before treating Hora times as authoritative. |
+| Maharashtra solar references | In progress, PRs #27/#28 | Obtain/verify 2027+ IMD/PAC references, station provenance, reuse terms and tolerances. |
+| Kalnirnay 2027 reference | In progress, PR #29 | January 1–9 first transcription batch exists; second-person verification pending; no rows are production-verified. |
+| Purnima interpretation | Draft PR #26 | Acharya/regional review and concrete examples before any automated observance recommendation. |
+| Production API activation | Blocked | All convention decisions, independent reference validation, deployment configuration and explicit release acceptance. |
+
+## Immediate next work
+
+1. Complete the physical-device performance pass for the starfield, screen transitions, backdrop filters and welcome animation across representative refresh rates and low-power devices.
+2. Reconcile Render deployment branches with the approved main baseline only after the backend release gates are satisfied; verify API health and configuration before any deployment.
+3. Continue the open research gates: ayanamsha, sunrise, Hora, IMD 2027 coverage and Kalnirnay transcription review.
+4. Add end-to-end tests for the production contract and the non-production preview path without enabling authoritative output.
+5. Keep the API client isolated until the project has approved conventions and reference-validation evidence.
+
+## Verification record — 2026-12-28
+
+- PR #96 merged into `main`; frontend test workflow passed on the final PR revision.
+- Main frontend test workflow run #129: **25 passed, 0 failed**.
+- Main Android APK workflow run #129: **success**, including APK assembly, packaged asset verification, launcher resource verification and artifact upload.
+- GitHub Pages build and deployment after the main update: **success**.
+- Backend API test workflow for PR #90: **120 passed, 1 non-fatal Starlette/httpx deprecation warning**.
+- Panchang API client remains isolated; no production API activation or Render deployment was performed.
+- PR #91 was closed as superseded by merged PR #92.
+
+## Historical status snapshots
+
+The dated entries below are retained as project history. They are not the current branch or workstream status.
 
 ## UI/UX resubmission — 2026-12-13
 
