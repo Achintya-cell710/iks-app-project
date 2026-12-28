@@ -7,15 +7,15 @@
 ## Overall status
 
 **Current baseline:** `main`  
-**Baseline commit:** `23849de7ec41c9055a59c7a5df0c3fea9badc6a8`  
-**Latest performance change:** PR [#96](https://github.com/Achintya-cell710/iks-app-project/pull/96), merged.  
+**Baseline commit:** `4b16fe49692a28da0cc37a2df05cb1da6a52184c`  
+**Latest performance changes:** PRs [#96](https://github.com/Achintya-cell710/iks-app-project/pull/96), [#98](https://github.com/Achintya-cell710/iks-app-project/pull/98) and [#100](https://github.com/Achintya-cell710/iks-app-project/pull/100), all merged.  
 **Release posture:** the website and Android debug package build successfully, but authoritative Panchang production output remains blocked on scientific convention approval and independent reference validation.
 
 | Workstream | Current state | Latest evidence / blocker |
 |---|---|---|
 | Frontend and approved UI | Implemented on `main` | Single-page KalaDrishti website with the approved visual baseline, welcome sequence, location selection, calendar, astronomy/learning screens and regional Utsav module. Do not replace the design without a project decision. |
-| 120Hz performance | Implemented and merged | PR #96 adds a 120Hz elapsed-time frame pacer, live reduced-motion handling and refresh-rate regression tests. CI passed on the final PR revision. Device-level profiling on physical 60/90/120/144Hz hardware is still outstanding. |
-| Frontend CI | Passing | Main push workflow run #83 passed **25 Node tests**, including 6 frame-pacer tests. The workflow now runs on pushes to `main`. |
+| 120Hz performance | Implemented and merged | PR #96 adds a 120Hz elapsed-time frame pacer; PR #98 expands the matrix to 60/90/120/144/165/240Hz; PR #100 reduces mobile glass blur and interaction repaint work. CI passed. Device-level profiling on physical hardware is still outstanding. |
+| Frontend CI | Passing | Main push workflow run #91 passed **31 Node tests**, including 6 frame-pacer tests. The workflow now runs on pushes to `main`. |
 | Android packaging | Passing | Android APK workflow run #129 passed all build and APK verification steps. The APK contains the current main website baseline, regional datasets and approved launcher resources. Artifact: `kaladrishti-debug-apk-r2`. |
 | Backend API and calculation layers | Implemented behind gates | Versioned v1 contract, calculation services, response assembly, preview endpoint, validation and fail-closed production route are present on `main`. Backend CI passed **120 tests** on the latest backend error-path suite (PR #90). |
 | Frontend/API integration | Intentionally isolated | `assets/panchang-api-client.js` is hardened and tested but is not imported by `index.html`. Do not connect it to production UI until convention and validation gates are accepted. |
@@ -42,7 +42,7 @@
 | Ayanamsha and sidereal convention | Pending | Explicit project decision with documented tradition/reference basis. |
 | Sunrise definition | Pending | Approved horizon/refraction/location convention and independent station/date comparisons. |
 | Hora duration | Pending project decision | Choose and document the duration model before treating Hora times as authoritative. |
-| Maharashtra solar references | In progress, PRs #27/#28 | Obtain/verify 2027+ IMD/PAC references, station provenance, reuse terms and tolerances. |
+| Maharashtra solar references | In progress, PRs #27/#28 | Official IAE 2027 download is linked and Part III covers sunrise/sunset tables, but the PAC station-wise SMRS index currently lists only 15-Dec-2025 through 31-Dec-2026. Inspect IAE 2027 city coverage and obtain/verify 2027+ station-specific references, provenance, reuse terms and tolerances. |
 | Kalnirnay 2027 reference | In progress, PR #29 | January 1–9 first transcription batch exists; second-person verification pending; no rows are production-verified. |
 | Purnima interpretation | Draft PR #26 | Acharya/regional review and concrete examples before any automated observance recommendation. |
 | Production API activation | Blocked | All convention decisions, independent reference validation, deployment configuration and explicit release acceptance. |
@@ -54,15 +54,16 @@
 3. Continue the open research gates: ayanamsha, sunrise, Hora, IMD 2027 coverage and Kalnirnay transcription review.
 4. Add end-to-end tests for the production contract and the non-production preview path without enabling authoritative output.
 5. Keep the API client isolated until the project has approved conventions and reference-validation evidence.
+6. Resolve the Render deployment drift only after reviewing service-specific branch history: the Utsav preview branch is 123 commits behind main with no unique commits; the Panchang API branch is diverged (95 commits ahead and 161 behind) and must not be switched/rebased blindly.
 
 ## Verification record — 2026-12-28
 
-- PR #96 merged into `main`; frontend test workflow passed on the final PR revision.
-- Main frontend test workflow run #83: **25 passed, 0 failed**.
-- Main Android APK workflow run #129: **success**, including APK assembly, packaged asset verification, launcher resource verification and artifact upload.
+- PRs #96, #98, #99, #100 and #101 merged into `main`; PR #97 refreshed project documentation.
+- Main frontend test workflow run #91: **31 passed, 0 failed**.
+- Main Android APK workflow run #131: **success**. PR #101 Android workflow run #132: **success**, including explicit packaged frame-pacer/full-logo extraction checks. Main push run #133 remains in progress.
 - GitHub Pages build and deployment after the main update: **success**.
 - Backend API test workflow run #132 for PR #90: **120 passed, 1 non-fatal Starlette/httpx deprecation warning**.
-- Panchang API client remains isolated; no production API activation or Render deployment was performed.
+- App-shell integrity tests confirm all local HTML/manifest assets exist. The stale registration for nonexistent `sw.js` was removed; no service worker/offline cache is shipped. Panchang API client remains isolated; no production API activation or Render deployment was performed.
 - PR #91 was closed as superseded by merged PR #92.
 
 ## Historical status snapshots
