@@ -37,4 +37,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run frontend tests
-        run: node --test tests/panchang-api.test.js tests/panchang-api-client.test.mjs tests/frame-pacer.test.js
+        run: node --test tests/panchang-api.test.js tests/panchang-api-client.test.mjs tests/frame-pacer.test.js tests/app-shell-assets.test.js
