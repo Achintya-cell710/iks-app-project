@@ -1188,7 +1188,7 @@ $('#locb').onclick=()=>show(saved&&saved.name||$('#loct').textContent!=='Set loc
 function intro(){if(introDone)return;introDone=true;if(!(saved&&saved.name))show('intro')}
 today();cal();lab();
 setInterval(()=>{now=new Date();today();cal();},60000);
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// No service worker is shipped yet; avoid registering a missing sw.js resource.
 </script>
 <script src="assets/utsav-darshan.js?v=20261226-touch-polish"></script>
 </body>
