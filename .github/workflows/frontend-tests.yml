@@ -9,9 +9,11 @@ on:
       - 'js/**'
       - 'tests/**'
       - 'assets/panchang-api-client.js'
+      - 'assets/frame-pacer.js'
       - '.github/workflows/frontend-tests.yml'
   push:
     branches:
+      - main
       - feature/ui-current-udaya-panchang
     paths:
       - 'index.html'
@@ -35,4 +37,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run frontend tests
-        run: node --test tests/panchang-api.test.js tests/panchang-api-client.test.mjs
+        run: node --test tests/panchang-api.test.js tests/panchang-api-client.test.mjs tests/frame-pacer.test.js
