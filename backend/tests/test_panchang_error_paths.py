@@ -52,3 +52,10 @@ def test_unknown_production_profile_is_not_silently_selected():
  r=TestClient(create_app(Settings())).get(BASE,params={**{k:v for k,v in VALID.items() if k!="ayanamsha_deg"},"profile_id":"made-up"})
  assert r.status_code==404
  assert r.json()["error"]["code"]=="UNKNOWN_PROFILE"
+
+
+def test_preview_rejects_timestamp_outside_sunrise_day(monkeypatch):
+    params = {**VALID, "at": "2027-01-01T05:00:00+05:30"}
+    r = preview_client(monkeypatch, FixtureProvider()).get(BASE+"/preview", params=params)
+    assert r.status_code == 400
+    assert r.json()["error"]["code"] == "TIMESTAMP_OUTSIDE_PANCHANG_DAY"
