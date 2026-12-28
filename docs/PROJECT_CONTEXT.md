@@ -2,15 +2,27 @@
 
 > **Purpose:** This file is the durable project handoff for contributors and future AI-assisted work. Read it before proposing changes so new conversations do not restart from assumptions or contradict earlier decisions.
 >
-> **Last updated:** 2026-12-09
+> **Last updated:** 2026-12-28
+
+
+## Current verified snapshot — 2026-12-28
+
+- `main` is the definitive baseline. The current website, logo, welcome animation, location flow and Utsav regional-calendar module are implemented there.
+- The 120Hz starfield pacing fix is merged in PR #96. The regression suite covers 60, 120, 144, 165 and 240Hz frame cadences; actual device profiling remains outstanding.
+- Frontend CI run #83 passed 25 Node tests on the current main push. Android APK workflow run #129 passed assembly and packaged-resource verification; the artifact is `kaladrishti-debug-apk-r2`.
+- Backend CI run #132 passed 120 tests on the latest backend error-path suite. The API contract and calculation services are implemented, but the production Panchang endpoint remains fail-closed.
+- `assets/panchang-api-client.js` is deliberately not imported by `index.html`. Do not connect it to production UI until the scientific conventions and independent reference-validation gates are approved.
+- Skyfield + JPL DE440s is the documented technical candidate, not a complete convention approval. Ayanamsha, sunrise definition and Hora duration remain unresolved.
+- Render's Panchang API service currently tracks `feature/current-panchang-api-refresh` with automatic deploy disabled. The Utsav preview service tracks `feature/utsav-darshan-maharashtra`. These deployment branches have not been changed as part of the 2026-12-28 performance pass.
+- Gate 1 research was accepted on 2026-12-13. Remaining research includes 2027 IMD solar references, independent Kalnirnay transcription review and Acharya/regional review of observance interpretation.
 
 ## 1. Project overview
 
 - **Repository:** [Achintya-cell710/iks-app-project](https://github.com/Achintya-cell710/iks-app-project)
-- **Current working branch:** `feature/backend-setup`
+- **Current baseline branch:** `main` (develop on focused feature branches; do not use `main` for unfinished work).
 - **Default branch:** `main`
-- **Visibility:** Private
-- **Project name:** The repository is currently named `iks-app-project`. `Kaladrishti` was discussed as a possible app name, but it has not been confirmed as final.
+- **Visibility:** Public
+- **Project name / app branding:** The repository remains `iks-app-project`; the app UI and approved golden-eye branding use **KalaDrishti**.
 - **Project type:** First-year college Indian Knowledge System (IKS) team project.
 - **Team size:** Four people.
 
@@ -21,7 +33,7 @@ The app's central idea is to explore Indian astronomy and the Indian calendrical
 These are working role suggestions, not immutable assignments:
 
 1. **Backend / technical lead:** Python API, data model, calculation engine, integration and architecture.
-2. **Frontend developer:** React or React Native application.
+2. **Frontend developer:** HTML/CSS/JavaScript application, responsive behaviour, browser integration and Capacitor Android packaging.
 3. **UI/UX and visualisation:** Figma, interface design, charts/visualisations, frontend support.
 4. **IKS research and documentation:** Panchang concepts, nakshatras, historical astronomers, references and project report.
 
@@ -54,17 +66,23 @@ Potential later additions include Sun/Moon position information, eclipses, regio
 - SQLite for early local prototyping, then PostgreSQL when the data model is ready.
 - SQLAlchemy and Alembic for database access and migrations.
 - Docker for reproducible deployment.
-- An astronomy/ephemeris library only after reviewing its licensing and validating its output.
+- A Skyfield 1.55 + JPL DE440s adapter is implemented behind explicit provisioning/checksum requirements; ephemeris provenance, ayanamsha and sunrise conventions remain gated.
 
 ### Frontend — not finalised
 
-React or React Native with Expo were discussed. The team should confirm web versus mobile before locking the integration contract.
+The current approved baseline is a mobile-first single-page HTML/CSS/JavaScript application. GitHub Pages publishes the website, and the Android debug package wraps the same website using Capacitor. Earlier React/React Native exploration branches are historical and must not replace the current baseline without a project decision.
 
 ## 4. Backend status
 
-### Current implementation
+### Current implementation — verified main baseline (2026-12-28)
 
-The backend scaffold has been committed to `feature/backend-setup`. It contains:
+The backend on `main` includes the versioned Panchang v1 contract, validation/error envelopes, isolated astronomy provider interfaces, Skyfield + DE440s adapter, calculation services for Tithi/Karana/Nakshatra/Yoga/Vara, transition searches, response assembly, a disabled-by-default preview route and regression tests. Production `/api/v1/panchang` remains fail-closed until an approved convention profile exists. Preview output is explicitly non-authoritative and must never be presented as production Panchang data.
+
+The latest backend CI evidence available in the repository is **120 tests passed** on the backend error-path suite (PR #90), with one non-fatal Starlette/httpx deprecation warning.
+
+### Historical initial scaffold notes
+
+The backend scaffold was first committed to `feature/backend-setup`. Its initial contents included:
 
 - `backend/app/main.py`: FastAPI application factory, root endpoint and optional CORS configuration.
 - `backend/app/core/config.py`: settings loaded from environment variables / `.env`.
@@ -84,11 +102,11 @@ The backend scaffold has been committed to `feature/backend-setup`. It contains:
 - `backend/.env.example`: example local configuration.
 - `backend/README.md`: local setup instructions.
 
-### Verified local status (Windows PowerShell)
+### Historical local status (Windows PowerShell; initial scaffold)
 
-The developer successfully:
+The developer initially:
 
-1. Cloned the private repository.
+1. Cloned the repository.
 2. Checked out `feature/backend-setup`.
 3. Created and activated `backend/.venv`.
 4. Installed requirements using the official PyPI index.
@@ -143,34 +161,34 @@ Keep a clear distinction between historical Indian astronomical models and moder
 ## 6. Repository and collaboration conventions
 
 - Keep `main` stable; do development on feature branches.
-- Current backend branch: `feature/backend-setup`.
+- Current baseline branch: `main`; use focused `feature/*`, `fix/*`, `perf/*` or `docs/*` branches for development.
 - Use small, descriptive commits.
 - Do not commit `.env`, credentials, API keys, local databases containing real user data, or virtual-environment folders.
 - Keep `.env.example` updated when configuration variables change.
 - Add tests for calculation functions and API behaviour.
 - Do not merge into `main` until the team has reviewed and tested the branch.
 
-## 7. Suggested next milestones
+## 7. Remaining milestones
 
-1. Agree and document the Panchang calculation conventions and trusted validation reference cases with the team (including ayanamsha, sidereal coordinate frame, ephemeris, location/time-zone handling, sunrise convention and regional variation).
-2. Review and implement the traditional Karana name sequence as a separate mapping with unit tests.
-3. Select an ephemeris library, review its licence and accuracy/coverage, then implement solar/lunar positions.
-4. Validate calculated longitudes and Panchang boundaries against approved reference cases.
-5. Build a sunrise-aware daily Panchang service with explicit location/time-zone conventions.
-6. Add API schemas/routes and integration tests.
-7. Agree and version the API contract with the frontend teammate.
+1. Complete independent validation of the astronomy provider and secure, documented DE440s provisioning/checksum for the deployment environment.
+2. Obtain explicit decisions for ayanamsha/sidereal convention, sunrise definition, Hora duration and regional observance assumptions.
+3. Complete the missing 2027 IMD/PAC station references and independent Kalnirnay row-by-row verification.
+4. Keep the production Panchang route fail-closed until the above decisions and validation evidence are accepted.
+5. Integrate the isolated frontend API client only after the production convention profile and API response semantics are approved.
+6. Run end-to-end browser and physical-device checks, including 60/90/120/144Hz performance, reduced-motion behaviour, location permissions and regional calendar selection.
+7. Reconcile Render deployment branches/configuration with the approved main baseline only after release readiness is established.
 
 ## Visual design reference
 
-The project lead supplied an HTML prototype named `kaladrishti.html` as the desired visual direction. The reference is mobile-first and uses a deep cosmic indigo background, saffron/gold/cyan accents, glass-like cards, Devanagari branding, and four main tabs: Today, Sky, Calendar and Learn. The detailed design handoff and prototype limitations are documented in [`design/REFERENCE_DESIGN.md`](../design/REFERENCE_DESIGN.md).
+The project lead supplied `kaladrishti.html` as the original visual direction. Its design language and prototype limitations are documented in [`design/REFERENCE_DESIGN.md`](../design/REFERENCE_DESIGN.md). The approved KalaDrishti UI is now implemented on `main`; preserve its screens, navigation, logo, welcome animation and visual system. Do not restart visual exploration or replace the current frontend architecture without an explicit project decision.
 
-Member 3 (UI/UX) is authorised to begin visual exploration and wireframes from this reference. This does not approve final screens or production content. The HTML prototype's approximate astronomical values, location chip and educational claims are not production-ready; use Member 4's reviewed research and the approved backend/API contract for final content and behaviour. Frontend implementation remains gated on approved UI/UX and API handoff.
+The prototype's approximate astronomical values and fixed city list are not authoritative. Use reviewed IKS research and the approved backend/API contract for final Panchang content and behaviour. Responsive browser and physical-device verification remains a separate quality task.
 
 ## Cross-workstream coordination and quality gates
 
 All backend, UI/UX, frontend and integration work must follow [docs/DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md). The current branch-by-branch progress and accepted/pending checkpoints are tracked in [docs/WORKSTREAM_STATUS.md](WORKSTREAM_STATUS.md).
 
-The rule is to stop at an incomplete gate. A change being committed is not the same as being locally tested, and a test passing is not the same as user/team acceptance. Do not start dependent implementation until required code, design, contract or test evidence has been supplied and the user explicitly confirms the gate is accepted.
+Proceed autonomously within the project lead's explicitly delegated scope: routine implementation, testing, debugging and low-risk fixes should not require repeated check-ins. A change being committed is not the same as being tested, and a passing test is not the same as domain or release approval. Hard gates remain mandatory for scientific convention choices, authoritative Panchang output, unresolved ritual/observance rules, and production release/deployment.
 
 Separate ChatGPT conversations are not automatically joined. Each new workstream conversation must read the shared project context, workflow and status tracker, inspect the latest repository state, identify its workstream and branch, and hand off changes/evidence through GitHub. The repository documents and commits/PRs provide continuity between conversations.
 
@@ -178,7 +196,7 @@ Separate ChatGPT conversations are not automatically joined. Each new workstream
 
 When starting a new ChatGPT conversation about this project:
 
-1. Link this file: [docs/PROJECT_CONTEXT.md](https://github.com/Achintya-cell710/iks-app-project/blob/feature/backend-setup/docs/PROJECT_CONTEXT.md).
+1. Link this file: [docs/PROJECT_CONTEXT.md](https://github.com/Achintya-cell710/iks-app-project/blob/main/docs/PROJECT_CONTEXT.md).
 2. Ask the assistant to read it first and continue from the current repository state.
 3. State the specific task and the branch being used if it has changed.
 4. Ask the assistant to inspect the current repository before proposing edits.

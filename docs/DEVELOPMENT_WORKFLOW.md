@@ -59,11 +59,11 @@ Do not push unfinished work to `main`. Do not merge or overwrite another workstr
 
 ### Gate 0 — Repository and environment readiness
 
-**Required:** correct private repository access, working feature branch, documented local setup, dependencies installed and baseline checks run.
+**Required:** repository access, working feature branch, documented local setup, dependencies installed and baseline checks run.
 
-**Current project state:** the user cloned the repository, checked out `feature/backend-setup`, ran the original backend tests (18 passed), and verified both `GET /` and `GET /api/v1/health` in Swagger with HTTP 200. Yoga/Karana modules were subsequently added to GitHub; the expanded local test run is pending.
+**Current project state (2026-12-28):** `main` is the definitive baseline. Frontend CI passed 25 Node tests, Android APK workflow run #129 passed packaging and APK verification, and backend CI passed 120 tests on the latest backend error-path suite. Use the current `docs/WORKSTREAM_STATUS.md` for the full evidence and open blockers.
 
-**Stop condition:** do not treat the newest Yoga/Karana work as verified until the user pulls the latest branch and reports the expanded test result.
+**Stop condition:** never describe code as locally tested unless it was run in a local environment. Use current CI evidence for repository verification, and record the exact commit/run that passed.
 
 ### Gate 1 — Product scope and IKS requirements
 
@@ -73,6 +73,8 @@ Do not push unfinished work to `main`. Do not merge or overwrite another workstr
 - named source/reference for domain claims;
 - explicit regional/tradition assumptions and known variations;
 - a list of unresolved questions.
+
+**Current status:** the Gate 1 Panchang/Hora research handoff was approved by the project lead on 2026-12-13 (PR #4 remains open/draft by instruction). That approval does not resolve the remaining astronomy, sunrise, regional, festival or Hora conventions.
 
 **Acceptance:** user/team reviews and approves the scope and domain assumptions.
 
@@ -88,6 +90,8 @@ Do not push unfinished work to `main`. Do not merge or overwrite another workstr
 - component states (loading, empty, error, success, disabled) and accessibility notes;
 - exported design references/assets or a clear Figma handoff.
 
+**Current status:** the approved KalaDrishti visual baseline is implemented on `main`. Preserve the current UI, logo, welcome animation, navigation and location flow; do not restart visual exploration without a project decision. Physical phone/tablet/desktop verification remains a separate quality task.
+
 **Acceptance:** user/team reviews the designs and explicitly approves the screens and design handoff.
 
 **Stop condition:** frontend must not invent a new visual system or implement unfinished/unclear screens. It may do only explicitly approved scaffolding while waiting for the design gate.
@@ -101,6 +105,8 @@ Do not push unfinished work to `main`. Do not merge or overwrite another workstr
 - error response format and status codes;
 - date, time-zone, latitude/longitude, sunrise and calculation-convention metadata;
 - OpenAPI/Swagger review and a versioned contract document.
+
+**Current status:** the versioned Panchang v1 contract was implemented in PR #67 and extended by the merged calculation/preview work. The frontend client is hardened and tested but intentionally remains isolated from `index.html`. Production integration is blocked on scientific convention approval and independent validation.
 
 **Acceptance:** backend and frontend agree on the contract; user/team approves it before production frontend integration.
 
@@ -117,6 +123,8 @@ Implement one complete feature at a time, preferably Daily Panchang:
 5. API/integration tests;
 6. validation against an agreed reference and documented calculation conventions.
 
+**Current status:** calculation services, response assembly and a disabled-by-default non-production preview endpoint are present on `main`. Backend CI passed 120 tests on the latest backend error-path suite. The production endpoint remains fail-closed; independent ephemeris/reference validation and convention approval are incomplete.
+
 **Acceptance evidence:** passing test output, successful Swagger request/response, documented reference comparison and explicit user/team approval.
 
 **Stop condition:** do not begin the next dependent feature or claim astronomical accuracy while tests or reference validation are pending.
@@ -124,6 +132,8 @@ Implement one complete feature at a time, preferably Daily Panchang:
 ### Gate 5 — Frontend implementation
 
 Implement only approved screens and consume the agreed API contract. Keep view components, API client and presentation data concerns separated. Include loading, error, empty and success states.
+
+**Current status:** the website baseline is implemented on `main`; frontend CI passed 25 Node tests and Android APK workflow run #129 passed packaging and resource verification. The API client remains intentionally unconnected until the production calculation conventions are approved.
 
 **Acceptance evidence:** frontend builds/runs locally, lint/tests pass where configured, screens match the approved design, and API calls use the agreed schema.
 
@@ -140,11 +150,15 @@ Run frontend and backend together. Test:
 - real Panchang values against approved reference cases;
 - regression tests after fixes.
 
+**Current status:** end-to-end production Panchang integration is not yet accepted because the authoritative API remains fail-closed and the Render API service is still configured on a feature branch with automatic deploy disabled. Do not change Render production configuration until the scientific gates are complete.
+
 **Acceptance:** user/team tests the integrated feature and explicitly approves it.
 
 ### Gate 7 — Release / demonstration readiness
 
 Required: reviewed pull requests, no secrets committed, setup instructions tested from a clean checkout, known limitations documented, evidence/screenshots or demo flow prepared, and final user/team approval.
+
+**Current status:** not release-ready. GitHub Pages and the Android debug APK build passed, but scientific conventions, independent Panchang reference validation, deployment alignment and physical-device testing remain open.
 
 Do not deploy, merge to `main`, or call the MVP release-ready until this gate is accepted.
 
