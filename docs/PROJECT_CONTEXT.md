@@ -7,12 +7,12 @@
 
 ## Current verified snapshot — 2026-12-28
 
-- `main` is the definitive baseline; current baseline commit is `4b16fe49692a28da0cc37a2df05cb1da6a52184c`.
+- `main` is the definitive baseline; current baseline commit is `3233e19da5afe9df7bda81ebb327c3d9eda102c5`.
 - The approved KalaDrishti website, logo, welcome animation, location flow and Utsav regional-calendar module are implemented on `main`.
-- PR #96 added the 120Hz elapsed-time frame pacer; PR #98 extended regression coverage to 60/90/120/144/165/240Hz; PR #100 reduced mobile glass blur and interaction repaint cost. Actual physical-device profiling remains outstanding.
-- Frontend CI run #91 passed **31 Node tests** (0 failures), including 8 frame-pacer tests and app-shell asset/script checks.
-- Android APK workflow run #131 built the current main website successfully. PR #101 run #132 passed explicit extraction checks for `assets/frame-pacer.js` and `assets/kaladrishti-full-logo.svg` from the APK. Main push run #133 also passed, including explicit packaged frame-pacer/full-logo extraction checks and artifact upload. Artifact name: `kaladrishti-debug-apk-r2`.
-- GitHub Pages deployment run #128 succeeded after the latest main update.
+- PR #96 added the 120Hz elapsed-time frame pacer; PR #98 extended regression coverage to 60/90/120/144/165/240Hz; PR #100 reduced mobile glass blur and interaction repaint cost; PR #103 added reduced-motion-aware animated selection feedback and removed pointer-only focus boxes while retaining keyboard focus visibility. Actual physical-device profiling remains outstanding.
+- Frontend CI run #93 passed **32 Node tests** (0 failures), including frame-pacer, API-client and app-shell/selection-feedback regression checks.
+- Android APK workflow run #131 built the current main website successfully. PR #101 run #132 passed explicit extraction checks for `assets/frame-pacer.js` and `assets/kaladrishti-full-logo.svg` from the APK. Main push run #134 also passed, including packaged website/icon verification and artifact upload. Artifact name: `kaladrishti-debug-apk-r2`.
+- GitHub Pages deployment run #130 succeeded after PR #103.
 - Backend CI for PR #90 passed **120 tests** (0 failures; one non-fatal Starlette/httpx deprecation warning). The v1 API contract and calculation services are implemented, but the production Panchang endpoint remains fail-closed.
 - `assets/panchang-api-client.js` is deliberately not imported by `index.html`. Do not connect it to production UI until the scientific conventions and independent reference-validation gates are approved.
 - The stale registration for a nonexistent `sw.js` was removed. No service worker/offline cache is currently shipped.
@@ -85,7 +85,7 @@ The current approved baseline is a mobile-first single-page HTML/CSS/JavaScript 
 
 The backend on `main` includes the versioned Panchang v1 contract, validation/error envelopes, isolated astronomy provider interfaces, Skyfield + DE440s adapter, calculation services for Tithi/Karana/Nakshatra/Yoga/Vara, transition searches, response assembly, a disabled-by-default preview route and regression tests. Production `/api/v1/panchang` remains fail-closed until an approved convention profile exists. Preview output is explicitly non-authoritative and must never be presented as production Panchang data.
 
-The latest backend CI evidence available in the repository is **120 tests passed** on the backend error-path suite (PR #90), with one non-fatal Starlette/httpx deprecation warning.
+The latest recorded backend CI evidence is **120 tests passed** on the backend error-path suite (PR #90), with one non-fatal Starlette/httpx deprecation warning; no newer backend calculation or convention approval is implied by the frontend/Android runs.
 
 ### Historical initial scaffold notes
 
