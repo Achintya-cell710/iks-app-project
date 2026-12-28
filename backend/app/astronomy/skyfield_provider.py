@@ -153,6 +153,7 @@ class SkyfieldAstronomyProvider:
             raise ValueError("timezone_name must be a valid IANA timezone") from exc
 
         from skyfield.api import wgs84
+        from skyfield.errors import EphemerisRangeError
 
         observer = self._earth + wgs84.latlon(
             latitude_degrees=latitude_deg,
@@ -170,7 +171,7 @@ class SkyfieldAstronomyProvider:
             )
         except SolarEventUnavailableError:
             raise
-        except __import__("skyfield.errors", fromlist=["EphemerisRangeError"]).EphemerisRangeError as exc:
+        except EphemerisRangeError as exc:
             raise UnsupportedEphemerisDateError(
                 "The requested date is outside the loaded ephemeris coverage."
             ) from exc
