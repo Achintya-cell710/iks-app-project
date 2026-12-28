@@ -10,7 +10,7 @@ from datetime import date, datetime, timezone
 from app.astronomy.provider import AstronomyProvider
 from app.calculations.karana import karana_index
 from app.calculations.karana_names import karana_name_from_index
-from app.calculations.sunrise_tithi import assign_sunrise_tithis, tithi_at
+from app.calculations.sunrise_tithi import assign_sunrise_tithis, require_in_sunrise_day, tithi_at
 from app.calculations.tithi_transitions import TithiBoundary, next_tithi_boundary
 
 
@@ -50,6 +50,7 @@ class PanchangCalculationService:
         solar = self._provider.sunrise_day(
             local_date, latitude_deg, longitude_deg, timezone_name
         )
+        at = require_in_sunrise_day(at, solar)
         day = assign_sunrise_tithis(self._provider, solar)
         positions = self._provider.apparent_geocentric_ecliptic_longitudes(at)
         current_tithi = tithi_at(self._provider, at)
