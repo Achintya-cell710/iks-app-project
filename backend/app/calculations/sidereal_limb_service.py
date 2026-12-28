@@ -57,7 +57,7 @@ def calculate_sidereal_limbs(
     )
     next_yoga = next_equal_arc_boundary(
         lambda instant: sum(sidereal_positions(instant)[:2]) % 360.0,
-        at_utc, segment_count=27, scan_step=scan_step, tolerance=tolerance,
+        start, segment_count=27, scan_step=scan_step, tolerance=tolerance,
     )
     return SiderealLimbCalculation(
         nakshatra_index=nak,
