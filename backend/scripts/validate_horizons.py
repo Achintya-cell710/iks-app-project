@@ -1,37 +1,24 @@
 """Compare Skyfield DE440s geocentric apparent ecliptic longitudes with JPL Horizons."""
 from __future__ import annotations
-import argparse, json, math, re, time
+import argparse, json, math, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from app.astronomy.skyfield_provider import SkyfieldAstronomyProvider
+from app.astronomy.horizons_csv import parse_quantity_31
 
 HORIZONS_URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
 TARGETS = {"sun": "10", "moon": "301"}
 DEFAULT_EPOCHS = ("2026-12-13T00:00:00Z", "2027-03-20T12:00:00Z", "2027-06-21T12:00:00Z", "2027-09-22T12:00:00Z", "2027-12-21T12:00:00Z")
 
 def parse_horizons_result(payload: dict) -> tuple[float, float]:
-    if payload.get("error"):
-        raise RuntimeError(f"Horizons API error: {payload['error']}")
-    match = re.search(r"\$\$SOE\s*(.*?)\s*\$\$EOE", payload.get("result", ""), re.S)
-    if not match:
-        raise RuntimeError("Horizons response did not contain an ephemeris data block")
-    rows = [line.strip() for line in match.group(1).splitlines() if line.strip()]
-    if not rows:
-        raise RuntimeError("Horizons response contained no ephemeris rows")
-    fields = [part.strip() for part in rows[0].split(",")]
-    numeric = []
-    for field in fields[1:]:
-        try: numeric.append(float(field))
-        except ValueError: continue
-    if len(numeric) < 2 or not all(math.isfinite(v) for v in numeric[:2]):
-        raise RuntimeError(f"Could not parse Horizons longitude/latitude row: {rows[0]}")
-    return numeric[0] % 360.0, numeric[1]
+    """Use the shared named-column parser; never guess CSV field positions."""
+    return parse_quantity_31(payload)
 
 def horizons_position(target: str, instant: datetime) -> tuple[float, float]:
     stop = instant + timedelta(minutes=1)
-    params = {"format":"json","COMMAND":f"'{target}'","OBJ_DATA":"'NO'","MAKE_EPHEM":"'YES'","EPHEM_TYPE":"'OBSERVER'","CENTER":"'500@399'","START_TIME":f"'{instant:%Y-%m-%d %H:%M}'","STOP_TIME":f"'{stop:%Y-%m-%d %H:%M}'","STEP_SIZE":"'1m'","QUANTITIES":"'31'","CSV_FORMAT":"'YES'","ANG_FORMAT":"'DEG'","TIME_DIGITS":"'SECONDS'"}
+    params = {"format":"json","COMMAND":f"'{target}'","OBJ_DATA":"'NO'","MAKE_EPHEM":"'YES'","EPHEM_TYPE":"'OBSERVER'","CENTER":"'500@399'","START_TIME":f"'{instant:%Y-%m-%d %H:%M}'","STOP_TIME":f"'{stop:%Y-%m-%d %H:%M}'","STEP_SIZE":"'1m'","QUANTITIES":"'31'","CSV_FORMAT":"'YES'","ANG_FORMAT":"'DEG'","TIME_DIGITS":"'SECONDS'","CAL_FORMAT":"'CAL'"}
     request = Request(HORIZONS_URL+"?"+urlencode(params),headers={"User-Agent":"KalaDrishti-Validation/1.0"})
     with urlopen(request,timeout=45) as response: payload=json.loads(response.read().decode("utf-8"))
     return parse_horizons_result(payload)
