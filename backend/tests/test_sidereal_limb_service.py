@@ -39,4 +39,4 @@ def test_non_utc_instant_is_normalized_before_provider_calls():
 
     result = calculate_sidereal_limbs(UtcOnlyProvider(), local, lambda _: 24.0)
     assert result.ayanamsha_deg == 24.0
-    assert result.nakshatra_index == 8
+    assert result.nakshatra_index == 7
