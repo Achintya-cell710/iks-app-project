@@ -11,7 +11,7 @@
 - The approved KalaDrishti website, logo, welcome animation, location flow and Utsav regional-calendar module are implemented on `main`.
 - PR #96 added the 120Hz elapsed-time frame pacer; PR #98 extended regression coverage to 60/90/120/144/165/240Hz; PR #100 reduced mobile glass blur and interaction repaint cost. Actual physical-device profiling remains outstanding.
 - Frontend CI run #91 passed **31 Node tests** (0 failures), including 8 frame-pacer tests and app-shell asset/script checks.
-- Android APK workflow run #131 built the current main website successfully. PR #101 run #132 passed explicit extraction checks for `assets/frame-pacer.js` and `assets/kaladrishti-full-logo.svg` from the APK. Main push run #133 is still in progress. Artifact name: `kaladrishti-debug-apk-r2`.
+- Android APK workflow run #131 built the current main website successfully. PR #101 run #132 passed explicit extraction checks for `assets/frame-pacer.js` and `assets/kaladrishti-full-logo.svg` from the APK. Main push run #133 also passed, including explicit packaged frame-pacer/full-logo extraction checks and artifact upload. Artifact name: `kaladrishti-debug-apk-r2`.
 - GitHub Pages deployment run #128 succeeded after the latest main update.
 - Backend CI for PR #90 passed **120 tests** (0 failures; one non-fatal Starlette/httpx deprecation warning). The v1 API contract and calculation services are implemented, but the production Panchang endpoint remains fail-closed.
 - `assets/panchang-api-client.js` is deliberately not imported by `index.html`. Do not connect it to production UI until the scientific conventions and independent reference-validation gates are approved.
