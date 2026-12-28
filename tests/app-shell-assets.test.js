@@ -37,3 +37,13 @@ test("inline application scripts parse successfully", () => {
   assert.ok(scripts.length > 0, "Expected at least one inline application script");
   for (const source of scripts) assert.doesNotThrow(() => new Function(source));
 });
+
+test("selection feedback uses an in-control pulse instead of a pointer focus box", () => {
+  assert.match(html, /:focus:not\\(:focus-visible\\)\\{outline:none!important\\}/);
+  assert.match(html, /\\.kd-selection-wave\\{[^}]*animation:kd-selection-wave/);
+  assert.match(html, /@keyframes kd-selection-wave/);
+  assert.match(html, /prefers-reduced-motion:reduce\\)\\{\\.kd-selection-wave/);
+  assert.match(html, /installSelectionFeedback/);
+  assert.match(html, /addEventListener\\('pointerdown'/);
+  assert.match(html, /addEventListener\\('keydown'/);
+});
