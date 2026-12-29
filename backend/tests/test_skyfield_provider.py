@@ -1,5 +1,5 @@
 """Unit tests for Skyfield adapter input validation and local data policy."""
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
@@ -105,7 +105,6 @@ def test_local_midnight_keeps_indian_timezone_offset_stable() -> None:
 def test_sunrise_day_searches_each_local_calendar_day_window(
     monkeypatch, local_date, timezone_name, expected_hours
 ) -> None:
-    from datetime import date as date_type
     from types import SimpleNamespace
     from zoneinfo import ZoneInfo
     from app.astronomy.models import SunriseDayEvents
