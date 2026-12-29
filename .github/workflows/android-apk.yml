@@ -1,23 +1,9 @@
 name: Android APK
 
 on:
+  # Android packaging is paused by project direction. Re-enable push/PR
+  # triggers only when Android work is explicitly resumed.
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - "index.html"
-      - "assets/**"
-      - "data/**"
-      - "manifest.json"
-      - ".github/workflows/android-apk.yml"
-  pull_request:
-    branches:
-      - main
-      - feature/frontend-react-owned
-    paths:
-      - "frontend/**"
-      - ".github/workflows/android-apk.yml"
 
 permissions:
   contents: read
