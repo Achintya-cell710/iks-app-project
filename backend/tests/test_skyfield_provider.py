@@ -92,3 +92,74 @@ def test_local_midnight_keeps_indian_timezone_offset_stable() -> None:
     assert following.utcoffset() == timedelta(hours=5, minutes=30)
     assert (following.astimezone(timezone.utc)
             - first.astimezone(timezone.utc)) == timedelta(hours=24)
+
+
+@pytest.mark.parametrize(
+    ("local_date", "timezone_name", "expected_hours"),
+    [
+        (date(2027, 3, 14), "America/New_York", 23),
+        (date(2027, 11, 7), "America/New_York", 25),
+        (date(2027, 1, 1), "Asia/Kolkata", 24),
+    ],
+)
+def test_sunrise_day_searches_each_local_calendar_day_window(
+    monkeypatch, local_date, timezone_name, expected_hours
+) -> None:
+    from datetime import date as date_type
+    from types import SimpleNamespace
+    from zoneinfo import ZoneInfo
+    from app.astronomy.models import SunriseDayEvents
+
+    provider = object.__new__(SkyfieldAstronomyProvider)
+    provider._earth = SimpleNamespace(__add__=lambda self, _location: self)
+    # Special methods are resolved on the class, so use a tiny explicit observer.
+    class Earth:
+        def __add__(self, _location):
+            return self
+    provider._earth = Earth()
+    provider._sun = object()
+    provider._horizon_degrees = -0.8333333333333334
+
+    import skyfield.api
+    monkeypatch.setattr(
+        skyfield.api.wgs84,
+        "latlon",
+        lambda **_kwargs: object(),
+    )
+    class FakeSkyfieldTime:
+        def __init__(self, value):
+            self.value = value
+        def utc_datetime(self):
+            return self.value
+    class FakeTimescale:
+        def from_datetime(self, value):
+            return FakeSkyfieldTime(value.astimezone(timezone.utc))
+    provider._timescale = FakeTimescale()
+
+    windows = []
+    event_values = iter([
+        datetime(2027, 1, 1, 10, 0, tzinfo=timezone.utc),
+        datetime(2027, 1, 1, 20, 0, tzinfo=timezone.utc),
+        datetime(2027, 1, 2, 10, 0, tzinfo=timezone.utc),
+    ])
+    def find_event(_observer, _target, start_local, end_local, rising):
+        windows.append((start_local, end_local, rising))
+        return next(event_values)
+    monkeypatch.setattr(provider, "_find_event", find_event)
+
+    result = provider.sunrise_day(
+        local_date=local_date,
+        latitude_deg=18.52,
+        longitude_deg=73.85,
+        timezone_name=timezone_name,
+    )
+
+    zone = ZoneInfo(timezone_name)
+    assert len(windows) == 3
+    assert windows[0][0] == datetime.combine(local_date, datetime.min.time(), tzinfo=zone)
+    assert windows[0][1] == datetime.combine(local_date + timedelta(days=1), datetime.min.time(), tzinfo=zone)
+    assert windows[1] == (windows[0][0], windows[0][1], False)
+    assert windows[2][0] == windows[0][1]
+    assert windows[2][1] == datetime.combine(local_date + timedelta(days=2), datetime.min.time(), tzinfo=zone)
+    assert windows[0][1].astimezone(timezone.utc) - windows[0][0].astimezone(timezone.utc) == timedelta(hours=expected_hours)
+    assert isinstance(result, SunriseDayEvents)
