@@ -62,7 +62,8 @@
     panel.innerHTML='<div class="utsav-setting-row"><label for="utsav-calendar-mode">Calendar selection</label><select id="utsav-calendar-mode"><option value="auto">Automatic · based on location</option><option value="manual">Choose manually</option></select></div><div class="utsav-setting-row" id="utsav-manual-row" hidden><label for="utsav-calendar-profile">Calendar tradition</label><select id="utsav-calendar-profile">'+profiles.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' · '+esc(p.native)+'</option>').join('')+'</select></div><div class="utsav-coverage-status" id="utsav-coverage-status" aria-live="polite"></div>';
     intro.appendChild(panel);
     const mode=$('utsav-calendar-mode'), choice=$('utsav-calendar-profile'), row=$('utsav-manual-row');
-    mode.value=calendarMode; choice.value=manualCalendar||'marathi';
+    if(!manualCalendar) manualCalendar='marathi';
+    mode.value=calendarMode; choice.value=manualCalendar;
     mode.addEventListener('change',()=>{calendarMode=mode.value;row.hidden=calendarMode!=='manual';refresh();});
     choice.addEventListener('change',()=>{manualCalendar=choice.value;refresh();});
     row.hidden=calendarMode!=='manual';
