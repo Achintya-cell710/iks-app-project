@@ -189,7 +189,8 @@ jobs:
           verify_asset assets/public/assets/utsav-darshan.js
           verify_asset assets/public/assets/frame-pacer.js
           verify_asset assets/public/assets/kaladrishti-full-logo.svg
-          verify_asset assets/public/assets/kaladrishti-golden-eye.svg\n          verify_asset assets/public/assets/kaladrishti-icon-foreground.svg
+          verify_asset assets/public/assets/kaladrishti-golden-eye.svg
+          verify_asset assets/public/assets/kaladrishti-icon-foreground.svg
           verify_asset assets/public/data/utsav-maharashtra-2027.json
           verify_asset assets/public/data/utsav-hindi-delhi-2027.json
           verify_asset assets/public/data/utsav-kannada-bengaluru-2027.json
