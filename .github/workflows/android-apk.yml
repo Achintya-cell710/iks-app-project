@@ -68,6 +68,7 @@ jobs:
           test -f frontend/dist/assets/kaladrishti-full-logo.svg
           test -f frontend/dist/assets/kaladrishti-golden-eye.svg
           test -f frontend/dist/assets/kaladrishti-icon-foreground.svg
+          test -s frontend/dist/assets/kaladrishti-launcher-original.webp
           test -f frontend/dist/data/utsav-maharashtra-2027.json
           test -f frontend/dist/data/utsav-hindi-delhi-2027.json
           test -f frontend/dist/data/utsav-kannada-bengaluru-2027.json
@@ -116,11 +117,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y imagemagick
           mkdir -p frontend/mobile/icons
-          cp website/assets/kaladrishti-icon-foreground.svg frontend/mobile/kaladrishti-adaptive-foreground.svg
-          # The legacy launcher icon is a complete opaque composition. Adaptive icons
-          # use a separate transparent foreground scaled inside Android's safe zone.
-          convert -background none website/assets/kaladrishti-golden-eye.svg -resize 432x432 -gravity center -background '#080B1B' -alpha remove -alpha off frontend/mobile/icons/ic_launcher.png
-          convert -background none frontend/mobile/kaladrishti-adaptive-foreground.svg -resize 432x432 frontend/mobile/icons/ic_launcher_foreground.png
+          # The uploaded WebP is the single source of truth. Do not edit its artwork.
+          # Fit the complete 3:2 image inside Android's central adaptive safe zone;
+          # only the surrounding canvas is padded to make the required square resource.
+          cp website/assets/kaladrishti-launcher-original.webp frontend/mobile/icons/kaladrishti-launcher-original.webp
+          convert frontend/mobile/icons/kaladrishti-launcher-original.webp -resize 288x288 -gravity center -background none -extent 432x432 frontend/mobile/icons/ic_launcher_foreground.png
+          convert frontend/mobile/icons/kaladrishti-launcher-original.webp -resize 432x432 -gravity center -background '#080B1B' -extent 432x432 frontend/mobile/icons/ic_launcher.png
           for spec in "mdpi 48" "hdpi 72" "xhdpi 96" "xxhdpi 144" "xxxhdpi 192"; do
             set -- $spec
             mkdir -p "frontend/android/app/src/main/res/mipmap-$1"
@@ -142,10 +144,11 @@ jobs:
           cat > frontend/android/app/src/main/res/values/ic_launcher_background.xml <<'EOF'
           <resources><color name="ic_launcher_background">#080B1B</color></resources>
           EOF
-          # Ensure the legacy icon is visibly branded and the adaptive foreground is non-empty.
-          identify frontend/mobile/icons/ic_launcher.png frontend/mobile/icons/ic_launcher_foreground.png
+          identify frontend/mobile/icons/kaladrishti-launcher-original.webp frontend/mobile/icons/ic_launcher.png frontend/mobile/icons/ic_launcher_foreground.png
           test -s frontend/mobile/icons/ic_launcher.png
-          test -s frontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+          test -s frontend/mobile/icons/ic_launcher_foreground.png
+          test "$(identify -format '%wx%h' frontend/mobile/icons/ic_launcher.png)" = "432x432"
+          test "$(identify -format '%wx%h' frontend/mobile/icons/ic_launcher_foreground.png)" = "432x432"
 
       - name: Declare Android location permissions
         run: |
@@ -191,6 +194,7 @@ jobs:
           verify_asset assets/public/assets/kaladrishti-full-logo.svg
           verify_asset assets/public/assets/kaladrishti-golden-eye.svg
           verify_asset assets/public/assets/kaladrishti-icon-foreground.svg
+          verify_asset assets/public/assets/kaladrishti-launcher-original.webp
           verify_asset assets/public/data/utsav-maharashtra-2027.json
           verify_asset assets/public/data/utsav-hindi-delhi-2027.json
           verify_asset assets/public/data/utsav-kannada-bengaluru-2027.json
