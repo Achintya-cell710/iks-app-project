@@ -58,3 +58,37 @@ def test_unexpected_position_calculation_error_is_not_misreported_as_coverage() 
         provider.apparent_geocentric_ecliptic_longitudes(
             datetime(2026, 12, 18, 6, 0, tzinfo=timezone.utc)
         )
+
+
+def test_local_midnight_uses_dst_aware_timezone_boundaries() -> None:
+    from datetime import date
+    from zoneinfo import ZoneInfo
+
+    provider = object.__new__(SkyfieldAstronomyProvider)
+    zone = ZoneInfo("America/New_York")
+
+    before_spring_transition = provider._local_midnight(date(2027, 3, 14), zone)
+    after_spring_transition = provider._local_midnight(date(2027, 3, 15), zone)
+    before_fall_transition = provider._local_midnight(date(2027, 11, 7), zone)
+    after_fall_transition = provider._local_midnight(date(2027, 11, 8), zone)
+
+    assert (after_spring_transition.astimezone(timezone.utc)
+            - before_spring_transition.astimezone(timezone.utc)) == timedelta(hours=23)
+    assert (after_fall_transition.astimezone(timezone.utc)
+            - before_fall_transition.astimezone(timezone.utc)) == timedelta(hours=25)
+
+
+def test_local_midnight_keeps_indian_timezone_offset_stable() -> None:
+    from datetime import date
+    from zoneinfo import ZoneInfo
+
+    provider = object.__new__(SkyfieldAstronomyProvider)
+    zone = ZoneInfo("Asia/Kolkata")
+
+    first = provider._local_midnight(date(2027, 1, 1), zone)
+    following = provider._local_midnight(date(2027, 1, 2), zone)
+
+    assert first.utcoffset() == timedelta(hours=5, minutes=30)
+    assert following.utcoffset() == timedelta(hours=5, minutes=30)
+    assert (following.astimezone(timezone.utc)
+            - first.astimezone(timezone.utc)) == timedelta(hours=24)
