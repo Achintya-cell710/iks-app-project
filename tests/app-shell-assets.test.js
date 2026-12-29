@@ -74,7 +74,7 @@ test("Utsav Darshan script is cache-busted and its external JavaScript parses", 
 
 
 test("Utsav manual calendar picker initializes its state to the visible default", () => {
-  const match = html.match(/<script src=["']([^"']*utsav-darshan\\.js[^"']*)["']/);
+  const match = html.match(/<script src=["']([^"']*utsav-darshan\.js[^"']*)["']/);
   assert.ok(match, "Expected Utsav script reference");
   const source = fs.readFileSync(path.join(root, match[1].split("?")[0]), "utf8");
   assert.match(source, /if\(!manualCalendar\)manualCalendar='marathi';/);
