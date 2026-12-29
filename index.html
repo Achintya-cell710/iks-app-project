@@ -448,6 +448,23 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:foc
 @media(max-width:600px){#s-utsav .utsav-list{grid-template-columns:1fr}#s-utsav .utsav-item{min-height:0}#s-utsav .utsav-summary{-webkit-line-clamp:2}}
 @media(prefers-reduced-motion:reduce){#s-utsav .utsav-item{transition:none}}
 
+
+/* KalaDrishti custom regional-calendar picker and event-detail reveal. */
+.kd-picker{position:relative;min-width:0}
+.kd-picker-label{font-size:11px;color:var(--mut)}
+.kd-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(35,25,49,.92);color:var(--txt);font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.kd-picker-trigger:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.kd-picker-chevron{color:var(--gold);font-size:19px;line-height:1;transition:transform .2s ease}
+.kd-picker.is-open .kd-picker-chevron{transform:rotate(180deg)}
+.kd-picker-menu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;right:0;display:grid;gap:3px;max-height:min(320px,48vh);overflow-y:auto;padding:6px;border:1px solid rgba(255,201,60,.3);border-radius:13px;background:rgba(27,19,38,.98);box-shadow:0 16px 42px rgba(0,0,0,.42);opacity:0;visibility:hidden;transform:translateY(-7px) scale(.985);transform-origin:top center;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.kd-picker.is-open .kd-picker-menu{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.kd-picker-option{display:flex;align-items:center;width:100%;min-height:36px;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--txt);font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.kd-picker-option:hover,.kd-picker-option:focus-visible{background:rgba(179,136,255,.14);border-color:rgba(179,136,255,.25);outline:none}
+.kd-picker-option[aria-selected="true"]{background:rgba(255,201,60,.12);border-color:rgba(255,201,60,.35);color:var(--gold)}
+.utsav-detail{scroll-margin-top:18px}
+.utsav-detail.kd-detail-enter{animation:kd-detail-rise .48s cubic-bezier(.2,.75,.25,1) both}
+@keyframes kd-detail-rise{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.kd-picker-menu,.kd-picker-chevron{transition:none!important}.utsav-detail.kd-detail-enter{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1269,6 +1286,6 @@ setInterval(()=>{now=new Date();today();cal();},60000);
 })();
 // No service worker is shipped yet; avoid registering a missing sw.js resource.
 </script>
-<script src="assets/utsav-darshan.js?v=20261229-selection-fix2"></script>
+<script src="assets/utsav-darshan.js?v=20261229-custom-picker-motion1"></script>
 </body>
 </html>
