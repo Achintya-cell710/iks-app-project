@@ -66,7 +66,8 @@ jobs:
           test -f frontend/dist/assets/utsav-darshan.js
           test -f frontend/dist/assets/frame-pacer.js
           test -f frontend/dist/assets/kaladrishti-full-logo.svg
-          test -f frontend/dist/assets/kaladrishti-golden-eye.svg\n          test -f frontend/dist/assets/kaladrishti-icon-foreground.svg
+          test -f frontend/dist/assets/kaladrishti-golden-eye.svg
+          test -f frontend/dist/assets/kaladrishti-icon-foreground.svg
           test -f frontend/dist/data/utsav-maharashtra-2027.json
           test -f frontend/dist/data/utsav-hindi-delhi-2027.json
           test -f frontend/dist/data/utsav-kannada-bengaluru-2027.json
