@@ -162,3 +162,27 @@ def test_sunrise_day_searches_each_local_calendar_day_window(
     assert windows[2][1] == datetime.combine(local_date + timedelta(days=2), datetime.min.time(), tzinfo=zone)
     assert windows[0][1].astimezone(timezone.utc) - windows[0][0].astimezone(timezone.utc) == timedelta(hours=expected_hours)
     assert isinstance(result, SunriseDayEvents)
+
+
+@pytest.mark.parametrize(
+    ("latitude", "longitude", "timezone_name", "message"),
+    [
+        (90.1, 73.85, "Asia/Kolkata", "latitude_deg"),
+        (-90.1, 73.85, "Asia/Kolkata", "latitude_deg"),
+        (18.52, 180.1, "Asia/Kolkata", "longitude_deg"),
+        (18.52, -180.1, "Asia/Kolkata", "longitude_deg"),
+        (18.52, 73.85, "Not/A_Real_Zone", "valid IANA timezone"),
+    ],
+)
+def test_sunrise_day_rejects_invalid_location_or_timezone(
+    latitude, longitude, timezone_name, message
+) -> None:
+    provider = object.__new__(SkyfieldAstronomyProvider)
+
+    with pytest.raises(ValueError, match=message):
+        provider.sunrise_day(
+            local_date=date(2027, 1, 1),
+            latitude_deg=latitude,
+            longitude_deg=longitude,
+            timezone_name=timezone_name,
+        )
