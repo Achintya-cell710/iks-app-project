@@ -56,17 +56,50 @@
     const status=$('utsav-coverage-status');
     if(status) status.textContent=profileHasData(profile) ? '2027 festival reference · '+dataCache[dataKey(profile)].referenceLocation.city+' · preliminary' : profile ? 'No dataset connected for this profile/location' : 'Select a location or calendar tradition';
   }
+  function createCustomPicker({id,label,items,value,onChange}) {
+    const wrap=document.createElement('div');wrap.className='utsav-setting-row kd-picker';wrap.dataset.picker=id;
+    const labelEl=document.createElement('span');labelEl.className='kd-picker-label';labelEl.textContent=label;
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='kd-picker-trigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+    const valueEl=document.createElement('span');valueEl.className='kd-picker-value';
+    const chevron=document.createElement('span');chevron.className='kd-picker-chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='⌄';
+    trigger.append(valueEl,chevron);
+    const menu=document.createElement('div');menu.className='kd-picker-menu';menu.setAttribute('role','listbox');menu.id=id+'-options';trigger.setAttribute('aria-controls',menu.id);
+    let selected=value;
+    function render(){
+      const active=items.find(item=>item.value===selected)||items[0];
+      valueEl.textContent=active.label;trigger.setAttribute('aria-label',label+': '+active.label);
+      menu.innerHTML='';
+      items.forEach((item,index)=>{
+        const option=document.createElement('button');option.type='button';option.className='kd-picker-option';option.setAttribute('role','option');option.setAttribute('aria-selected',String(item.value===selected));option.textContent=item.label;option.dataset.value=item.value;
+        option.addEventListener('click',()=>{if(selected!==item.value){selected=item.value;render();onChange(selected);}close();trigger.focus();});
+        menu.appendChild(option);
+      });
+    }
+    function open(){document.querySelectorAll('.kd-picker.is-open').forEach(other=>{if(other!==wrap){other.classList.remove('is-open');other.querySelector('.kd-picker-trigger')?.setAttribute('aria-expanded','false');}});wrap.classList.add('is-open');trigger.setAttribute('aria-expanded','true');const current=menu.querySelector('[aria-selected="true"]');if(current)current.focus();}
+    function close(){wrap.classList.remove('is-open');trigger.setAttribute('aria-expanded','false');}
+    trigger.addEventListener('click',()=>wrap.classList.contains('is-open')?close():open());
+    trigger.addEventListener('keydown',event=>{if(event.key==='ArrowDown'||event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
+    menu.addEventListener('keydown',event=>{
+      const options=[...menu.querySelectorAll('.kd-picker-option')],index=options.indexOf(document.activeElement);
+      if(event.key==='Escape'){event.preventDefault();close();trigger.focus();}
+      else if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();options[Math.max(0,Math.min(options.length-1,index+(event.key==='ArrowDown'?1:-1)))].focus();}
+      else if(event.key==='Home'||event.key==='End'){event.preventDefault();(event.key==='Home'?options[0]:options[options.length-1]).focus();}
+    });
+    wrap.append(labelEl,trigger,menu);render();
+    return {element:wrap,setValue(next){selected=next;render();},close};
+  }
   function installCalendarPicker(){
-    const intro=document.querySelector('.utsav-intro'); if(!intro||$('utsav-calendar-settings')) return;
-    const panel=document.createElement('div'); panel.id='utsav-calendar-settings'; panel.className='utsav-calendar-settings';
-    panel.innerHTML='<div class="utsav-setting-row"><label for="utsav-calendar-mode">Calendar selection</label><select id="utsav-calendar-mode"><option value="auto">Automatic · based on location</option><option value="manual">Choose manually</option></select></div><div class="utsav-setting-row" id="utsav-manual-row" hidden><label for="utsav-calendar-profile">Calendar tradition</label><select id="utsav-calendar-profile">'+profiles.map(p=>'<option value="'+p.id+'">'+esc(p.name)+' · '+esc(p.native)+'</option>').join('')+'</select></div><div class="utsav-coverage-status" id="utsav-coverage-status" aria-live="polite"></div>';
+    const intro=document.querySelector('.utsav-intro');if(!intro||$('utsav-calendar-settings'))return;
+    const panel=document.createElement('div');panel.id='utsav-calendar-settings';panel.className='utsav-calendar-settings';
+    const modeItems=[{value:'auto',label:'Automatic · based on location'},{value:'manual',label:'Choose manually'}];
+    if(!manualCalendar)manualCalendar='marathi';
+    const modePicker=createCustomPicker({id:'utsav-calendar-mode',label:'Calendar selection',items:modeItems,value:calendarMode,onChange:value=>{calendarMode=value;profilePicker.element.hidden=value!=='manual';refresh();}});
+    const profilePicker=createCustomPicker({id:'utsav-calendar-profile',label:'Calendar tradition',items:profiles.map(p=>({value:p.id,label:p.name+' · '+p.native})),value:manualCalendar,onChange:value=>{manualCalendar=value;refresh();}});
+    profilePicker.element.hidden=calendarMode!=='manual';
+    panel.append(modePicker.element,profilePicker.element);
+    const status=document.createElement('div');status.className='utsav-coverage-status';status.id='utsav-coverage-status';status.setAttribute('aria-live','polite');panel.appendChild(status);
     intro.appendChild(panel);
-    const mode=$('utsav-calendar-mode'), choice=$('utsav-calendar-profile'), row=$('utsav-manual-row');
-    if(!manualCalendar) manualCalendar='marathi';
-    mode.value=calendarMode; choice.value=manualCalendar;
-    mode.addEventListener('change',()=>{calendarMode=mode.value;row.hidden=calendarMode!=='manual';refresh();});
-    choice.addEventListener('change',()=>{manualCalendar=choice.value;refresh();});
-    row.hidden=calendarMode!=='manual';
+    document.addEventListener('click',event=>{if(!panel.contains(event.target))panel.querySelectorAll('.kd-picker.is-open').forEach(picker=>{picker.classList.remove('is-open');picker.querySelector('.kd-picker-trigger')?.setAttribute('aria-expanded','false');});});
   }
   function categoryLabel(category){
     return ({festival:'Festival',purnima:'Purnima',amavasya:'Amavasya',jayanti:'Jayanti',vrat:'Vrat',observance:'Observance'})[category]||'Observance';
@@ -119,6 +152,13 @@
       cell.title=matches.map(e=>e.name+' — '+e.mr).join('\n');
     });
   }
+  function revealDetails(){
+    const target=$('utsav-detail');if(!target)return;
+    target.classList.remove('kd-detail-enter');
+    void target.offsetWidth;
+    target.classList.add('kd-detail-enter');
+    target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  }
   function clearSelectedDetails(){
     const target=$('utsav-detail');
     if(target){target.textContent='Select an observance below to explore its date, Panchang context and source.';delete target.dataset.eventId;}
@@ -134,7 +174,7 @@
     });
     document.addEventListener('click',e=>{
       const button=e.target.closest('[data-utsav-index]');if(!button||!profileHasData(activeProfile()))return;
-      calendarData=dataCache[dataKey(activeProfile())];const item=calendarData.events[Number(button.dataset.utsavIndex)];if(item){details(item);renderLists();}
+      calendarData=dataCache[dataKey(activeProfile())];const item=calendarData.events[Number(button.dataset.utsavIndex)];if(item){details(item);renderLists();revealDetails();}
       if($('s-utsav')&&!$('s-utsav').classList.contains('on')&&typeof activateScreen==='function')activateScreen('utsav');
     });
     const nav=document.querySelector('.nav button[data-s="utsav"]');if(nav)nav.addEventListener('click',refresh);
@@ -142,7 +182,7 @@
     const cal=$('cal');if(cal)cal.addEventListener('click',e=>{
       const cell=e.target.closest('.cell');if(!cell||!profileHasData(activeProfile()))return;
       const iso=cur.getFullYear()+'-'+String(cur.getMonth()+1).padStart(2,'0')+'-'+String(Number(cell.dataset.d)).padStart(2,'0');
-      const item=calendarData.events.find(x=>x.date===iso);if(item){details(item);renderLists();}
+      const item=calendarData.events.find(x=>x.date===iso);if(item){details(item);renderLists();revealDetails();}
     });
     // Location can be resolved asynchronously after GPS permission is granted.
     // Re-render regional calendar selection only after the canonical location state is saved.
