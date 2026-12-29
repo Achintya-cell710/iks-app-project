@@ -41,3 +41,14 @@ test("every event source ID resolves to the shared source registry", () => {
     }
   }
 });
+
+test("regional Utsav events are ordered chronologically for predictable list rendering", () => {
+  for (const { name, data } of datasets) {
+    for (let index = 1; index < data.events.length; index += 1) {
+      assert.ok(
+        data.events[index - 1].date <= data.events[index].date,
+        name + " events must be chronological: " + data.events[index - 1].id + " precedes " + data.events[index].id
+      );
+    }
+  }
+});
