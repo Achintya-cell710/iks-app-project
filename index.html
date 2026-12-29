@@ -424,6 +424,30 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:foc
 @media (prefers-reduced-transparency:reduce){
   .chip,.card,.nav,.sw,.nk-modal{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* Utsav Darshan: clearer event hierarchy and source context. */
+#s-utsav .utsav-intro .note{max-width:72ch;line-height:1.55}
+#s-utsav .utsav-calendar-settings{background:rgba(12,8,22,.16);border-radius:12px;padding:12px;margin-top:14px}
+#s-utsav .utsav-coverage-status{color:var(--mut);font-size:11px}
+#s-utsav .utsav-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+#s-utsav .utsav-item{align-items:start;min-height:116px}
+#s-utsav .utsav-item[aria-pressed="true"]{border-color:var(--gold);background:rgba(255,201,60,.075);box-shadow:0 0 0 1px rgba(255,201,60,.12)}
+#s-utsav .utsav-item-copy{min-width:0}
+#s-utsav .utsav-summary{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-size:10px;line-height:1.45;margin-top:6px}
+#s-utsav .utsav-detail{margin-top:8px;padding:14px;background:rgba(255,255,255,.025)}
+#s-utsav .utsav-detail-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#s-utsav .utsav-status{flex:none;border:1px solid rgba(255,201,60,.35);border-radius:99px;padding:4px 7px;color:var(--gold);font-size:8px;letter-spacing:.06em}
+#s-utsav .utsav-detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+#s-utsav .utsav-detail-facts span{min-width:0;padding:9px;border:1px solid var(--line);border-radius:10px}
+#s-utsav .utsav-detail-facts small{display:block;color:var(--mut);font-size:8px;letter-spacing:.07em;margin-bottom:4px}
+#s-utsav .utsav-detail-facts strong{display:block;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+#s-utsav .utsav-description{font-size:12px;line-height:1.6;margin:12px 0 8px}
+#s-utsav .utsav-caution{font-size:10px;line-height:1.55;color:var(--mut);border-left:2px solid var(--gold);padding-left:9px;margin:10px 0}
+#s-utsav .utsav-source{display:inline-block;color:var(--cy);font-size:10px;line-height:1.5;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+#s-utsav .utsav-detail-panel>small{letter-spacing:.08em}
+@media(max-width:600px){#s-utsav .utsav-list{grid-template-columns:1fr}#s-utsav .utsav-item{min-height:0}#s-utsav .utsav-summary{-webkit-line-clamp:2}}
+@media(prefers-reduced-motion:reduce){#s-utsav .utsav-item{transition:none}}
+
 </style>
 </head>
 <body>
@@ -521,7 +545,7 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:foc
   <section class="screen" id="s-utsav">
     <div class="utsav-intro"><div class="utsav-kicker">MAHARASHTRA · २०२७</div><h2 style="margin:5px 0 4px">उत्सव दर्शन</h2><p class="note" style="margin:0">Festivals, vrat, Purnima and Jayanti — rooted in the Marathi calendar for Pune. Dates are curated for 2027 and may vary by location or tradition.</p></div>
     <div class="utsav-filters" id="utsav-filters" aria-label="Filter observances"><button type="button" data-utsav-filter="all" aria-pressed="true">All</button><button type="button" data-utsav-filter="festival" aria-pressed="false">Festivals · सण</button><button type="button" data-utsav-filter="purnima" aria-pressed="false">Purnima · पौर्णिमा</button><button type="button" data-utsav-filter="amavasya" aria-pressed="false">Amavasya · अमावस्या</button><button type="button" data-utsav-filter="jayanti" aria-pressed="false">Jayanti · जयंती</button><button type="button" data-utsav-filter="vrat" aria-pressed="false">Vrat · व्रत</button></div>
-    <div class="card" style="margin-bottom:12px"><small>SELECTED OBSERVANCE · निवडलेला सण</small><div id="utsav-detail" class="utsav-detail">Choose an observance to see its date and Panchang context.</div></div><div class="utsav-list" id="utsav-list"></div><p class="note" style="margin-top:14px">Calendar reference: Drik Panchang Marathi Calendar for Pune, 2027. This is a curated reference list, not a live Panchang calculation. Verify local tithi, sunrise and muhurta before planning rituals.</p>
+    <div class="card utsav-detail-panel" style="margin-bottom:12px"><small>OBSERVANCE DETAILS · सणाची माहिती</small><div id="utsav-detail" class="utsav-detail">Select an observance below to explore its date, Panchang context and source.</div></div><div class="utsav-list" id="utsav-list"></div><p class="note" style="margin-top:14px">Calendar reference: Drik Panchang Marathi Calendar for Pune, 2027. This is a curated reference list, not a live Panchang calculation. Verify local tithi, sunrise and muhurta before planning rituals.</p>
   </section>
 
   <section class="screen" id="s-eras">
