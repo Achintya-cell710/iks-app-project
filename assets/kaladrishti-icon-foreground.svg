@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="eye" x1="0" y1=".5" x2="1" y2=".5"><stop offset="0" stop-color="#a45ce5"/><stop offset=".42" stop-color="#f2a65a"/><stop offset=".7" stop-color="#ffd36b"/><stop offset="1" stop-color="#ff9d32"/></linearGradient><linearGradient id="ring"><stop stop-color="#ffdc7c"/><stop offset="1" stop-color="#f59b24"/></linearGradient></defs>
+  <g fill="#ffd77d">
+    <circle cx="512" cy="90" r="8"/><circle cx="690" cy="140" r="8"/><circle cx="830" cy="280" r="8"/><circle cx="890" cy="512" r="8"/><circle cx="830" cy="744" r="8"/><circle cx="690" cy="884" r="8"/><circle cx="512" cy="934" r="8"/><circle cx="334" cy="884" r="8"/><circle cx="194" cy="744" r="8"/><circle cx="134" cy="512" r="8"/><circle cx="194" cy="280" r="8"/><circle cx="334" cy="140" r="8"/>
+  </g>
+  <path d="M130 512 Q512 235 894 512 Q512 789 130 512Z" fill="none" stroke="url(#eye)" stroke-width="22"/>
+  <circle cx="512" cy="512" r="145" fill="#120d20" stroke="url(#ring)" stroke-width="17"/>
+  <path d="M535 405 A112 112 0 1 0 535 619 A88 88 0 1 1 535 405Z" fill="#fff0bc"/>
+</svg>

@@ -66,7 +66,7 @@ jobs:
           test -f frontend/dist/assets/utsav-darshan.js
           test -f frontend/dist/assets/frame-pacer.js
           test -f frontend/dist/assets/kaladrishti-full-logo.svg
-          test -f frontend/dist/assets/kaladrishti-golden-eye.svg
+          test -f frontend/dist/assets/kaladrishti-golden-eye.svg\n          test -f frontend/dist/assets/kaladrishti-icon-foreground.svg
           test -f frontend/dist/data/utsav-maharashtra-2027.json
           test -f frontend/dist/data/utsav-hindi-delhi-2027.json
           test -f frontend/dist/data/utsav-kannada-bengaluru-2027.json
@@ -115,15 +115,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y imagemagick
           mkdir -p frontend/mobile/icons
-          cat > frontend/mobile/kaladrishti-adaptive-foreground.svg <<'EOF'
-          <svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 1024 1024">
-            <g transform="translate(90 90) scale(0.82)">
-              <path d="M170 512 Q512 215 854 512 Q512 809 170 512Z" fill="none" stroke="#E8B84F" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="512" cy="512" r="112" fill="#E8B84F"/>
-              <circle cx="512" cy="512" r="43" fill="#080B1B"/>
-            </g>
-          </svg>
-          EOF
+          cp website/assets/kaladrishti-icon-foreground.svg frontend/mobile/kaladrishti-adaptive-foreground.svg
           # The legacy launcher icon is a complete opaque composition. Adaptive icons
           # use a separate transparent foreground scaled inside Android's safe zone.
           convert -background none website/assets/kaladrishti-golden-eye.svg -resize 432x432 -gravity center -background '#080B1B' -alpha remove -alpha off frontend/mobile/icons/ic_launcher.png
@@ -196,7 +188,7 @@ jobs:
           verify_asset assets/public/assets/utsav-darshan.js
           verify_asset assets/public/assets/frame-pacer.js
           verify_asset assets/public/assets/kaladrishti-full-logo.svg
-          verify_asset assets/public/assets/kaladrishti-golden-eye.svg
+          verify_asset assets/public/assets/kaladrishti-golden-eye.svg\n          verify_asset assets/public/assets/kaladrishti-icon-foreground.svg
           verify_asset assets/public/data/utsav-maharashtra-2027.json
           verify_asset assets/public/data/utsav-hindi-delhi-2027.json
           verify_asset assets/public/data/utsav-kannada-bengaluru-2027.json
