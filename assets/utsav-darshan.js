@@ -50,7 +50,7 @@
     const heading=document.querySelector('#s-utsav .utsav-intro h2');
     if(heading) heading.textContent=profile?profile.native:'उत्सव दर्शन';
     const introNote=document.querySelector('#s-utsav .utsav-intro .note');
-    if(introNote) introNote.textContent=profile ? 'Explore festivals, tithis and observances from the selected regional calendar. The reference city and source are shown with each event; local customs may differ.' : 'Choose a location or calendar tradition to explore regional observances. Unsupported regions are never filled with another region’s dates.');
+    if(introNote) introNote.textContent=profile ? 'Explore festivals, tithis and observances from the selected regional calendar. The reference city and source are shown with each event; local customs may differ.' : 'Choose a location or calendar tradition to explore regional observances. Unsupported regions are never filled with another region’s dates.';
     if(kicker) kicker.textContent=(profile?profile.name.toUpperCase():'INDIAN REGIONAL CALENDARS')+' · '+(calendarMode==='auto'?'AUTO':'MANUAL');
     if(homeHeading) homeHeading.textContent=profile?'UPCOMING · '+profile.name.toUpperCase():'UPCOMING OBSERVANCES · आगामी पर्व';
     const status=$('utsav-coverage-status');
