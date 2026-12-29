@@ -101,3 +101,19 @@ test("selecting a Utsav event scrolls to its animated detail panel with reduced-
   assert.ok(html.includes("@keyframes kd-detail-rise"));
   assert.ok(html.includes("@media(prefers-reduced-motion:reduce){.kd-picker-menu"));
 });
+
+
+test("approved crescent-eye artwork is the web and Android launcher icon", () => {
+  const icon = fs.readFileSync(path.join(root, "assets/kaladrishti-golden-eye.svg"), "utf8");
+  const foreground = fs.readFileSync(path.join(root, "assets/kaladrishti-icon-foreground.svg"), "utf8");
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  const workflow = fs.readFileSync(path.join(root, ".github/workflows/android-apk.yml"), "utf8");
+  assert.match(icon, /fff0bc/i, "Launcher icon must contain the cream crescent");
+  assert.match(icon, /Q512 235 894 512 Q512 789 130 512Z/, "Launcher icon must contain the full eye outline");
+  assert.doesNotMatch(icon, /<text|golden patch/i);
+  assert.match(foreground, /fff0bc/i, "Adaptive foreground must contain the crescent");
+  assert.ok(manifest.icons.some((item) => item.src === "assets/kaladrishti-golden-eye.svg"));
+  assert.ok(workflow.includes("website/assets/kaladrishti-golden-eye.svg"));
+  assert.ok(workflow.includes("website/assets/kaladrishti-icon-foreground.svg"));
+  assert.ok(workflow.includes("verify_asset assets/public/assets/kaladrishti-icon-foreground.svg"));
+});
