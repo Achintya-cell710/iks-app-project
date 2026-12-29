@@ -64,7 +64,7 @@ test("tablet city search keeps the search view in normal flow and refreshes resu
 test("Utsav Darshan script is cache-busted and its external JavaScript parses", () => {
   const match = html.match(/<script src=["']([^"']*utsav-darshan\.js[^"']*)["']/);
   assert.ok(match, "Utsav Darshan script must be loaded");
-  assert.match(match[1], /[?&]v=20261229-selection-fix2$/, "Utsav script URL must change when its implementation changes");
+  assert.match(match[1], /[?&]v=20261229-custom-picker-motion1$/, "Utsav script URL must change when its implementation changes");
   const scriptPath = match[1].split("?")[0];
   const source = fs.readFileSync(path.join(root, scriptPath), "utf8");
   assert.doesNotThrow(() => new Function(source), "Utsav Darshan script must parse");
@@ -79,4 +79,24 @@ test("Utsav manual calendar picker initializes its state to the visible default"
   const source = fs.readFileSync(path.join(root, match[1].split("?")[0]), "utf8");
   assert.match(source, /if\(!manualCalendar\) manualCalendar='marathi';\s*mode\.value=calendarMode; choice\.value=manualCalendar;/);
   assert.match(source, /return calendarMode==='manual' \? profiles\.find\(p=>p\.id===manualCalendar\) : autoProfile\(\);/);
+});
+
+
+test("Utsav uses accessible custom calendar pickers instead of native select controls", () => {
+  const source = fs.readFileSync(path.join(root, "assets/utsav-darshan.js"), "utf8");
+  assert.match(source, /function createCustomPicker\(/);
+  assert.match(source, /setAttribute\('role','listbox'\)/);
+  assert.match(source, /setAttribute\('role','option'\)/);
+  assert.match(source, /event\.key==='Escape'/);
+  assert.match(source, /event\.key==='ArrowDown'/);
+  assert.doesNotMatch(source, /createElement\('select'\)/);
+});
+
+test("selecting a Utsav event scrolls to its animated detail panel with reduced-motion support", () => {
+  const source = fs.readFileSync(path.join(root, "assets/utsav-darshan.js"), "utf8");
+  assert.match(source, /function revealDetails\(/);
+  assert.match(source, /scrollIntoView\(\{behavior:window\.matchMedia/);
+  assert.match(source, /revealDetails\(\)/);
+  assert.ok(html.includes("@keyframes kd-detail-rise"));
+  assert.ok(html.includes("@media(prefers-reduced-motion:reduce){.kd-picker-menu"));
 });
