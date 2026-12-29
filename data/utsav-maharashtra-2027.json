@@ -145,19 +145,6 @@
       ]
     },
     {
-      "id": "dhulivandan",
-      "date": "2027-03-22",
-      "name": "Dhulivandan / Rangwali Holi",
-      "mr": "धुळवड / रंगपंचमीपूर्व होळी",
-      "category": "festival",
-      "tithi": "Phalguna Krishna Pratipada",
-      "description": "The Maharashtra colour celebration observed after Holika Dahan. Some general calendars label this day Holi; the Marathi calendar commonly calls it Dhulivandan.",
-      "sourceStatus": "preliminary",
-      "sourceIds": [
-        "drik-panchang"
-      ]
-    },
-    {
       "id": "phalguna-purnima",
       "date": "2027-03-21",
       "name": "Phalguna Purnima",
@@ -165,6 +152,19 @@
       "category": "purnima",
       "tithi": "Phalguna Shukla Purnima",
       "description": "Phalguna Shukla Purnima tithi associated with Holika Dahan; the tithi continues into March 22 in the Pune reference. The observance date is March 21.",
+      "sourceStatus": "preliminary",
+      "sourceIds": [
+        "drik-panchang"
+      ]
+    },
+    {
+      "id": "dhulivandan",
+      "date": "2027-03-22",
+      "name": "Dhulivandan / Rangwali Holi",
+      "mr": "धुळवड / रंगपंचमीपूर्व होळी",
+      "category": "festival",
+      "tithi": "Phalguna Krishna Pratipada",
+      "description": "The Maharashtra colour celebration observed after Holika Dahan. Some general calendars label this day Holi; the Marathi calendar commonly calls it Dhulivandan.",
       "sourceStatus": "preliminary",
       "sourceIds": [
         "drik-panchang"
