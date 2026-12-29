@@ -59,3 +59,15 @@ test("tablet city search keeps the search view in normal flow and refreshes resu
   assert.ok(html.includes("visualViewport.addEventListener('resize',()=>{if(!SW.hidden"));
   assert.ok(html.includes("requestAnimationFrame(()=>{syncSheetViewport();rs(q.value)})"));
 });
+
+
+test("Utsav Darshan script is cache-busted and its external JavaScript parses", () => {
+  const match = html.match(/<script src=["']([^"']*utsav-darshan\.js[^"']*)["']/);
+  assert.ok(match, "Utsav Darshan script must be loaded");
+  assert.match(match[1], /[?&]v=20261229-selection-fix2$/, "Utsav script URL must change when its implementation changes");
+  const scriptPath = match[1].split("?")[0];
+  const source = fs.readFileSync(path.join(root, scriptPath), "utf8");
+  assert.doesNotThrow(() => new Function(source), "Utsav Darshan script must parse");
+  assert.match(source, /function installCalendarPicker\(/, "Calendar selector must be initialized");
+  assert.match(source, /function renderLists\(/, "Observance list must be rendered");
+});
