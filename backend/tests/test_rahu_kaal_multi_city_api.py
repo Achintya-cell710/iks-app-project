@@ -42,4 +42,4 @@ def test_selected_city_rejects_invalid_coordinates():
         "date": "2027-01-04", "latitude": "91", "longitude": "72",
         "timezone": "Asia/Kolkata",
     })
-    assert response.status_code == 422
+    assert response.status_code == 400
