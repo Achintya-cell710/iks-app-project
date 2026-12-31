@@ -10,5 +10,5 @@
   <path d="M280 390 Q512 205 744 390 Q512 575 280 390Z" fill="none" stroke="url(#eyeGold)" stroke-width="17" stroke-linejoin="round"/>
   <circle cx="512" cy="390" r="91" fill="#14091F" stroke="#FFC93C" stroke-width="13"/>
   <path d="M525 331 A65 65 0 1 0 525 449 A51 51 0 1 1 525 331Z" fill="#FFF0B8"/>
-  <text x="512" y="790" text-anchor="middle" fill="url(#wordGold)" font-family="'Noto Sans Devanagari', sans-serif" font-size="112" font-weight="700">कालदृष्टि</text>
+  <text x="512" y="790" text-anchor="middle" fill="url(#wordGold)" font-family="'Noto Sans Devanagari', sans-serif" font-size="112" font-weight="700">कालदृष्टी</text>
 </svg>
