@@ -18,7 +18,17 @@ test("all local HTML src and href assets exist", () => {
   }
 });
 
-test("brand name is consistent across web and Android display metadata", () => {\n  const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));\n  const workflow = fs.readFileSync(path.join(root, ".github/workflows/android-apk.yml"), "utf8");\n  assert.equal(manifest.name, "KalaDrushti · कालदृष्टी");\n  assert.match(html, /<title>KalaDrushti · कालदृष्टी<\\/title>/);\n  assert.ok(workflow.includes(\x27"appName":"KalaDrushti"\x27));\n  assert.ok(workflow.includes("application: label=\x27KalaDrushti\x27"));\n  assert.ok(workflow.includes(\x27"appId":"in.kaladrishti.app"\x27), "Keep the existing Android application ID for upgrade compatibility");\n});\n\ntest("every declared manifest icon exists", () => {
+test("brand name is consistent across web and Android display metadata", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  const workflow = fs.readFileSync(path.join(root, ".github/workflows/android-apk.yml"), "utf8");
+  assert.equal(manifest.name, "KalaDrushti · कालदृष्टी");
+  assert.ok(html.includes("<title>KalaDrushti · कालदृष्टी</title>"));
+  assert.ok(workflow.includes('"appName":"KalaDrushti"'));
+  assert.ok(workflow.includes("application: label='KalaDrushti'"));
+  assert.ok(workflow.includes('"appId":"in.kaladrishti.app"'), "Keep the existing Android application ID for upgrade compatibility");
+});
+
+test("every declared manifest icon exists", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   for (const icon of manifest.icons || []) {
     assert.ok(fs.existsSync(path.join(root, icon.src)), "Missing manifest icon: " + icon.src);
