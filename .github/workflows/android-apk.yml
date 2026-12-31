@@ -137,6 +137,26 @@ jobs:
         working-directory: frontend
         run: npx cap add android
 
+      - name: Verify Android hardware acceleration is enabled
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          path = Path("frontend/android/app/src/main/AndroidManifest.xml")
+          manifest = path.read_text()
+          match = re.search(r"<application\\b[^>]*>", manifest, re.S)
+          assert match, "Android application manifest element is missing"
+          tag = match.group(0)
+          setting = re.search(r'android:hardwareAccelerated="(true|false)"', tag)
+          if setting and setting.group(1) == "false":
+              raise SystemExit("Android hardware acceleration is explicitly disabled")
+          if not setting:
+              tag = tag[:-1] + ' android:hardwareAccelerated="true">'
+              manifest = manifest[:match.start()] + tag + manifest[match.end():]
+              path.write_text(manifest)
+          print("Android application hardware acceleration is enabled.")
+          PY
+
       - name: Generate KalaDrishti launcher icon assets
         run: |
           sudo apt-get update
@@ -233,6 +253,8 @@ jobs:
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
           test -x "$AAPT"
           "$AAPT" dump badging "$APK" > /tmp/apk-badging.txt
+          "$AAPT" dump xmltree "$APK" AndroidManifest.xml > /tmp/apk-manifest.txt
+          grep -q 'android:hardwareAccelerated.*true' /tmp/apk-manifest.txt
           grep -q "package: name='in.kaladrishti.app'" /tmp/apk-badging.txt
           grep -q "application: label='KalaDrishti'" /tmp/apk-badging.txt
           grep -q "application-icon-" /tmp/apk-badging.txt
