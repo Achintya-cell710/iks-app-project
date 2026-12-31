@@ -117,3 +117,10 @@ test("web identity artwork and original Android launcher source are retained", (
 test("welcome splash is removed from rendering after its exit transition", () => {
   assert.match(html, /setTimeout\(\(\)=>\{sp\.style\.display='none'\},1000\)/);
 });
+
+test("continuous starfield animation waits until the welcome transition and initial paint settle", () => {
+  assert.match(html, /kaladrishti:startup-ready/);
+  assert.match(html, /requestAnimationFrame\(\(\)=>requestAnimationFrame\(\(\)=>window\.dispatchEvent\(new Event\('kaladrishti:startup-ready'\)\)\)\)/);
+  assert.match(html, /window\.addEventListener\('kaladrishti:startup-ready',start,\{once:true\}\)/);
+  assert.doesNotMatch(html, /\n  start\(\);\n\}\)\(\);\n\n\/\/ Pause decorative SVG motion/);
+});
