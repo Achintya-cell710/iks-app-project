@@ -516,11 +516,11 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:foc
       <small>SUNRISE & SUNSET</small>
       <div class="solar-times"><div><span>☀ Sunrise</span><b id="solar-rise">—</b></div><div><span>☾ Sunset</span><b id="solar-set">—</b></div></div>
       <div class="rahu-panel" id="rahu-panel" hidden aria-live="polite">
-        <div class="rahu-heading"><span>☾ RAHU KAAL</span><small id="rahu-status">PUNE · DAILY WINDOW</small></div>
+        <div class="rahu-heading"><span>☾ RAHU KAAL</span><small id="rahu-status">LOCATION · DAILY WINDOW</small></div>
         <div class="rahu-times"><strong id="rahu-start">—</strong><span>to</span><strong id="rahu-end">—</strong></div>
         <div class="rahu-track" role="img" aria-label="Rahu Kaal position within the daylight period"><span class="rahu-track-fill"></span><i id="rahu-marker"></i></div>
         <div class="rahu-track-labels"><span>Sunrise</span><span>Sunset</span></div>
-        <p class="rahu-note">Pune prototype estimate · calculated as the weekday-specific eighth of daytime. Verify against an approved Panchang before religious use.</p>
+        <p class="rahu-note">Location-specific preview estimate · calculated from the selected location’s approximate sunrise-to-sunset interval. Not validated for religious use.</p>
       </div>
     </div>
     <h2 class="today-section-title">Today's Panchang</h2>
@@ -1086,8 +1086,9 @@ function solarTimesUtc(year,month,day,latitude,longitude){
   return {sunrise:make(noon-4*ha),sunset:make(noon+4*ha)};
 }
 function renderSolarCard(){
-  const rise=$('#solar-rise'),set=$('#solar-set'),loc=currentLocation;
+  const rise=$('#solar-rise'),set=$('#solar-set'),loc=currentLocation,panel=$('#rahu-panel');
   if(!rise||!set)return;
+  if(panel)panel.hidden=true;
   if(!loc||!Number.isFinite(+loc.lat)||!Number.isFinite(+loc.lon)){
     rise.textContent=set.textContent='—';return;
   }
@@ -1095,21 +1096,19 @@ function renderSolarCard(){
   const parts=zonedDateParts(todayNow,tz),solar=solarTimesUtc(parts.year,parts.month,parts.day,+loc.lat,+loc.lon);
   if(!solar){rise.textContent=set.textContent='—';return;}
   rise.textContent=clockTime(solar.sunrise,tz);set.textContent=clockTime(solar.sunset,tz);
-  const panel=$('#rahu-panel');
   if(panel){
-    const isPune=String(loc.name||'').trim().toLowerCase()==='pune';
-    panel.hidden=!isPune;
-    if(isPune){
-      const segments=[8,2,7,5,6,4,3];
-      const segment=segments[new Date(Date.UTC(parts.year,parts.month-1,parts.day)).getUTCDay()];
-      const daylight=solar.sunset-solar.sunrise;
-      const start=new Date(+solar.sunrise+daylight*(segment-1)/8);
-      const end=new Date(+solar.sunrise+daylight*segment/8);
-      $('#rahu-start').textContent=clockTime(start,tz);
-      $('#rahu-end').textContent=clockTime(end,tz);
-      $('#rahu-marker').style.left=((segment-1)/8*100)+'%';
-      $('#rahu-status').textContent='PUNE · '+segment+' OF 8 DAYTIME SEGMENTS';
-    }
+    // Rahu Kaal uses the weekday-specific eighth of this location's local daylight.
+    // Solar boundaries here are the app's existing approximate solar-position results.
+    const segments=[8,2,7,5,6,4,3];
+    const segment=segments[new Date(Date.UTC(parts.year,parts.month-1,parts.day)).getUTCDay()];
+    const daylight=solar.sunset-solar.sunrise;
+    const start=new Date(+solar.sunrise+daylight*(segment-1)/8);
+    const end=new Date(+solar.sunrise+daylight*segment/8);
+    $('#rahu-start').textContent=clockTime(start,tz);
+    $('#rahu-end').textContent=clockTime(end,tz);
+    $('#rahu-marker').style.left=((segment-1)/8*100)+'%';
+    $('#rahu-status').textContent=(loc.name||'SELECTED LOCATION').toUpperCase()+' · '+segment+' OF 8 DAYTIME SEGMENTS';
+    panel.hidden=false;
   }
 }
 function clockTime(date,timeZone){
