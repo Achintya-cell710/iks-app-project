@@ -102,6 +102,15 @@ class PreviewSolarEvents(BaseModel):
     sunset: str
     next_sunrise: str
 
+class PreviewRahuKaal(BaseModel):
+    local_date: Date
+    timezone: str
+    segment: int = Field(ge=1, le=8)
+    starts_at: str
+    ends_at: str
+    duration_minutes: float = Field(gt=0)
+    status: Literal["preview_only_unapproved"]
+
 class PreviewCurrentLimbs(BaseModel):
     tithi_index: int = Field(ge=1, le=30)
     karana_index: int = Field(ge=1, le=60)
@@ -132,6 +141,7 @@ class PanchangPreviewResponse(BaseModel):
     location: PreviewLocation
     convention: PreviewConvention
     solar_events: PreviewSolarEvents
+    rahu_kaal: PreviewRahuKaal
     current: PreviewCurrentLimbs
     udaya: PreviewUdaya
     transitions: list[PreviewTransition]

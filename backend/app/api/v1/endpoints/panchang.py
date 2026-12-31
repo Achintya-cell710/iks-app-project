@@ -112,6 +112,7 @@ def preview_panchang(
     from app.calculations.sunrise_tithi import SunriseDayIntervalError
     from app.calculations.response_assembler import assemble_calculation_metadata
     from app.calculations.vara import vara_at_sunrise
+    from app.calculations.rahu_kaal import calculate_rahu_kaal, serialize_rahu_kaal
     settings = get_settings()
     if not settings.panchang_preview_enabled:
         return error_response(404, "PREVIEW_DISABLED", "Panchang preview is disabled.")
@@ -135,6 +136,9 @@ def preview_panchang(
             ayanamsha_at=lambda _instant: ayanamsha_deg,
         )
         vara = vara_at_sunrise(date, timezone)
+        rahu_kaal = serialize_rahu_kaal(calculate_rahu_kaal(
+            date, result.tropical.sunrise_utc, result.tropical.sunset_utc, timezone
+        ))
         payload = assemble_calculation_metadata(
             result, vara, local_date=date, timezone_name=timezone,
             latitude_deg=latitude, longitude_deg=longitude,
@@ -142,6 +146,7 @@ def preview_panchang(
             ayanamsha_name=f"explicit-preview-offset-{ayanamsha_deg:g}-degrees",
         )
         payload["convention"]["status"] = "preview_only_unapproved"
+        payload["rahu_kaal"] = rahu_kaal
         payload["warnings"] = [
             {"code": "PREVIEW_ONLY", "message": "Not an approved Panchang profile; do not use for religious observance or production display."},
             {"code": "EXPLICIT_AYANAMSHA_OFFSET", "message": "The supplied constant offset is for software integration testing only; it is not a validated ayanamsha model."},
