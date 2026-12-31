@@ -254,7 +254,7 @@ jobs:
           test -x "$AAPT"
           "$AAPT" dump badging "$APK" > /tmp/apk-badging.txt
           "$AAPT" dump xmltree "$APK" AndroidManifest.xml > /tmp/apk-manifest.txt
-          grep -q 'android:hardwareAccelerated.*true' /tmp/apk-manifest.txt
+          grep -Eq 'android:hardwareAccelerated.*(true|0xffffffff)' /tmp/apk-manifest.txt
           grep -q "package: name='in.kaladrishti.app'" /tmp/apk-badging.txt
           grep -q "application: label='KalaDrishti'" /tmp/apk-badging.txt
           grep -q "application-icon-" /tmp/apk-badging.txt
