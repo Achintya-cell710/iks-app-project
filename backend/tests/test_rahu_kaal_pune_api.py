@@ -12,7 +12,7 @@ client = TestClient(app)
 
 def test_pune_endpoint_fails_closed_when_astronomy_provider_missing(monkeypatch):
     monkeypatch.setattr(rahu_endpoint, "get_astronomy_provider", lambda: None)
-    response = client.get("/api/v1/rahu-kaal/pune", params={"date": "2027-01-04"})
+    response = client.get("/api/v1/panchang/rahu-kaal/pune", params={"date": "2027-01-04"})
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "ASTRONOMY_PROVIDER_UNAVAILABLE"
 
@@ -31,7 +31,7 @@ def test_pune_endpoint_returns_preview_from_local_provider(monkeypatch):
             )
 
     monkeypatch.setattr(rahu_endpoint, "get_astronomy_provider", lambda: FakeProvider())
-    response = client.get("/api/v1/rahu-kaal/pune", params={"date": "2027-01-04"})
+    response = client.get("/api/v1/panchang/rahu-kaal/pune", params={"date": "2027-01-04"})
     assert response.status_code == 200
     body = response.json()
     assert body["location"]["city"] == "Pune"
@@ -43,5 +43,5 @@ def test_pune_endpoint_returns_preview_from_local_provider(monkeypatch):
 
 
 def test_pune_endpoint_rejects_invalid_date():
-    response = client.get("/api/v1/rahu-kaal/pune", params={"date": "not-a-date"})
+    response = client.get("/api/v1/panchang/rahu-kaal/pune", params={"date": "not-a-date"})
     assert response.status_code == 400
