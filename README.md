@@ -1,6 +1,6 @@
-# IKS App Project
+# KalaDrushti — IKS App Project
 
-A team project exploring Indian astronomy, the Panchang system, calendrical traditions and related Indian Knowledge System topics.
+KalaDrushti is a team project exploring Indian astronomy, the Panchang system, calendrical traditions and related Indian Knowledge System topics. The approved brand wordmark is **KalaDrushti (कालदृष्टी)**.
 
 ## Shared project context
 
