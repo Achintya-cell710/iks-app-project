@@ -1,6 +1,18 @@
 name: Android APK
 
 on:
+  push:
+    branches:
+      - perf/android-animation-webview
+    paths:
+      - '.github/android/**'
+      - '.github/workflows/android-apk.yml'
+      - 'assets/**'
+      - 'data/**'
+      - 'index.html'
+      - 'js/**'
+      - 'manifest.json'
+      - 'tests/**'
   pull_request:
     branches:
       - main
