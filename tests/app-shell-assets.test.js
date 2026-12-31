@@ -112,3 +112,8 @@ test("web identity artwork and original Android launcher source are retained", (
   assert.ok(workflow.includes("kaladrishti-launcher-original.webp"), "Android packaging must use the user-approved original artwork");
   assert.ok(fs.existsSync(path.join(root, "assets/kaladrishti-launcher-original.webp")));
 });
+
+
+test("welcome eye glow animation is paused after the splash has exited", () => {
+  assert.match(html, /setTimeout\(\(\)=>\{const eye=sp\.querySelector\('\.eye'\);if\(eye\)eye\.style\.animationPlayState='paused'\},1000\)/);
+});
