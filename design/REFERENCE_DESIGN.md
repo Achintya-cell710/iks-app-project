@@ -1,4 +1,4 @@
-# UI/UX Reference — KalaDrishti Prototype
+# UI/UX Reference — KalaDrushti Prototype
 
 This document records the visual direction supplied by the project lead in the HTML prototype `kaladrishti.html`. It is a design reference for the UI/UX workstream, not a final approved design system or a source of authoritative Panchang data.
 
@@ -8,7 +8,7 @@ This document records the visual direction supplied by the project lead in the H
 - Cosmic / celestial visual language with a dark indigo night-sky background.
 - Elegant, educational and atmospheric rather than a dense traditional almanac.
 - Blend Indian calendar concepts with modern astronomy visualisations.
-- The product name shown in the prototype is **KalaDrishti / कालदृष्टि**. Treat it as the current design label, but do not assume the final product naming decision has been formally approved unless the project lead confirms it.
+- The product name shown in the prototype is **KalaDrushti / कालदृष्टी**. The project lead has since approved **KalaDrushti** as the permanent product name. Preserve the approved visual design; this is a naming update, not a redesign.
 
 ## 2. Visual system from the reference
 

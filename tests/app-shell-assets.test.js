@@ -18,6 +18,16 @@ test("all local HTML src and href assets exist", () => {
   }
 });
 
+test("brand name is consistent across web and Android display metadata", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
+  const workflow = fs.readFileSync(path.join(root, ".github/workflows/android-apk.yml"), "utf8");
+  assert.equal(manifest.name, "KalaDrushti · कालदृष्टी");
+  assert.ok(html.includes("<title>KalaDrushti · कालदृष्टी</title>"));
+  assert.ok(workflow.includes('"appName":"KalaDrushti"'));
+  assert.ok(workflow.includes("application: label='KalaDrushti'"));
+  assert.ok(workflow.includes('"appId":"in.kaladrishti.app"'), "Keep the existing Android application ID for upgrade compatibility");
+});
+
 test("every declared manifest icon exists", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   for (const icon of manifest.icons || []) {

@@ -8,7 +8,7 @@
 ## Current verified snapshot — 2026-12-28
 
 - `main` is the definitive baseline; current baseline commit is `547ede02014c7effcac7da233e5220010019ddf6`.
-- The approved KalaDrishti website, logo, welcome animation, location flow and Utsav regional-calendar module are implemented on `main`.
+- The approved KalaDrushti website, logo, welcome animation, location flow and Utsav regional-calendar module are implemented on `main`.
 - PR #96 added the 120Hz elapsed-time frame pacer; PR #98 extended regression coverage to 60/90/120/144/165/240Hz; PR #100 reduced mobile glass blur and interaction repaint cost; PR #103 added reduced-motion-aware animated selection feedback and removed pointer-only focus boxes while retaining keyboard focus visibility. Actual physical-device profiling remains outstanding.
 - Frontend CI run #93 passed **32 Node tests** (0 failures), including frame-pacer, API-client and app-shell/selection-feedback regression checks.
 - Android APK workflow run #131 built the current main website successfully. PR #101 run #132 passed explicit extraction checks for `assets/frame-pacer.js` and `assets/kaladrishti-full-logo.svg` from the APK. Main push run #134 also passed, including packaged website/icon verification and artifact upload. Artifact name: `kaladrishti-debug-apk-r2`.
@@ -29,7 +29,7 @@
 - **Current baseline branch:** `main` (develop on focused feature branches; do not use `main` for unfinished work).
 - **Default branch:** `main`
 - **Visibility:** Public
-- **Project name / app branding:** The repository remains `iks-app-project`; the app UI and approved golden-eye branding use **KalaDrishti**.
+- **Project name / app branding:** The repository remains `iks-app-project`; the approved app brand is **KalaDrushti (कालदृष्टी)**. The Android application ID `in.kaladrishti.app` is intentionally retained so existing installations can receive updates; legacy asset filenames and internal event identifiers are also retained for compatibility.
 - **Project type:** First-year college Indian Knowledge System (IKS) team project.
 - **Team size:** Four people.
 
@@ -187,7 +187,7 @@ Keep a clear distinction between historical Indian astronomical models and moder
 
 ## Visual design reference
 
-The project lead supplied `kaladrishti.html` as the original visual direction. Its design language and prototype limitations are documented in [`design/REFERENCE_DESIGN.md`](../design/REFERENCE_DESIGN.md). The approved KalaDrishti UI is now implemented on `main`; preserve its screens, navigation, logo, welcome animation and visual system. Do not restart visual exploration or replace the current frontend architecture without an explicit project decision.
+The project lead supplied `kaladrishti.html` as the original visual direction. Its design language and prototype limitations are documented in [`design/REFERENCE_DESIGN.md`](../design/REFERENCE_DESIGN.md). The approved KalaDrushti UI is now implemented on `main`; preserve its screens, navigation, logo, welcome animation and visual system. Do not restart visual exploration or replace the current frontend architecture without an explicit project decision.
 
 The prototype's approximate astronomical values and fixed city list are not authoritative. Use reviewed IKS research and the approved backend/API contract for final Panchang content and behaviour. Responsive browser and physical-device verification remains a separate quality task.
 
