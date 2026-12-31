@@ -122,3 +122,11 @@ test("web identity artwork and original Android launcher source are retained", (
   assert.ok(workflow.includes("kaladrishti-launcher-original.webp"), "Android packaging must use the user-approved original artwork");
   assert.ok(fs.existsSync(path.join(root, "assets/kaladrishti-launcher-original.webp")));
 });
+
+test("Rahu Kaal preview follows the selected location instead of being Pune-only", () => {
+  assert.match(html, /const segments=\[8,2,7,5,6,4,3\]/);
+  assert.match(html, /locationTimeZone\(loc\)/);
+  assert.match(html, /rahu-status.*loc\.name/);
+  assert.match(html, /Location-specific preview estimate/);
+  assert.doesNotMatch(html, /const isPune=/);
+});
