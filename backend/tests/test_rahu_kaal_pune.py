@@ -49,7 +49,7 @@ def test_rejects_naive_non_utc_and_wrong_local_date_inputs():
     with pytest.raises(ValueError, match="UTC"):
         calculate_rahu_kaal(day, local, datetime(2027, 1, 4, 12, tzinfo=UTC), "Asia/Kolkata")
     with pytest.raises(ValueError, match="sunrise must belong"):
-        calculate_rahu_kaal(day, datetime(2027, 1, 3, 20, tzinfo=UTC), datetime(2027, 1, 4, 12, tzinfo=UTC), "Asia/Kolkata")
+        calculate_rahu_kaal(day, datetime(2027, 1, 3, 17, tzinfo=UTC), datetime(2027, 1, 4, 12, tzinfo=UTC), "Asia/Kolkata")
 
 
 def test_rejects_invalid_order_and_timezone():
