@@ -31,7 +31,7 @@ jobs:
           mkdir -p frontend/dist frontend/mobile
           cat > frontend/package.json <<'EOF'
           {
-            "name": "kaladrishti-android-shell",
+            "name": "kaladrushti-android-shell",
             "private": true,
             "version": "1.0.0",
             "dependencies": {
@@ -46,10 +46,10 @@ jobs:
           }
           EOF
           cat > frontend/capacitor.config.json <<'EOF'
-          {"appId":"in.kaladrishti.app","appName":"KalaDrishti","webDir":"dist","server":{"androidScheme":"https"}}
+          {"appId":"in.kaladrishti.app","appName":"KalaDrushti","webDir":"dist","server":{"androidScheme":"https"}}
           EOF
 
-      - name: Check out approved KalaDrishti website
+      - name: Check out approved KalaDrushti website
         uses: actions/checkout@v6
         with:
           ref: main
@@ -112,7 +112,7 @@ jobs:
         working-directory: frontend
         run: npx cap add android
 
-      - name: Generate KalaDrishti launcher icon assets
+      - name: Generate KalaDrushti launcher icon assets
         run: |
           sudo apt-get update
           sudo apt-get install -y imagemagick
@@ -174,7 +174,7 @@ jobs:
         working-directory: frontend/android
         run: ./gradlew --no-daemon assembleDebug
 
-      - name: Verify APK contains the current website baseline and KalaDrishti icon
+      - name: Verify APK contains the current website baseline and KalaDrushti icon
         working-directory: frontend/android
         run: |
           set -euo pipefail
@@ -209,19 +209,19 @@ jobs:
           test -x "$AAPT"
           "$AAPT" dump badging "$APK" > /tmp/apk-badging.txt
           grep -q "package: name='in.kaladrishti.app'" /tmp/apk-badging.txt
-          grep -q "application: label='KalaDrishti'" /tmp/apk-badging.txt
+          grep -q "application: label='KalaDrushti'" /tmp/apk-badging.txt
           grep -q "application-icon-" /tmp/apk-badging.txt
           "$AAPT" dump resources "$APK" > /tmp/apk-resources.txt
           grep -q 'mipmap/ic_launcher' /tmp/apk-resources.txt
           grep -q 'mipmap/ic_launcher_foreground' /tmp/apk-resources.txt
           grep -q 'ic_launcher_background' /tmp/apk-resources.txt
 
-          echo "Verified APK package identity, website shell, all regional datasets, and compiled KalaDrishti launcher resources."
+          echo "Verified APK package identity, website shell, all regional datasets, and compiled KalaDrushti launcher resources."
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v6
         with:
-          name: kaladrishti-debug-apk-r2
+          name: kaladrushti-debug-apk-r2
           path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
