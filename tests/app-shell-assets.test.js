@@ -114,6 +114,6 @@ test("web identity artwork and original Android launcher source are retained", (
 });
 
 
-test("welcome eye glow animation is paused after the splash has exited", () => {
-  assert.match(html, /setTimeout\(\(\)=>\{const eye=sp\.querySelector\('\.eye'\);if\(eye\)eye\.style\.animationPlayState='paused'\},1000\)/);
+test("welcome splash is removed from rendering after its exit transition", () => {
+  assert.match(html, /setTimeout\(\(\)=>\{sp\.style\.display='none'\},1000\)/);
 });
