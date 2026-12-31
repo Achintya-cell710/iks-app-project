@@ -960,7 +960,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>activateScreen
 // Lightweight welcome sequence: tap/click to skip; replayed on each fresh app entry.
 const sp=$('#splash');
 let splashClosed=false;
-const go=()=>{if(splashClosed)return;splashClosed=true;sp.classList.add('off');setTimeout(()=>{if(typeof intro==='function')intro()},560)};
+const go=()=>{if(splashClosed)return;splashClosed=true;sp.classList.add('off');setTimeout(()=>{const eye=sp.querySelector('.eye');if(eye)eye.style.animationPlayState='paused'},1000);setTimeout(()=>{if(typeof intro==='function')intro()},560)};
 sp.onclick=go;
 sp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
 const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
