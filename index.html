@@ -465,6 +465,20 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:foc
 .utsav-detail.kd-detail-enter{animation:kd-detail-rise .48s cubic-bezier(.2,.75,.25,1) both}
 @keyframes kd-detail-rise{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){.kd-picker-menu,.kd-picker-chevron{transition:none!important}.utsav-detail.kd-detail-enter{animation:none!important}}
+
+/* Pune Rahu Kaal: primary daily interval inside the solar card. */
+#s-today .rahu-panel{margin-top:12px;padding:11px 12px 9px;border:1px solid rgba(255,201,60,.3);border-radius:13px;background:linear-gradient(110deg,rgba(255,201,60,.075),rgba(179,136,255,.07))}
+#s-today .rahu-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.09em}
+#s-today .rahu-heading small{margin:0;color:var(--mut);font-size:8px;letter-spacing:.07em}
+#s-today .rahu-times{display:flex;align-items:baseline;gap:8px;margin:5px 0 9px}
+#s-today .rahu-times strong{color:var(--gold);font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+#s-today .rahu-times span{color:var(--mut);font-size:10px}
+#s-today .rahu-track{position:relative;height:9px;border-radius:99px;background:linear-gradient(90deg,rgba(179,136,255,.24),rgba(61,245,160,.2));overflow:hidden}
+#s-today .rahu-track-fill{position:absolute;inset:0;background:linear-gradient(90deg,rgba(179,136,255,.14),rgba(61,245,160,.12))}
+#s-today .rahu-track i{position:absolute;top:0;bottom:0;left:0;width:12.5%;border-radius:99px;background:linear-gradient(90deg,#B388FF,#FFC93C);box-shadow:0 0 10px rgba(255,201,60,.5)}
+#s-today .rahu-track-labels{display:flex;justify-content:space-between;margin-top:4px;color:var(--mut);font-size:8px}
+#s-today .rahu-note{margin:8px 0 0;color:var(--mut);font-size:9px;line-height:1.45}
+@media(prefers-reduced-motion:reduce){#s-today .rahu-track i{transition:none}}
 </style>
 </head>
 <body>
@@ -501,6 +515,13 @@ button:focus:not(:focus-visible),a:focus:not(:focus-visible),[role="button"]:foc
     <div class="card wide solar-card" id="solar-card" aria-live="polite">
       <small>SUNRISE & SUNSET</small>
       <div class="solar-times"><div><span>☀ Sunrise</span><b id="solar-rise">—</b></div><div><span>☾ Sunset</span><b id="solar-set">—</b></div></div>
+      <div class="rahu-panel" id="rahu-panel" hidden aria-live="polite">
+        <div class="rahu-heading"><span>☾ RAHU KAAL</span><small id="rahu-status">PUNE · DAILY WINDOW</small></div>
+        <div class="rahu-times"><strong id="rahu-start">—</strong><span>to</span><strong id="rahu-end">—</strong></div>
+        <div class="rahu-track" role="img" aria-label="Rahu Kaal position within the daylight period"><span class="rahu-track-fill"></span><i id="rahu-marker"></i></div>
+        <div class="rahu-track-labels"><span>Sunrise</span><span>Sunset</span></div>
+        <p class="rahu-note">Pune prototype estimate · calculated as the weekday-specific eighth of daytime. Verify against an approved Panchang before religious use.</p>
+      </div>
     </div>
     <h2 class="today-section-title">Today's Panchang</h2>
     <div class="grid today-primary">
@@ -1074,6 +1095,22 @@ function renderSolarCard(){
   const parts=zonedDateParts(todayNow,tz),solar=solarTimesUtc(parts.year,parts.month,parts.day,+loc.lat,+loc.lon);
   if(!solar){rise.textContent=set.textContent='—';return;}
   rise.textContent=clockTime(solar.sunrise,tz);set.textContent=clockTime(solar.sunset,tz);
+  const panel=$('#rahu-panel');
+  if(panel){
+    const isPune=String(loc.name||'').trim().toLowerCase()==='pune';
+    panel.hidden=!isPune;
+    if(isPune){
+      const segments=[8,2,7,5,6,4,3];
+      const segment=segments[new Date(Date.UTC(parts.year,parts.month-1,parts.day)).getUTCDay()];
+      const daylight=solar.sunset-solar.sunrise;
+      const start=new Date(+solar.sunrise+daylight*(segment-1)/8);
+      const end=new Date(+solar.sunrise+daylight*segment/8);
+      $('#rahu-start').textContent=clockTime(start,tz);
+      $('#rahu-end').textContent=clockTime(end,tz);
+      $('#rahu-marker').style.left=((segment-1)/8*100)+'%';
+      $('#rahu-status').textContent='PUNE · '+segment+' OF 8 DAYTIME SEGMENTS';
+    }
+  }
 }
 function clockTime(date,timeZone){
   return new Intl.DateTimeFormat('en-IN',{timeZone,hour:'2-digit',minute:'2-digit',hour12:true}).format(date);

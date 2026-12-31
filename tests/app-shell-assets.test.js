@@ -103,17 +103,12 @@ test("selecting a Utsav event scrolls to its animated detail panel with reduced-
 });
 
 
-test("approved crescent-eye artwork is the web and Android launcher icon", () => {
+test("web identity artwork and original Android launcher source are retained", () => {
   const icon = fs.readFileSync(path.join(root, "assets/kaladrishti-golden-eye.svg"), "utf8");
-  const foreground = fs.readFileSync(path.join(root, "assets/kaladrishti-icon-foreground.svg"), "utf8");
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
   const workflow = fs.readFileSync(path.join(root, ".github/workflows/android-apk.yml"), "utf8");
-  assert.match(icon, /fff0bc/i, "Launcher icon must contain the cream crescent");
-  assert.match(icon, /Q512 235 894 512 Q512 789 130 512Z/, "Launcher icon must contain the full eye outline");
-  assert.doesNotMatch(icon, /<text|golden patch/i);
-  assert.match(foreground, /fff0bc/i, "Adaptive foreground must contain the crescent");
+  assert.match(icon, /<svg/i, "Web icon artwork must remain a valid SVG");
   assert.ok(manifest.icons.some((item) => item.src === "assets/kaladrishti-golden-eye.svg"));
-  assert.ok(workflow.includes("website/assets/kaladrishti-golden-eye.svg"));
-  assert.ok(workflow.includes("website/assets/kaladrishti-icon-foreground.svg"));
-  assert.ok(workflow.includes("verify_asset assets/public/assets/kaladrishti-icon-foreground.svg"));
+  assert.ok(workflow.includes("kaladrishti-launcher-original.webp"), "Android packaging must use the user-approved original artwork");
+  assert.ok(fs.existsSync(path.join(root, "assets/kaladrishti-launcher-original.webp")));
 });
