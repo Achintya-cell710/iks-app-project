@@ -23,6 +23,15 @@
 | IKS research and references | Partially complete | Gate 1 research handoff was approved on 2026-12-13. IMD 2027 solar references, Kalnirnay transcription verification, Purnima interpretation review and Hora duration decision remain open. The official IAE 2027 ZIP is linked from IMD but its contents are not yet inspected; the official Rashtriya Panchang 2026–27 is available in Marathi and 13 other languages with daily data and four metro-city references; PAC station-wise SMRS coverage still ends 31-Dec-2026. |
 | Deployment alignment | Needs reconciliation | GitHub Pages deployment after PR #103 succeeded (workflow run #130). Render's Panchang API service still tracks `feature/current-panchang-api-refresh` with auto-deploy disabled; that branch is diverged from main (95 ahead, 161 behind). Utsav preview tracks `feature/utsav-darshan-maharashtra` (123 behind main, no unique commits). Neither Render service was changed by this pass. |
 
+## Android animation performance pass — 2026-12-31 (in progress)
+
+- **Branch:** `perf/android-animation-webview`
+- **PR:** [#133](https://github.com/Achintya-cell710/iks-app-project/pull/133) (draft; focused Android rendering/performance scope).
+- **UI constraint:** approved UI/UX, branding, eye artwork, layouts, colours, typography, spacing, navigation and visible animation design remain frozen.
+- **Branch-only changes:** Android APK workflow now packages the exact tested PR/branch revision instead of hard-coding `main`; it runs the existing frontend regression suite and verifies hardware acceleration in the generated Android manifest and compiled APK. The welcome splash is removed from rendering after its exit transition so its invisible eye-filter animation and associated rendering resources are released.
+- **Verification:** Android workflow run #149 passed **39 frontend tests**, built the debug APK, verified packaged website assets, regional datasets, package identity and launcher resources, and uploaded artifact `kaladrishti-debug-apk-r2`. Run #153 passed the generated manifest hardware-acceleration guard and assembled the APK, but the compiled-manifest assertion used an incorrect textual representation for AAPT's binary boolean. The assertion was corrected; run #157 is validating the corrected check.
+- **Still required:** install the latest verified debug APK and compare welcome animation, screen transitions, SVG motion and scrolling on the project lead's Samsung Galaxy A27 (8 GB, Adaptive motion smoothness). Do not claim 120 Hz delivery or a physical-device improvement until measured on hardware. Do not force a permanent 120 Hz mode; preserve Android's adaptive, battery and thermal policy.
+
 ## Known implementation limitations
 
 - No service worker or offline cache is shipped. The invalid registration for missing `sw.js` was removed rather than leaving a silent 404.
