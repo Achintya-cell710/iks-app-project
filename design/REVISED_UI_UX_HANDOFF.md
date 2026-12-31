@@ -1,4 +1,4 @@
-# Revised UI/UX Design Handoff — KalaDrishti
+# Revised UI/UX Design Handoff — KalaDrushti
 
 **Workstream:** UI/UX (Member 3)  
 **Status:** Revised draft submitted for project-lead review; not approved  
