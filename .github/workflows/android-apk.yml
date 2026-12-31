@@ -107,7 +107,7 @@ jobs:
           for name in ("index.html", "manifest.json"):
               src = Path("website") / name
               dst = Path("frontend/dist") / name
-              assert hashlib.sha256(src.read_bytes()).digest() == hashlib.sha256(dst.read_bytes()).digest(), f"{name} differs from main website"
+              assert hashlib.sha256(src.read_bytes()).digest() == hashlib.sha256(dst.read_bytes()).digest(), f"{name} differs from the tested revision"
           print("Website entry point and manifest match the tested revision byte-for-byte.")
           PY
 
