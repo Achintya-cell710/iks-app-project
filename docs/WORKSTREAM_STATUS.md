@@ -13,7 +13,7 @@
 
 | Workstream | Current state | Latest evidence / blocker |
 |---|---|---|
-| Frontend and approved UI | Implemented on `main` | Single-page KalaDrishti website with the approved visual baseline, welcome sequence, location selection, calendar, astronomy/learning screens and regional Utsav module. Do not replace the design without a project decision. |
+| Frontend and approved UI | Implemented on `main` | Single-page KalaDrushti website with the approved visual baseline, welcome sequence, location selection, calendar, astronomy/learning screens and regional Utsav module. Do not replace the design without a project decision. |
 | 120Hz performance | Implemented and merged | PR #96 adds a 120Hz elapsed-time frame pacer; PR #98 expands the matrix to 60/90/120/144/165/240Hz; PR #100 reduces mobile glass blur and interaction repaint work. CI passed. Device-level profiling on physical hardware is still outstanding. |
 | Frontend CI | Passing | Main push workflow run #93 passed **32 Node tests**, including frame-pacer, API-client and app-shell/selection-feedback regression checks. The workflow now runs on pushes to `main`. |
 | Android packaging | Passing | Android APK workflow run #131 built the current main website baseline successfully. PR #101 Android run #132 passed the strengthened APK checks, explicitly extracting `assets/frame-pacer.js` and `assets/kaladrishti-full-logo.svg` from the APK. Artifact: `kaladrishti-debug-apk-r2`. Main push run #134 also passed, including the explicit packaged website/icon verification checks. |
@@ -33,7 +33,7 @@
 ## Confirmed project decisions and hard constraints
 
 - `main` is the definitive development baseline. Make future changes on focused feature branches and merge only after tests pass.
-- Preserve the approved KalaDrishti UI, logo, welcome animation, location flow and regional calendar experience.
+- Preserve the approved KalaDrushti UI, logo, welcome animation, location flow and regional calendar experience.
 - Keep production Panchang fail-closed. Never display preview calculations as authoritative.
 - No ayanamsha, sunrise threshold, Hora-duration model or regional observance rule may be silently selected.
 - The isolated frontend API client must remain unconnected until scientific conventions and independent reference validation are approved.
