@@ -42,7 +42,7 @@ def test_weekday_mapping_selects_expected_daylight_eighth(local_date, expected_s
         (date(2027, 3, 20), (6, 20), (18, 25)),  # near March equinox
         (date(2027, 6, 21), (5, 55), (19, 15)),  # near June solstice
         (date(2027, 9, 22), (6, 10), (18, 20)),  # near September equinox
-        (date(2027, 12, 21), (7, 05), (17, 55)), # near December solstice
+        (date(2027, 12, 21), (7, 5), (17, 55)),  # near December solstice
     ],
 )
 def test_seasonal_daylight_lengths_are_divided_into_eight_equal_parts(
@@ -61,11 +61,11 @@ def test_seasonal_daylight_lengths_are_divided_into_eight_equal_parts(
     daylight = (sunset - sunrise).total_seconds()
 
     assert result.duration_seconds == pytest.approx(daylight / 8)
-    assert result.starts_at - sunrise == pytest.approx(
-        timedelta(seconds=daylight * (result.segment - 1) / 8)
+    assert (result.starts_at - sunrise).total_seconds() == pytest.approx(
+        daylight * (result.segment - 1) / 8
     )
-    assert result.ends_at - result.starts_at == pytest.approx(
-        timedelta(seconds=daylight / 8)
+    assert (result.ends_at - result.starts_at).total_seconds() == pytest.approx(
+        daylight / 8
     )
     assert result.ends_at <= sunset
 
