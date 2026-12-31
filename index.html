@@ -960,7 +960,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>activateScreen
 // Lightweight welcome sequence: tap/click to skip; replayed on each fresh app entry.
 const sp=$('#splash');
 let splashClosed=false;
-const go=()=>{if(splashClosed)return;splashClosed=true;sp.classList.add('off');setTimeout(()=>{sp.style.display='none'},1000);setTimeout(()=>{if(typeof intro==='function')intro()},560)};
+const go=()=>{if(splashClosed)return;splashClosed=true;sp.classList.add('off');setTimeout(()=>{sp.style.display='none';requestAnimationFrame(()=>requestAnimationFrame(()=>window.dispatchEvent(new Event('kaladrishti:startup-ready'))))},1000);setTimeout(()=>{if(typeof intro==='function')intro()},560)};
 sp.onclick=go;
 sp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
 const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1004,7 +1004,9 @@ const splashTimer=setTimeout(go,reducedMotion?900:2600);
     if(motionOff){stop();x.clearRect(0,0,W,H)}
     else{rs();start()}
   });
-  start();
+  // Prime the canvas during startup, but defer continuous background frames until
+  // the welcome transition has finished and the main screen has had two paint frames.
+  window.addEventListener('kaladrishti:startup-ready',start,{once:true});
 })();
 
 // Pause decorative SVG motion when its section is off-screen or the tab is hidden.
