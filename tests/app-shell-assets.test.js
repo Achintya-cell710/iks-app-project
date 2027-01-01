@@ -163,4 +163,5 @@ test("Earth and Mercury use distinct planetary colours with Earth blue-green det
   assert.ok(html.includes("[[38,6,'#B8C5D6',3.5]"));
   assert.ok(html.includes("[80,16,'#268BD2',5]"));
   assert.ok(html.includes('fill="#59C36A"'));
+  assert.ok(html.includes("['बुधवार','Budhavara','Budha, Mercury','#B8C5D6']"));
 });
