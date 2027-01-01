@@ -191,7 +191,7 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 .gl small{margin:0}
 .art{display:block;margin:0 auto;width:100%;max-width:340px}
 #mnd .mnd-wheel{transform-box:view-box;transform-origin:0px 0px;animation:kd-wheel-turn 240s linear infinite;will-change:transform}
-#mnd .mnd-label{transform-box:fill-box;transform-origin:0 0;animation:kd-wheel-label-counter 240s linear infinite;will-change:transform}
+#mnd .mnd-label{transform-box:fill-box;transform-origin:center center;animation:kd-wheel-label-counter 240s linear infinite;will-change:transform}
 @keyframes kd-wheel-turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes kd-wheel-label-counter{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){#mnd .mnd-wheel,#mnd .mnd-label{animation:none;will-change:auto}}
@@ -1042,7 +1042,7 @@ $('#orb').innerHTML=o;
 const MA=['Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada','Ashwin','Kartika','Margashirsha','Pausha','Magha','Phalguna'],RI=['Vasanta','Grishma','Varsha','Sharad','Hemanta','Shishira'];
 let m='<g class="mnd-wheel">';
 for(let i=0;i<12;i++){const a=i*30,[x,y]=[Math.sin(a*R)*126,-Math.cos(a*R)*126];
-  m+=`<path d="M0 -44Q24 -84 0 -112Q-24 -84 0 -44Z" transform="rotate(${a})" style="fill:rgba(179,136,255,.12);stroke:var(--saf)" stroke-width="1"/><g transform="translate(${x.toFixed(1)} ${(y+3).toFixed(1)})"><g class="mnd-label"><text x="0" y="0" style="fill:var(--gold);font-size:7.5px;text-anchor:middle;font-family:Outfit">${MA[i]}</text></g></g>`}
+  m+=`<path d="M0 -44Q24 -84 0 -112Q-24 -84 0 -44Z" transform="rotate(${a})" style="fill:rgba(179,136,255,.12);stroke:var(--saf)" stroke-width="1"/><g transform="translate(${x.toFixed(1)} ${(y+3).toFixed(1)})"><g class="mnd-label"><text x="0" y="0" style="fill:var(--gold);font-size:7.5px;text-anchor:middle;dominant-baseline:middle;font-family:Outfit">${MA[i]}</text></g></g>`}
 m+='</g>';
 for(let i=0;i<6;i++){const a=i*60+30,x=Math.sin(a*R)*62,y=-Math.cos(a*R)*62;m+=`<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" style="fill:var(--cy);font-size:8px;text-anchor:middle;font-family:Outfit">${RI[i]}</text>`}
 m+='<circle r="30" style="fill:rgba(20,9,31,.9);stroke:var(--gold)"/><text y="6" class="dv" style="fill:var(--gold);font-size:17px;text-anchor:middle">काल</text>';
