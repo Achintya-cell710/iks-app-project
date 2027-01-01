@@ -190,6 +190,11 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 .gl .card.td{border-color:var(--cy);box-shadow:0 0 14px rgba(61,245,160,.4)}
 .gl small{margin:0}
 .art{display:block;margin:0 auto;width:100%;max-width:340px}
+#mnd .mnd-wheel{transform-box:view-box;transform-origin:0px 0px;animation:kd-wheel-turn 240s linear infinite;will-change:transform}
+#mnd .mnd-label{transform-box:fill-box;transform-origin:0 0;animation:kd-wheel-label-counter 240s linear infinite;will-change:transform}
+@keyframes kd-wheel-turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes kd-wheel-label-counter{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){#mnd .mnd-wheel,#mnd .mnd-label{animation:none;will-change:auto}}
 .era{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .era .card{text-align:center;padding:12px 6px}.era-date{display:block;margin-top:6px;color:var(--mut);font-size:10px;line-height:1.4;font-weight:500}
 .era b{display:block;font-family:Unbounded,sans-serif;font-size:16px;color:var(--gold);margin-top:3px}
@@ -1035,9 +1040,9 @@ let o='<defs><radialGradient id="sn"><stop offset="0" stop-color="#FFF3C4"/><sto
 OB.forEach((b,i)=>{o+=`<circle r="${b[0]}" fill="none" stroke="rgba(255,255,255,.14)" stroke-dasharray="2 4"/><g><animateTransform attributeName="transform" type="rotate" from="${i*57}" to="${i*57+360}" dur="${b[1]}s" repeatCount="indefinite"/><circle cx="${b[0]}" r="${b[3]}" fill="${b[2]}"/>${HL[now.getDay()]===i?`<circle cx="${b[0]}" r="${b[3]+6}" fill="none" stroke="${b[2]}" stroke-width="2.5" style="filter:drop-shadow(0 0 8px ${b[2]})"><animate attributeName="r" values="${b[3]+4};${b[3]+11};${b[3]+4}" dur="1.6s" repeatCount="indefinite"/></circle>`:''}${i==2?`<g transform="translate(${b[0]} 0)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3s" repeatCount="indefinite"/><circle cx="11" r="2" fill="#F4E3B0"/>${now.getDay()==1?'<circle cx="11" r="7" fill="none" stroke="#F4E3B0" stroke-width="2" style="filter:drop-shadow(0 0 8px #F4E3B0)"/>':''}</g></g>`:''}</g>`});
 $('#orb').innerHTML=o;
 const MA=['Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada','Ashwin','Kartika','Margashirsha','Pausha','Magha','Phalguna'],RI=['Vasanta','Grishma','Varsha','Sharad','Hemanta','Shishira'];
-let m='<g id="mnd-wheel"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="240s" repeatCount="indefinite"/>';
-for(let i=0;i<12;i++){const a=i*30,[x,y]=[Math.sin(a*R)*126,-Math.cos(a*R)*126],tx=x.toFixed(1),ty=(y+3).toFixed(1);
-  m+=`<path d="M0 -44Q24 -84 0 -112Q-24 -84 0 -44Z" transform="rotate(${a})" style="fill:rgba(179,136,255,.12);stroke:var(--saf)" stroke-width="1"/><g><animateTransform attributeName="transform" type="rotate" from="0 ${tx} ${ty}" to="-360 ${tx} ${ty}" dur="240s" repeatCount="indefinite"/><text x="${tx}" y="${ty}" style="fill:var(--gold);font-size:7.5px;text-anchor:middle;font-family:Outfit">${MA[i]}</text></g>`}
+let m='<g class="mnd-wheel">';
+for(let i=0;i<12;i++){const a=i*30,[x,y]=[Math.sin(a*R)*126,-Math.cos(a*R)*126];
+  m+=`<path d="M0 -44Q24 -84 0 -112Q-24 -84 0 -44Z" transform="rotate(${a})" style="fill:rgba(179,136,255,.12);stroke:var(--saf)" stroke-width="1"/><g transform="translate(${x.toFixed(1)} ${(y+3).toFixed(1)})"><g class="mnd-label"><text x="0" y="0" style="fill:var(--gold);font-size:7.5px;text-anchor:middle;font-family:Outfit">${MA[i]}</text></g></g>`}
 m+='</g>';
 for(let i=0;i<6;i++){const a=i*60+30,x=Math.sin(a*R)*62,y=-Math.cos(a*R)*62;m+=`<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" style="fill:var(--cy);font-size:8px;text-anchor:middle;font-family:Outfit">${RI[i]}</text>`}
 m+='<circle r="30" style="fill:rgba(20,9,31,.9);stroke:var(--gold)"/><text y="6" class="dv" style="fill:var(--gold);font-size:17px;text-anchor:middle">काल</text>';
@@ -1050,7 +1055,6 @@ function renderSamvatDates(){
   catch(e){shakaDate='Shaka date formatter unavailable';}
   $('#era').innerHTML=`<div class="card"><small>Gregorian</small><b>${y}</b><span class="era-date">${new Intl.DateTimeFormat('en-IN',{weekday:'long',day:'numeric',month:'long'}).format(now)}</span></div><div class="card"><small>Vikram Samvat · year</small><b>${vikram}</b><span class="era-date">Lunar month and tithi pending verified Panchang</span></div><div class="card"><small>Shaka Samvat · date</small><b>${shaka}</b><span class="era-date">${shakaDate}</span></div>`;
 }
-renderSamvatDates();
 
 const VL=['Ketu','Shukra','Surya','Chandra','Mangala','Rahu','Guru','Shani','Budha'],VY=[7,20,6,10,7,18,16,19,17];
 function sub(sm){const u=360/27,pos=sm%u,l=Math.floor(sm/u)%9;let acc=0;for(let k=0;k<9;k++){const li=(l+k)%9,span=u*VY[li]/120;if(pos<acc+span||k==8)return{lord:VL[l],sub:VL[li],pada:Math.floor(pos/(u/4))+1};acc+=span}}
