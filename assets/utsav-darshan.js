@@ -137,20 +137,29 @@
     }
     updateScope();
   }
+  function renderSelectedDayFestivals(){
+    const target=$('calendar-selected-festivals');if(!target)return;
+    if(!calendarData){target.innerHTML='<div class="calendar-festival-empty">Select a supported regional calendar to see festivals for this date.</div>';return;}
+    const iso=sel.getFullYear()+'-'+String(sel.getMonth()+1).padStart(2,'0')+'-'+String(sel.getDate()).padStart(2,'0');
+    const matches=calendarData.events.filter(event=>event.date===iso);
+    if(!matches.length){target.innerHTML='<div class="calendar-festival-empty">No festival or observance is listed for this selected date in the current regional reference.</div>';return;}
+    const ref=calendarData.referenceLocation||{},source=calendarData.source||{};
+    target.innerHTML='<div class="calendar-festival-heading">FESTIVALS & OBSERVANCES</div>'+matches.map(event=>'<article class="calendar-festival"><strong>'+esc(event.name)+'</strong>'+(event.native||event.mr?'<span class="calendar-festival-native">'+esc(event.native||event.mr)+'</span>':'')+(event.tithi?'<span class="calendar-festival-tithi">'+esc(event.tithi)+'</span>':'')+(event.description?'<p>'+esc(event.description)+'</p>':'')+'<small>PRELIMINARY REFERENCE · '+esc([ref.city,ref.state].filter(Boolean).join(', ')||'Regional calendar')+'</small></article>').join('')+(source.url?'<a class="calendar-festival-source" href="'+esc(source.url)+'" target="_blank" rel="noopener noreferrer">Source: '+esc(source.name||'Calendar reference')+' ↗</a>':'');
+  }
   function renderCalendar(){
     const cal=$('cal'); if(!cal)return;
     cal.querySelectorAll('.festival-dot').forEach(dot=>dot.remove());
-    cal.querySelectorAll('.cell').forEach(cell=>cell.classList.remove('has-utsav'));
+    cal.querySelectorAll('.cell').forEach(cell=>{cell.classList.remove('has-utsav');cell.removeAttribute('title');});
     calendarData=profileHasData(activeProfile())?dataCache[dataKey(activeProfile())]:null;
-    if(!calendarData)return;
-    cal.querySelectorAll('.cell').forEach(cell=>{
+    if(calendarData)cal.querySelectorAll('.cell').forEach(cell=>{
       const day=String(Number(cell.dataset.d)).padStart(2,'0');
       const iso=cur.getFullYear()+'-'+String(cur.getMonth()+1).padStart(2,'0')+'-'+day;
       const matches=calendarData.events.filter(e=>e.date===iso); if(!matches.length)return;
       cell.classList.add('has-utsav');
-      const dot=document.createElement('span');dot.className='festival-dot';dot.textContent=matches[0].mr;cell.appendChild(dot);
-      cell.title=matches.map(e=>e.name+' — '+e.mr).join('\n');
+      const dot=document.createElement('span');dot.className='festival-dot';dot.textContent=matches.length>1?matches.length+' events':matches[0].mr;cell.appendChild(dot);
+      cell.title=matches.map(e=>e.name+' — '+(e.native||e.mr||'')).join('\n');
     });
+    renderSelectedDayFestivals();
   }
   function revealDetails(){
     const target=$('utsav-detail');if(!target)return;
