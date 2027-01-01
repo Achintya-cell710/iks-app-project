@@ -169,3 +169,9 @@ test("continuous starfield animation waits until the welcome transition and init
   assert.ok(html.includes("requestAnimationFrame(()=>requestAnimationFrame(()=>window.dispatchEvent(new Event('kaladrishti:startup-ready')))"));
   assert.ok(!html.includes("  start();\n})();\n\n// Pause decorative SVG motion"));
 });
+
+test("Earth and Mercury use distinct planetary colours with Earth blue-green detail", () => {
+  assert.ok(html.includes("[[38,6,'#B8C5D6',3.5]"));
+  assert.ok(html.includes("[80,16,'#268BD2',5]"));
+  assert.ok(html.includes('fill="#59C36A"'));
+});
