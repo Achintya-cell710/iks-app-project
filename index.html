@@ -1287,8 +1287,14 @@ function chooseNakshatra(i){renderNakshatraDetails(i,currentPada)}
 $('#nks').addEventListener('click',e=>{const b=e.target.closest('[data-nak-select]');if(b)chooseNakshatra(+b.dataset.nakSelect)});
 $('#wh').addEventListener('click',e=>{const p=e.target.closest('[data-nak]');if(p)chooseNakshatra(+p.dataset.nak)});
 $('#wh').addEventListener('keydown',e=>{const p=e.target.closest('[data-nak]');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();chooseNakshatra(+p.dataset.nak)}});
+// Only dismiss from a deliberate backdrop press. A drag that starts in a
+// coordinate input and ends outside it must not be treated as a backdrop click.
+let swBackdropPress=false;
+SW.addEventListener('pointerdown',e=>{swBackdropPress=e.target===SW;},true);
 SW.addEventListener('click',e=>{
-  if(e.target===SW||e.target.closest('.x'))return closeS();
+  const backdropClick=e.target===SW&&swBackdropPress;
+  swBackdropPress=false;
+  if(backdropClick||e.target.closest('.x'))return closeS();
   const a=e.target.closest('[data-a]');if(a){const k=a.dataset.a;return k==='gps'?gps():k==='search'?show('search'):k==='coords'?show('coords'):closeS()}
   const c=e.target.closest('[data-i]');if(c){const x=CITIES[+c.dataset.i];setLoc({name:x[0],state:x[1],country:'India',lat:x[2],lon:x[3],src:'city'});closeS()}});
 SW.addEventListener('keydown',e=>{if(e.key==='Escape')return closeS();
