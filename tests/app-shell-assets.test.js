@@ -115,7 +115,7 @@ test("web identity artwork and original Android launcher source are retained", (
 
 
 test("welcome splash is removed from rendering after its exit transition", () => {
-  assert.match(html, /setTimeout\(\(\)=>\{sp\.style\.display='none'\},1000\)/);
+  assert.match(html, /setTimeout\(\(\)=>\{sp\.style\.display='none';requestAnimationFrame\(/);
 });
 
 test("continuous starfield animation waits until the welcome transition and initial paint settle", () => {
