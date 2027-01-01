@@ -152,3 +152,9 @@ test("calendar shows festivals for the selected day and removes obsolete data wa
   assert.match(source, /FESTIVALS & OBSERVANCES/);
   assert.match(source, /PRELIMINARY REFERENCE/);
 });
+
+test("location modal only closes on a deliberate backdrop pointer press", () => {
+  assert.match(html, /let swBackdropPress=false/);
+  assert.match(html, /SW\.addEventListener\('pointerdown',e=>\{swBackdropPress=e\.target===SW;\},true\)/);
+  assert.match(html, /const backdropClick=e\.target===SW&&swBackdropPress/);
+});
