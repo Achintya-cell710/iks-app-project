@@ -1,8 +1,28 @@
 name: Android APK
 
 on:
-  # Android packaging is paused by project direction. Re-enable push/PR
-  # triggers only when Android work is explicitly resumed.
+  push:
+    branches:
+      - perf/android-current-apk
+    paths:
+      - '.github/workflows/android-apk.yml'
+      - 'assets/**'
+      - 'data/**'
+      - 'index.html'
+      - 'js/**'
+      - 'manifest.json'
+      - 'tests/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/android-apk.yml'
+      - 'assets/**'
+      - 'data/**'
+      - 'index.html'
+      - 'js/**'
+      - 'manifest.json'
+      - 'tests/**'
   workflow_dispatch:
 
 permissions:
@@ -19,6 +39,9 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 24
+
+      - name: Run frontend regression tests
+        run: node --test tests/panchang-api.test.js tests/panchang-api-client.test.mjs tests/frame-pacer.test.js tests/app-shell-assets.test.js
 
       - name: Set up Java
         uses: actions/setup-java@v5
@@ -49,10 +72,10 @@ jobs:
           {"appId":"in.kaladrishti.app","appName":"KalaDrushti","webDir":"dist","server":{"androidScheme":"https"}}
           EOF
 
-      - name: Check out approved KalaDrushti website
+      - name: Check out KalaDrushti website from the exact tested revision
         uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: website
 
       - name: Package approved website into Capacitor
@@ -82,8 +105,8 @@ jobs:
           for name in ("index.html", "manifest.json"):
               src = Path("website") / name
               dst = Path("frontend/dist") / name
-              assert hashlib.sha256(src.read_bytes()).digest() == hashlib.sha256(dst.read_bytes()).digest(), f"{name} differs from main website"
-          print("Website entry point and manifest match main byte-for-byte.")
+              assert hashlib.sha256(src.read_bytes()).digest() == hashlib.sha256(dst.read_bytes()).digest(), f"{name} differs from the tested revision"
+          print("Website entry point and manifest match the tested revision byte-for-byte.")
           PY
 
       - name: Install Capacitor 8 toolchain
@@ -111,6 +134,26 @@ jobs:
       - name: Generate Android project
         working-directory: frontend
         run: npx cap add android
+
+      - name: Verify Android hardware acceleration is enabled
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          path = Path("frontend/android/app/src/main/AndroidManifest.xml")
+          manifest = path.read_text()
+          match = re.search(r"<application\\b[^>]*>", manifest, re.S)
+          assert match, "Android application manifest element is missing"
+          tag = match.group(0)
+          setting = re.search(r'android:hardwareAccelerated="(true|false)"', tag)
+          if setting and setting.group(1) == "false":
+              raise SystemExit("Android hardware acceleration is explicitly disabled")
+          if not setting:
+              tag = tag[:-1] + ' android:hardwareAccelerated="true">'
+              manifest = manifest[:match.start()] + tag + manifest[match.end():]
+              path.write_text(manifest)
+          print("Android application hardware acceleration is enabled.")
+          PY
 
       - name: Generate KalaDrushti launcher icon assets
         run: |
@@ -208,6 +251,8 @@ jobs:
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
           test -x "$AAPT"
           "$AAPT" dump badging "$APK" > /tmp/apk-badging.txt
+          "$AAPT" dump xmltree "$APK" AndroidManifest.xml > /tmp/apk-manifest.txt
+          grep -Eq 'android:hardwareAccelerated.*(true|0xffffffff)' /tmp/apk-manifest.txt
           grep -q "package: name='in.kaladrishti.app'" /tmp/apk-badging.txt
           grep -q "application: label='KalaDrushti'" /tmp/apk-badging.txt
           grep -q "application-icon-" /tmp/apk-badging.txt
