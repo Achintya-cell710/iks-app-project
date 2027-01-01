@@ -966,7 +966,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>activateScreen
 // Lightweight welcome sequence: tap/click to skip; replayed on each fresh app entry.
 const sp=$('#splash');
 let splashClosed=false;
-const go=()=>{if(splashClosed)return;splashClosed=true;sp.classList.add('off');setTimeout(()=>{if(typeof intro==='function')intro()},560)};
+const go=()=>{if(splashClosed)return;splashClosed=true;sp.classList.add('off');setTimeout(()=>{sp.style.display='none';requestAnimationFrame(()=>requestAnimationFrame(()=>window.dispatchEvent(new Event('kaladrishti:startup-ready'))))},1000);setTimeout(()=>{if(typeof intro==='function')intro()},560)};
 sp.onclick=go;
 sp.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
 const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1010,7 +1010,9 @@ const splashTimer=setTimeout(go,reducedMotion?900:2600);
     if(motionOff){stop();x.clearRect(0,0,W,H)}
     else{rs();start()}
   });
-  start();
+  // Prime the canvas during startup, but defer continuous background frames until
+  // the welcome transition has finished and the main screen has had two paint frames.
+  window.addEventListener('kaladrishti:startup-ready',start,{once:true});
 })();
 
 // Pause decorative SVG motion when its section is off-screen or the tab is hidden.
@@ -1036,9 +1038,9 @@ const splashTimer=setTimeout(go,reducedMotion?900:2600);
 
 const GR=[['रविवार','Ravivara','Surya, the Sun','#FFC93C'],['सोमवार','Somavara','Chandra, the Moon','#F4E3B0'],['मंगलवार','Mangalavara','Mangala, Mars','#FF6B6B'],['बुधवार','Budhavara','Budha, Mercury','#6EE7A8'],['गुरुवार','Guruvara','Guru, Jupiter','#FFB347'],['शुक्रवार','Shukravara','Shukra, Venus','#E8E4FF'],['शनिवार','Shanivara','Shani, Saturn','#8FA8FF']];
 $('#gl').innerHTML=GR.map((g,i)=>`<div class="card${i==now.getDay()?' td':''}" style="color:${g[3]}${i==now.getDay()?`;background:${g[3]};border-color:#fff;box-shadow:0 0 26px ${g[3]},0 0 60px ${g[3]}88;transform:scale(1.05)`:''}"><i></i><div style="color:${i==now.getDay()?'#10081c':'var(--txt)'}"><b class="dv" style="font-size:14px">${g[0]}</b><small>${g[2]}</small></div></div>`).join('');
-const HL={3:0,5:1,2:3,4:4,6:5};const OB=[[38,6,'#6EE7A8',3.5],[58,10,'#E8E4FF',4.5],[80,16,'#3DF5A0',5],[102,26,'#FF6B6B',4.2],[123,50,'#FFB347',8],[144,80,'#8FA8FF',6.5]];
+const HL={3:0,5:1,2:3,4:4,6:5};const OB=[[38,6,'#B8C5D6',3.5],[58,10,'#E8E4FF',4.5],[80,16,'#268BD2',5],[102,26,'#FF6B6B',4.2],[123,50,'#FFB347',8],[144,80,'#8FA8FF',6.5]];
 let o='<defs><radialGradient id="sn"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFB347"/></radialGradient></defs><circle r="26" fill="#FFC93C" opacity=".3"/><circle r="15" fill="url(#sn)"/>'+(now.getDay()==0?'<circle r="24" fill="none" stroke="#FFC93C" stroke-width="3" style="filter:drop-shadow(0 0 10px #FFC93C)"><animate attributeName="r" values="21;30;21" dur="1.6s" repeatCount="indefinite"/></circle>':'');
-OB.forEach((b,i)=>{o+=`<circle r="${b[0]}" fill="none" stroke="rgba(255,255,255,.14)" stroke-dasharray="2 4"/><g><animateTransform attributeName="transform" type="rotate" from="${i*57}" to="${i*57+360}" dur="${b[1]}s" repeatCount="indefinite"/><circle cx="${b[0]}" r="${b[3]}" fill="${b[2]}"/>${HL[now.getDay()]===i?`<circle cx="${b[0]}" r="${b[3]+6}" fill="none" stroke="${b[2]}" stroke-width="2.5" style="filter:drop-shadow(0 0 8px ${b[2]})"><animate attributeName="r" values="${b[3]+4};${b[3]+11};${b[3]+4}" dur="1.6s" repeatCount="indefinite"/></circle>`:''}${i==2?`<g transform="translate(${b[0]} 0)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3s" repeatCount="indefinite"/><circle cx="11" r="2" fill="#F4E3B0"/>${now.getDay()==1?'<circle cx="11" r="7" fill="none" stroke="#F4E3B0" stroke-width="2" style="filter:drop-shadow(0 0 8px #F4E3B0)"/>':''}</g></g>`:''}</g>`});
+OB.forEach((b,i)=>{o+=`<circle r="${b[0]}" fill="none" stroke="rgba(255,255,255,.14)" stroke-dasharray="2 4"/><g><animateTransform attributeName="transform" type="rotate" from="${i*57}" to="${i*57+360}" dur="${b[1]}s" repeatCount="indefinite"/><circle cx="${b[0]}" r="${b[3]}" fill="${b[2]}"/>${HL[now.getDay()]===i?`<circle cx="${b[0]}" r="${b[3]+6}" fill="none" stroke="${b[2]}" stroke-width="2.5" style="filter:drop-shadow(0 0 8px ${b[2]})"><animate attributeName="r" values="${b[3]+4};${b[3]+11};${b[3]+4}" dur="1.6s" repeatCount="indefinite"/></circle>`:''}${i==2?`<g transform="translate(${b[0]} 0)"><path d="M-3 -3 Q-1 -5 1 -3 L2 -1 L0 1 L-2 0 Z M2 2 L4 1 L4 3 L2 4 Z" fill="#59C36A"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="3s" repeatCount="indefinite"/><circle cx="11" r="2" fill="#F4E3B0"/>${now.getDay()==1?'<circle cx="11" r="7" fill="none" stroke="#F4E3B0" stroke-width="2" style="filter:drop-shadow(0 0 8px #F4E3B0)"/>':''}</g></g>`:''}</g>`});
 $('#orb').innerHTML=o;
 const MA=['Chaitra','Vaishakha','Jyeshtha','Ashadha','Shravana','Bhadrapada','Ashwin','Kartika','Margashirsha','Pausha','Magha','Phalguna'],RI=['Vasanta','Grishma','Varsha','Sharad','Hemanta','Shishira'];
 let m='<g class="mnd-wheel">';
