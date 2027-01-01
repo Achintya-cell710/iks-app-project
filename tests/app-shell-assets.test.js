@@ -74,7 +74,7 @@ test("tablet city search keeps the search view in normal flow and refreshes resu
 test("Utsav Darshan script is cache-busted and its external JavaScript parses", () => {
   const match = html.match(/<script src=["']([^"']*utsav-darshan\.js[^"']*)["']/);
   assert.ok(match, "Utsav Darshan script must be loaded");
-  assert.match(match[1], /[?&]v=20261229-custom-picker-motion1$/, "Utsav script URL must change when its implementation changes");
+  assert.match(match[1], /[?&]v=20270101-selected-day-festivals1$/, "Utsav script URL must change when its implementation changes");
   const scriptPath = match[1].split("?")[0];
   const source = fs.readFileSync(path.join(root, scriptPath), "utf8");
   assert.doesNotThrow(() => new Function(source), "Utsav Darshan script must parse");
@@ -141,4 +141,14 @@ test("Wheel of time month labels counter-rotate and Samvat date panel avoids inv
   assert.match(html, /en-IN-u-ca-indian/);
   assert.match(html, /Vikram Samvat · year/);
   assert.match(html, /Lunar month and tithi pending verified Panchang/);
+});
+
+test("calendar shows festivals for the selected day and removes obsolete data warning", () => {
+  assert.match(html, /id="calendar-selected-festivals"/);
+  assert.doesNotMatch(html, /Verified daily Tithi, Nakshatra, Yoga and Karana data is not connected/);
+  const source = fs.readFileSync(path.join(root, "assets/utsav-darshan.js"), "utf8");
+  assert.match(source, /function renderSelectedDayFestivals\(/);
+  assert.match(source, /calendarData\.events\.filter\(event=>event\.date===iso\)/);
+  assert.match(source, /FESTIVALS & OBSERVANCES/);
+  assert.match(source, /PRELIMINARY REFERENCE/);
 });
