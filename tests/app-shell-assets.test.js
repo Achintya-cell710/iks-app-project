@@ -130,3 +130,12 @@ test("Rahu Kaal preview follows the selected location instead of being Pune-only
   assert.match(html, /Location-specific preview estimate/);
   assert.doesNotMatch(html, /const isPune=/);
 });
+
+test("Wheel of time month labels counter-rotate and Samvat date panel avoids invented Vikram lunar dates", () => {
+  assert.match(html, /id="mnd-wheel"/);
+  assert.ok(html.includes("to=\"-360 ${tx} ${ty}\""));
+  assert.match(html, /function renderSamvatDates\(/);
+  assert.match(html, /en-IN-u-ca-indian/);
+  assert.match(html, /Vikram Samvat · year/);
+  assert.match(html, /Lunar month and tithi pending verified Panchang/);
+});
