@@ -195,6 +195,7 @@ input[type=range]{width:100%;accent-color:var(--saf);margin:8px 0}
 @keyframes kd-wheel-turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes kd-wheel-label-counter{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){#mnd .mnd-wheel,#mnd .mnd-label{animation:none;will-change:auto}}
+.calendar-selected-festivals{margin-top:10px;text-align:left}.calendar-festival-heading{font-size:9px;letter-spacing:.12em;color:var(--gold);font-weight:700;margin-bottom:7px}.calendar-festival{padding:9px 10px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:var(--glass)}.calendar-festival strong,.calendar-festival-native,.calendar-festival-tithi{display:block}.calendar-festival strong{font-size:13px;color:var(--txt)}.calendar-festival-native{font-size:12px;color:var(--gold);margin-top:2px}.calendar-festival-tithi{font-size:10px;color:var(--cy);margin-top:4px}.calendar-festival p{font-size:11px;line-height:1.45;color:var(--mut);margin:6px 0}.calendar-festival small{font-size:9px;color:var(--mut)}.calendar-festival-empty{font-size:11px;color:var(--mut);line-height:1.45;margin-top:6px}.calendar-festival-source{display:inline-block;margin-top:8px;font-size:10px;color:var(--gold)}
 .era{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .era .card{text-align:center;padding:12px 6px}.era-date{display:block;margin-top:6px;color:var(--mut);font-size:10px;line-height:1.4;font-weight:500}
 .era b{display:block;font-family:Unbounded,sans-serif;font-size:16px;color:var(--gold);margin-top:3px}
@@ -940,7 +941,7 @@ function cal(){
   const sunsetP=calendarPurnimaAtSunset(sel.getFullYear(),sel.getMonth(),sel.getDate());
   const p=sunsetP.t===14?sunsetP:base;
   const context=sunsetP.t===14?'Purnima marker estimated at local sunset':'Indicative calendar preview only';
-  $('#cd').innerHTML=`<small>${sel.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small><b>${pak(p.t)} ${tName(p.t)}</b><div class="tsub" style="text-align:left;margin-top:6px">${context}</div><div class="tsub" style="text-align:left;margin-top:6px">Verified daily Tithi, Nakshatra, Yoga and Karana data is not connected to this calendar view yet.</div>`;
+  $('#cd').innerHTML=`<small>${sel.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small><b>${pak(p.t)} ${tName(p.t)}</b><div class="tsub" style="text-align:left;margin-top:6px">${context}</div><div id="calendar-selected-festivals" class="calendar-selected-festivals" aria-live="polite"></div>`;
 }
 $('#pv').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);sel=new Date(cur.getFullYear(),cur.getMonth(),1);cal()};
 $('#nx').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);sel=new Date(cur.getFullYear(),cur.getMonth(),1);cal()};
