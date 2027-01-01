@@ -158,3 +158,9 @@ test("location modal only closes on a deliberate backdrop pointer press", () => 
   assert.match(html, /SW\.addEventListener\('pointerdown',e=>\{swBackdropPress=e\.target===SW;\},true\)/);
   assert.match(html, /const backdropClick=e\.target===SW&&swBackdropPress/);
 });
+
+test("Earth and Mercury use distinct planetary colours with Earth blue-green detail", () => {
+  assert.ok(html.includes("[[38,6,'#B8C5D6',3.5]"));
+  assert.ok(html.includes("[80,16,'#268BD2',5]"));
+  assert.ok(html.includes('fill="#59C36A"'));
+});
