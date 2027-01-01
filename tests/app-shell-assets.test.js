@@ -132,8 +132,11 @@ test("Rahu Kaal preview follows the selected location instead of being Pune-only
 });
 
 test("Wheel of time month labels counter-rotate and Samvat date panel avoids invented Vikram lunar dates", () => {
-  assert.match(html, /id="mnd-wheel"/);
-  assert.ok(html.includes("to=\"-360 ${tx} ${ty}\""));
+  assert.match(html, /class="mnd-wheel"/);
+  assert.match(html, /class="mnd-label"/);
+  assert.match(html, /kd-wheel-turn 240s linear infinite/);
+  assert.match(html, /kd-wheel-label-counter 240s linear infinite/);
+  assert.match(html, /prefers-reduced-motion:reduce/);
   assert.match(html, /function renderSamvatDates\(/);
   assert.match(html, /en-IN-u-ca-indian/);
   assert.match(html, /Vikram Samvat · year/);
