@@ -142,7 +142,7 @@ jobs:
           from pathlib import Path
           path = Path("frontend/android/app/src/main/AndroidManifest.xml")
           manifest = path.read_text()
-          match = re.search(r"<application\\b[^>]*>", manifest, re.S)
+          match = re.search(r"<application\b[^>]*>", manifest, re.S)
           assert match, "Android application manifest element is missing"
           tag = match.group(0)
           setting = re.search(r'android:hardwareAccelerated="(true|false)"', tag)
