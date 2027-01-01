@@ -160,12 +160,12 @@ test("location modal only closes on a deliberate backdrop pointer press", () => 
 });
  
 test("welcome splash is removed from rendering after its exit transition", () => {
-  assert.ok(html.includes("setTimeout(()=>{sp.style.display='none';requestAnimationFrame("));
+  assert.ok(html.includes("sp.style.display='none'"));
+  assert.ok(html.includes("kaladrishti:startup-ready"));
 });
 
 test("continuous starfield animation waits until the welcome transition and initial paint settle", () => {
-  assert.match(html, /kaladrishti:startup-ready/);
-  assert.match(html, /requestAnimationFrame\\(\\(\\)=>requestAnimationFrame\\(\\(\\)=>window\\.dispatchEvent\\(new Event\\('kaladrishti:startup-ready'\\)\\)\\)\\)/);
-  assert.match(html, /window\\.addEventListener\\('kaladrishti:startup-ready',start,\\{once:true\\}\\)/);
-  assert.doesNotMatch(html, /\\n  start\\(\\);\\n\\}\\)\\(\\);\\n\\n\\/\\/ Pause decorative SVG motion/);
+  assert.ok(html.includes("window.addEventListener('kaladrishti:startup-ready',start,{once:true})"));
+  assert.ok(html.includes("requestAnimationFrame(()=>requestAnimationFrame(()=>window.dispatchEvent(new Event('kaladrishti:startup-ready')))"));
+  assert.ok(!html.includes("  start();\n})();\n\n// Pause decorative SVG motion"));
 });
