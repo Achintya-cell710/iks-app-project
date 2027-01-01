@@ -160,7 +160,7 @@ test("location modal only closes on a deliberate backdrop pointer press", () => 
 });
  
 test("welcome splash is removed from rendering after its exit transition", () => {
-  assert.match(html, /setTimeout\\(\\(\\)=>\\{sp\\.style\\.display='none';requestAnimationFrame\\(/);
+  assert.ok(html.includes("setTimeout(()=>{sp.style.display='none';requestAnimationFrame("));
 });
 
 test("continuous starfield animation waits until the welcome transition and initial paint settle", () => {
